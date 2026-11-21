@@ -2,6 +2,10 @@
 
 dHash is used instead of a perceptual-hash library so there is no extra
 dependency and behaviour is fully testable.
+
+Candidate search is banded (8 bands of 8 bits), not O(n^2). Two hashes within
+Hamming distance <= 7 are guaranteed to share at least one band, so no true
+near-duplicate is missed at the default threshold.
 """
 
 from __future__ import annotations
@@ -14,6 +18,8 @@ import numpy as np
 from gopetrol.logging_utils import get_logger
 
 log = get_logger("data.dedupe")
+
+BANDS = 8
 
 
 def dhash(image: np.ndarray, hash_size: int = 8) -> int:
@@ -31,15 +37,25 @@ def hamming(a: int, b: int) -> int:
     return int(a ^ b).bit_count()
 
 
+def _bands(value: int, hash_size: int) -> list[tuple[int, int]]:
+    width = (hash_size * hash_size) // BANDS
+    mask = (1 << width) - 1
+    return [(i, (value >> (i * width)) & mask) for i in range(BANDS)]
+
+
 def dedupe_images(
     paths: list[Path],
     threshold: int = 6,
     hash_size: int = 8,
 ) -> tuple[list[Path], list[Path]]:
     """Keep the first of any group closer than `threshold`; return (kept, dropped)."""
+    if threshold >= BANDS:
+        raise ValueError(f"threshold must be < {BANDS} for the banded search to be exact")
+
     kept: list[Path] = []
     dropped: list[Path] = []
-    hashes: list[int] = []
+    buckets: dict[tuple[int, int], list[int]] = {}
+
     for path in paths:
         image = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
         if image is None:
@@ -47,10 +63,15 @@ def dedupe_images(
             dropped.append(path)
             continue
         h = dhash(image, hash_size)
-        if any(hamming(h, prev) <= threshold for prev in hashes):
+        candidates: set[int] = set()
+        for band in _bands(h, hash_size):
+            candidates.update(buckets.get(band, ()))
+        if any(hamming(h, prev) <= threshold for prev in candidates):
             dropped.append(path)
-        else:
-            kept.append(path)
-            hashes.append(h)
+            continue
+        kept.append(path)
+        for band in _bands(h, hash_size):
+            buckets.setdefault(band, []).append(h)
+
     log.info("dedupe kept %d, dropped %d (threshold=%d)", len(kept), len(dropped), threshold)
     return kept, dropped

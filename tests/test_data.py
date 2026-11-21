@@ -44,6 +44,28 @@ def test_dedupe_drops_duplicate_and_keeps_distinct(tmp_path: Path) -> None:
     assert dropped == [b]
 
 
+def test_dedupe_banded_search_finds_cross_band_near_duplicate(monkeypatch, tmp_path: Path) -> None:
+    from gopetrol.data import dedupe as mod
+
+    paths = []
+    for i in range(3):
+        p = tmp_path / f"{i}.png"
+        cv2.imwrite(str(p), _solid(i * 10))
+        paths.append(p)
+
+    # hamming(h1, h2) == 2 with the differing bits in different bands
+    hashes = iter([0x0000000000000000, 0x8000000000000001, 0xFFFFFFFFFFFFFFFF])
+    monkeypatch.setattr(mod, "dhash", lambda img, hs=8: next(hashes))
+    kept, dropped = mod.dedupe_images(paths, threshold=6)
+    assert kept == [paths[0], paths[2]]
+    assert dropped == [paths[1]]
+
+
+def test_dedupe_rejects_threshold_beyond_band_guarantee(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="threshold"):
+        dedupe_images([], threshold=8)
+
+
 def test_remap_reports_everything_it_drops(tmp_path: Path) -> None:
     src = tmp_path / "labels.txt"
     src.write_text(
