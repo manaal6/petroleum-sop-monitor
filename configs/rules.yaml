@@ -1,0 +1,95 @@
+# Violation rules. This file is the only place rule logic is defined; the
+# engine in src/gopetrol/rules reads it and evaluates it. Adding a rule must
+# never require a code change.
+#
+# Condition grammar (all keys optional, all must pass):
+#   all:  [state, ...]   every listed state must be true
+#   any:  [state, ...]   at least one must be true
+#   none: [state, ...]   none may be true
+# States come from classes.yaml -> derived_states.
+#
+# Per rule:
+#   sustain_s   how long the condition must hold before an alert fires
+#   cooldown_s  minimum gap between two alerts of the same rule at one site
+#   severity    info | warning | critical
+#   site_scope  true  -> evaluated per site, state kept between visits
+#               false -> evaluated per continuous stream segment
+
+version: 1
+
+geometry:
+  # Normalised by the tanker box diagonal, so it works across camera distances.
+  clamp_to_tanker_max: 0.35
+  hose_to_tanker_max: 0.45
+  extinguisher_to_tanker_max: 1.50
+  person_to_tanker_max: 1.50
+  # a state must be seen this many times inside the window to count as present
+  presence_min_hits: 3
+
+smoothing:
+  window_frames: 15
+  min_consecutive_frames: 10
+  min_duration_s: 3.0
+  # gap allowed before the state is considered lost (handles dropped frames)
+  max_gap_frames: 3
+
+sparse_mode:
+  # cameras may only see a site for a few seconds per visit
+  enabled: true
+  state_ttl_s: 900
+  # reuse the last known state for this long after the last frame of a visit
+  carry_over_s: 120
+
+rules:
+  - id: grounding_missing
+    name: Unloading without grounding clamp connected
+    enabled: true
+    severity: critical
+    site_scope: true
+    sustain_s: 5
+    cooldown_s: 120
+    when:
+      all: [unloading_active]
+      none: [clamp_connected]
+
+  - id: tanker_moving_while_unloading
+    name: Tanker moved during unloading
+    enabled: true
+    severity: critical
+    site_scope: true
+    sustain_s: 2
+    cooldown_s: 120
+    when:
+      all: [unloading_active, tanker_moving]
+
+  - id: no_extinguisher
+    name: Unloading started without a deployed fire extinguisher
+    enabled: true
+    severity: critical
+    site_scope: true
+    sustain_s: 10
+    cooldown_s: 300
+    when:
+      all: [unloading_active]
+      none: [extinguisher_deployed]
+
+  - id: unattended_transfer
+    name: Unattended transfer
+    enabled: true
+    severity: warning
+    site_scope: true
+    sustain_s: 60
+    cooldown_s: 300
+    when:
+      all: [unloading_active]
+      none: [personnel_present]
+
+  - id: step_out_of_order
+    name: SOP step sequence violation
+    enabled: true
+    severity: warning
+    site_scope: true
+    sustain_s: 0
+    cooldown_s: 300
+    when:
+      all: [unloading_active, safety_protection_skipped]

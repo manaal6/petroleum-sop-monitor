@@ -1,0 +1,11 @@
+# Training + GPU/CPU inference. Heavy (~2.5 GB installed). On this machine
+# (no NVIDIA GPU) train on Colab/Kaggle with notebooks/train_colab.ipynb and
+# keep this file for CPU inference only.
+torch>=2.3,<3
+torchvision>=0.18,<1
+ultralytics>=8.3,<9
+matplotlib>=3.8,<4
+sahi>=0.11,<1
+onnx>=1.16,<2
+onnxruntime>=1.18,<2
+py-cpuinfo>=9.0,<10

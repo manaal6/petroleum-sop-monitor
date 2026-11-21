@@ -1,0 +1,63 @@
+# Canonical class list for the unified dataset.
+#
+# Two levels, deliberately kept separate:
+#   names          -> what the detector draws a box around (visual entities)
+#   derived_states -> what the rules engine infers from boxes + geometry + time
+#                     (relations are not detector classes; a box cannot say
+#                      "connected", only "clamp near coupling")
+#   steps          -> macro SOP stage, from the state machine in rules/
+
+version: 1
+
+names:
+  0: tanker
+  1: person
+  2: grounding_clamp
+  3: fire_extinguisher
+  4: discharge_hose
+  5: safety_cone
+  6: ppe_helmet
+  7: unloading_panel
+
+# Classes we actually train on first. The rest are optional and only used if a
+# source dataset provides them. Keep the detector small: every extra class
+# costs AP on the small safety-critical ones.
+core_classes:
+  - tanker
+  - person
+  - grounding_clamp
+  - fire_extinguisher
+  - discharge_hose
+
+optional_classes:
+  - safety_cone
+  - ppe_helmet
+  - unloading_panel
+
+derived_states:
+  - unloading_active
+  - clamp_connected
+  - hose_connected
+  - extinguisher_deployed
+  - tanker_moving
+  - personnel_present
+  - supervision_present
+  # produced by the step machine, consumed by the sequence rule
+  - safety_protection_skipped
+
+steps:
+  0: idle
+  1: entry
+  2: safety_protection
+  3: safety_check
+  4: pre_unload_confirm
+  5: oil_unloading
+  6: supervision
+  7: receipt_acceptance
+  8: post_processing
+
+# Per-source label -> canonical class. Filled in Phase 1 after inspecting the
+# real label files (GSO-SOP ships 15 micro-states + 9 macro steps; its micro
+# state names are not guessed here). Anything unmapped is reported, never
+# silently dropped.
+source_maps: {}

@@ -1,0 +1,54 @@
+# Global runtime config. Paths are relative to the repo root unless absolute.
+# Override the data location with the GOPETROL_DATA_ROOT env var.
+
+project:
+  name: gopetrol-sop
+  seed: 42
+
+paths:
+  data_root: ${GOPETROL_DATA_ROOT:-data}
+  raw: ${GOPETROL_DATA_ROOT:-data}/raw
+  interim: ${GOPETROL_DATA_ROOT:-data}/interim
+  processed: ${GOPETROL_DATA_ROOT:-data}/processed
+  datasets: ${GOPETROL_DATA_ROOT:-data}/processed/datasets
+  models: models
+  runs: runs
+  logs: logs
+
+video:
+  # one frame every N seconds when harvesting frames from video
+  frame_interval_s: 1.5
+  # frames closer than this perceptual distance are dropped as duplicates
+  dedupe_hamming_threshold: 6
+  max_width: 1920
+
+inference:
+  weights: models/sop_yolo_best.pt
+  imgsz: 960
+  conf: 0.30
+  iou: 0.50
+  device: cpu
+  half: false
+  # tiling for small clamp/hose objects; off until Phase 3 tuning
+  sahi:
+    enabled: false
+    slice: 640
+    overlap: 0.2
+
+tracking:
+  tracker: bytetrack.yaml
+  # a tanker is "moving" if its box centre shifts more than this fraction of
+  # its own width across the window below
+  move_norm_threshold: 0.05
+  move_window_frames: 30
+
+rules:
+  file: configs/rules.yaml
+  # sparse mode keeps per-site state between short visits
+  sparse_mode: true
+  state_ttl_s: 900
+
+dashboard:
+  host: 127.0.0.1
+  port: 8000
+  alert_sound: false

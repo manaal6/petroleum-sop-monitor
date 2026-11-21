@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets / machine config
+.env
+
+# Data is never committed: too large, and most sources are licensed, not ours.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.webm
+
+# Model weights and run artifacts
+models/*
+!models/.gitkeep
+runs/*
+!runs/.gitkeep
+logs/*
+!logs/.gitkeep
+*.pt
+*.onnx
+*.engine
+*.torchscript
+
+# Generated, machine-specific
+docs/ENVIRONMENT.md
