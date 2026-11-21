@@ -48,6 +48,10 @@ prints blockers/warnings. Add `--strict` to fail on blockers.
 > only `gdown` was added. On a normal network use a clean venv with
 > `requirements.txt` and ignore this note.
 
+Data location is set in `.env` (gitignored): `GOPETROL_DATA_ROOT=E:\datasets`
+(31 GB free after cleanup). Bulk dataset download does not work on this
+network; use `notebooks/01_download_convert_colab.ipynb` on Colab.
+
 Deep-learning extras (needed from Phase 3 onward, ~2.5 GB):
 
 ```powershell
@@ -59,7 +63,7 @@ pip install -r requirements-train.txt
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 0 | Repo, git, configs, class list, env check, data-license register | **done** |
-| 1 | Dataset download + frame harvesting, dedupe, unified classes, YOLO conversion, site-wise split, dataset report | next |
+| 1 | Dataset download + frame harvesting, dedupe, unified classes, YOLO conversion, site-wise split, dataset report | in progress — pipeline + Colab converter built; bulk download pending a usable network |
 | 2 | Model-assisted pre-labeling, CVAT/Label Studio export, rare-class focus | |
 | 3 | Ultralytics training on Colab, `EXPERIMENTS.md` with real mAP and per-class AP | |
 | 4 | `rules.yaml` engine, step state machine, temporal smoothing, sparse-site memory, pytest | |
@@ -82,7 +86,7 @@ src/gopetrol/
   app/          FastAPI backend, Streamlit dashboard
 scripts/        check_env.py and other entry points
 tests/          pytest: config now; rules engine and conversions from Phase 4/1
-notebooks/      train_colab.ipynb (Phase 3)
+notebooks/      01_download_convert_colab.ipynb (Phase 1), train_colab.ipynb (Phase 3)
 data/           raw/ interim/ processed/  (gitignored)
 models/ runs/ logs/                      (gitignored)
 ```
