@@ -66,7 +66,7 @@ pip install -r requirements-train.txt
 | 1 | Dataset download + frame harvesting, dedupe, unified classes, YOLO conversion, site-wise split, dataset report | in progress — pipeline + Colab converter built; bulk download pending a usable network |
 | 2 | Model-assisted pre-labeling, CVAT/Label Studio export, rare-class focus | |
 | 3 | Ultralytics training on Colab, `EXPERIMENTS.md` with real mAP and per-class AP | |
-| 4 | `rules.yaml` engine, step state machine, temporal smoothing, sparse-site memory, pytest | |
+| 4 | `rules.yaml` engine, step state machine, temporal smoothing, sparse-site memory, pytest | **in progress** — engine, smoothing, step machine, sparse state, 13 tests green; detector/tracker feed pending |
 | 5 | FastAPI + Streamlit dashboard, annotated playback, alerts, violation log, CSV export | |
 | 6 | Held-out-site evaluation, violation-level precision/recall, failure cases | |
 | 7 | Docker, compose, `.env`, README, demo script, limitations memo | |
@@ -90,6 +90,15 @@ notebooks/      01_download_convert_colab.ipynb (Phase 1), train_colab.ipynb (Ph
 data/           raw/ interim/ processed/  (gitignored)
 models/ runs/ logs/                      (gitignored)
 ```
+
+## Model strategy
+
+No off-the-shelf model does this job. GSO-SOP's own best baseline (Relation-DETR-SwinL) reaches ~56% AP50 and fails on clamps. So:
+
+1. **Fine-tune a pretrained YOLO** (n/s first) on GSO-SOP + commercially licensed extinguisher/PPE sets + client footage. Train on Colab/Kaggle; serve on CPU.
+2. **Rules are the product.** The detector reports things; `rules.yaml` decides what is a violation. This is built and tested already (`src/gopetrol/rules/`).
+3. **VLM second stage for the hard case**: clamp/hose connection is a relation the detector is weakest at. When geometry is ambiguous, an optional verifier can crop the coupling region and ask a vision model "is the clamp attached?". It is a hook, not a dependency: the product must work with the detector alone.
+4. **Licensing gates shipping.** GSO-SOP is CC BY-NC. R&D is fine; a paid deployment needs author permission or a model trained on commercial sources plus client footage.
 
 ## Design decisions that matter
 

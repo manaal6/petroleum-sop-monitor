@@ -17,6 +17,12 @@ data/raw/*
 data/interim/*
 data/processed/*
 !data/**/.gitkeep
+
+# GSO-Net extractions at repo root must never be committed
+/images/
+/labels/
+/annotations/
+/splits/
 *.mp4
 *.avi
 *.mkv
