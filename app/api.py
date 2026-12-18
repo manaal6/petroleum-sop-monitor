@@ -262,7 +262,7 @@ MAX_UPLOAD_MB = int(os.environ.get("GOPETROL_MAX_UPLOAD_MB", "250"))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 DEMO_MAX_SECONDS = float(os.environ.get("GOPETROL_DEMO_MAX_SECONDS", "0"))
 DEMO_SAMPLE_INTERVAL_S = float(os.environ.get("GOPETROL_DEMO_SAMPLE_INTERVAL_S", "0.5"))
-DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "960"))
+DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "640"))
 JOB_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{5,60}$")
 UPLOAD_ZONE_NAMES = ("restricted_zone", "pump_zone")
 

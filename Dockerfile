@@ -19,7 +19,8 @@ COPY . .
 EXPOSE 8000 8501
 
 ENV GOPETROL_DATA_ROOT=/data \
-    GOPETROL_INFERENCE_BACKEND=onnx
+    GOPETROL_INFERENCE_BACKEND=onnx \
+    GOPETROL_DEMO_IMGSZ=640
 VOLUME ["/data", "/app/models", "/app/runs"]
 
 CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]

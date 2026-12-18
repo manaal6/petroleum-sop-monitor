@@ -8,6 +8,7 @@ Colab/GPU server drop in the real model without touching anything else.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
@@ -218,8 +219,13 @@ class OnnxDetector:
     ) -> None:
         import onnxruntime as ort  # type: ignore[import-not-found]
 
+        options = ort.SessionOptions()
+        options.enable_cpu_mem_arena = False
+        options.intra_op_num_threads = max(1, int(os.environ.get("GOPETROL_ONNX_THREADS", "1")))
+        options.inter_op_num_threads = 1
         self.session = ort.InferenceSession(
             str(weights),
+            sess_options=options,
             providers=list(providers) if providers else ["CPUExecutionProvider"],
         )
         self.input_name = self.session.get_inputs()[0].name
