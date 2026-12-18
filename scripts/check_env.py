@@ -186,7 +186,7 @@ def main() -> int:
         blockers.append("config files failed to load")
 
     width = max(len(r[0]) for r in rows) + 2
-    print(f"\nGo Petroleum SOP - environment check  ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n")
+    print(f"\nPetroleum Station SOP Monitor SOP - environment check  ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n")
     print(f"{'component':<{width}}{'expect':<24}{'status':<12}detail")
     print("-" * 100)
     for name, expect, status, detail in rows:

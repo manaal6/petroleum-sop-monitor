@@ -25,7 +25,7 @@ def code(text: str) -> dict:
 cells = [
     md(
         """
-# Go Petroleum — Colab + Google Drive training
+# Petroleum Station SOP Monitor — Colab + Google Drive training
 
 Full-data YOLO11s training without uploading 22.5 GB to Kaggle.
 

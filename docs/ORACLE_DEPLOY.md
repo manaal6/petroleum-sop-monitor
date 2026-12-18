@@ -31,7 +31,7 @@ Replace `VM_IP` with the public IP:
 ```powershell
 $ip = "VM_IP"
 scp -i "$env:USERPROFILE\.ssh\gopetrol_oracle" models\sop_yolo_best_v4.onnx "ubuntu@${ip}:/home/ubuntu/sop_yolo_best_v4.onnx"
-ssh -i "$env:USERPROFILE\.ssh\gopetrol_oracle" "ubuntu@${ip}" "git clone --depth 1 https://github.com/manaal6/go-petroleum-sop-monitor.git /tmp/gopetrol-repo && sudo GOPETROL_ONNX_PATH=/home/ubuntu/sop_yolo_best_v4.onnx bash /tmp/gopetrol-repo/scripts/oracle_vm_setup.sh"
+ssh -i "$env:USERPROFILE\.ssh\gopetrol_oracle" "ubuntu@${ip}" "git clone --depth 1 https://github.com/manaal6/petroleum-sop-monitor.git /tmp/gopetrol-repo && sudo GOPETROL_ONNX_PATH=/home/ubuntu/sop_yolo_best_v4.onnx bash /tmp/gopetrol-repo/scripts/oracle_vm_setup.sh"
 ```
 
 On Oracle Linux images use `opc@` instead of `ubuntu@`.

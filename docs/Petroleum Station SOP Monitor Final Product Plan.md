@@ -1,6 +1,6 @@
 # Petroleum Station SOP Monitor: Final Product Plan
 
-Version 2, 2026-11-22. Replaces the Go Petroleum draft. Scope: a general product for any petroleum station.
+Version 2, 2026-11-22. Replaces the Petroleum Station SOP Monitor draft. Scope: a general product for any petroleum station.
 
 ## 1. What the product is
 

@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DATA_DIR = Path(r"E:\GO Petroleum Model\data\raw\GSO-Net")
+DATA_DIR = Path(r"E:\Petroleum Station SOP Monitor\data\raw\GSO-Net")
 KAGGLE_JSON = Path(r"C:\Users\HP\.kaggle\kaggle.json")
 
 

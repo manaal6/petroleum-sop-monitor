@@ -183,7 +183,7 @@ export default function App() {
               G
             </span>
             <p>
-              <strong>Go Petroleum</strong>
+              <strong>Petroleum Station SOP Monitor</strong>
               <span>SOP Duty Log · demo build</span>
             </p>
           </div>

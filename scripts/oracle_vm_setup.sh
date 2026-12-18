@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install and run the Go Petroleum upload site on an Oracle Cloud Ubuntu VM.
+# Install and run the Petroleum Station SOP Monitor upload site on an Oracle Cloud Ubuntu VM.
 # Run as root from the cloned repo after copying models/sop_yolo_best_v4.onnx
 # into ./models/:
 #   sudo bash scripts/oracle_vm_setup.sh
@@ -8,7 +8,7 @@ set -euo pipefail
 APP_DIR="${GOPETROL_APP_DIR:-/opt/gopetrol/app}"
 PORT="${GOPETROL_PORT:-80}"
 SERVICE_NAME="gopetrol"
-REPO_URL="${GOPETROL_REPO_URL:-https://github.com/manaal6/go-petroleum-sop-monitor.git}"
+REPO_URL="${GOPETROL_REPO_URL:-https://github.com/manaal6/petroleum-sop-monitor.git}"
 BRANCH="${GOPETROL_BRANCH:-master}"
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -65,7 +65,7 @@ chown -R "$SERVICE_USER":"$SERVICE_USER" "$APP_DIR"
 
 cat >"/etc/systemd/system/${SERVICE_NAME}.service" <<EOF
 [Unit]
-Description=Go Petroleum SOP Monitor
+Description=Petroleum Station SOP Monitor SOP Monitor
 After=network-online.target
 Wants=network-online.target
 

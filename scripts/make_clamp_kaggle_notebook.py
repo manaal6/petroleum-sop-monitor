@@ -22,14 +22,14 @@ cells = [
     cell(
         "markdown",
         r"""
-# Go Petroleum - Stage-2 Clamp ROI Detector on Kaggle 2x T4
+# Petroleum Station SOP Monitor - Stage-2 Clamp ROI Detector on Kaggle 2x T4
 
 This trains a dedicated clamp detector on **tanker ROI crops**. It is the second
 stage after the full-frame tanker detector.
 
 ## Attach
 
-A private Kaggle dataset named `go-petroleum-clamp-roi` containing:
+A private Kaggle dataset named `petroleum-sop-monitor-clamp-roi` containing:
 
 ```text
 dataset.yaml
@@ -101,7 +101,7 @@ for pattern in patterns:
     for path in Path("/kaggle/input").glob(pattern):
         if "clamp_connected" in path.read_text(encoding="utf-8"):
             candidates.append(path)
-assert candidates, "Attach the go-petroleum-clamp-roi dataset first."
+assert candidates, "Attach the petroleum-sop-monitor-clamp-roi dataset first."
 source_yaml = candidates[0]
 source_root = source_yaml.parent
 

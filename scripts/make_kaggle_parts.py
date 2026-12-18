@@ -73,7 +73,7 @@ def write_metadata(out_dir: Path, username: str, title: str, slug: str) -> None:
         "id": f"{username}/{slug}",
         "licenses": [{"name": "CC-BY-NC-4.0"}],
         "description": (
-            "Private GSO-Net training part for the Go Petroleum SOP monitor. "
+            "Private GSO-Net training part for the Petroleum Station SOP Monitor SOP monitor. "
             "CC BY-NC 4.0 source; written commercial permission is held by the client. "
             "Do not redistribute."
         ),

@@ -67,7 +67,7 @@ misuse identifiable people or imply endorsement. Source pages verified
 ## DVIDS grounding-clamp media (public domain, qualitative testing only)
 
 Used to test the on-demand VLM verifier and the grounding rule. These are not
-detector-training sources and are not Go Petroleum sites.
+detector-training sources and are not Petroleum Station SOP Monitor sites.
 
 | Source / ID | URL | License | Commercial use | Local file | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ current-law source.
 
 | Source | URL | License | Commercial use | Notes |
 | --- | --- | --- | --- | --- |
-| Go Petroleum station CCTV | client-provided | client-owned | OK-COMMERCIAL | Preferred source: real sites, real cameras, real SOP. Needed for Phase 6 held-out site evaluation. |
+| Petroleum Station SOP Monitor station CCTV | client-provided | client-owned | OK-COMMERCIAL | Preferred source: real sites, real cameras, real SOP. Needed for Phase 6 held-out site evaluation. |
 | YouTube / public CCTV footage | various | platform ToS + uploader rights | **CLIENT-AUTHORIZED (asserted)** | Client stated they hold the rights for the downloaded YouTube clips and told us not to gate research on permissions. Keep these as research/evaluation candidates, not redistribution assets. Do not ship raw clips to third parties. |
 | Public YouTube footage without client authorization | various | platform ToS + uploader rights | **BLOCKED by default** | Do not download or use unless the client confirms rights in writing or the item's license explicitly permits the intended use. |
 
@@ -118,7 +118,7 @@ inspected in the downloaded frames.
 | --- | --- | --- | --- | --- | --- |
 | `L5TqbwKknqM` | https://www.youtube.com/watch?v=L5TqbwKknqM | `samples\L5TqbwKknqM.webm`; `samples\L5_start_1080.mp4` | 1080p source, 3:33 | Fixed static view of a Costco fuel delivery: tanker arrival, worker at tank pad, hose connection, delivery, departure. | **BEST FIXED-CAMERA FULL CYCLE.** No CCTV overlay; no clear clamp close-up; no event labels. Full 3:33 run: detector saw only staff/tanker, no hose/clamp, 0 alerts. |
 | `fv4iggy2_WE` | https://www.youtube.com/watch?v=fv4iggy2_WE | `samples\fv4iggy2_WE.webm` | 1920x1072, 1:15 | True petrol-bunk CCTV: fixed camera, timestamp, tanker at unloading point, worker moving around. | **PARTIAL FIXED CCTV.** Portrait crop, low detail, short; detector found only extinguisher, no tanker/person/hose/clamp; 0 alerts. |
-| `G3AlK6cPVdM` | https://www.youtube.com/watch?v=G3AlK6cPVdM | `G3AlK6cPVdM_*` | 1280x720, 7:35 | Go Petroleum-branded station and decantation SOP; tanker, staff, cones, extinguisher, hose, numbered steps. | **SOP REFERENCE.** Handheld, not CCTV; no clear grounding-clamp close-up. |
+| `G3AlK6cPVdM` | https://www.youtube.com/watch?v=G3AlK6cPVdM | `G3AlK6cPVdM_*` | 1280x720, 7:35 | Petroleum Station SOP Monitor-branded station and decantation SOP; tanker, staff, cones, extinguisher, hose, numbered steps. | **SOP REFERENCE.** Handheld, not CCTV; no clear grounding-clamp close-up. |
 | `ZKsiFaQfPmU` | https://www.youtube.com/watch?v=ZKsiFaQfPmU | `samples\ZKsiFaQfPmU.webm` | 480p, 7:45 | HP petrol pump in Delhi; full transfer from tanker to underground tank; hose, manifold, extinguisher, staff. | **PROCESS REFERENCE.** Handheld; useful for hose/underground-tank classes and step order. |
 | `y0DWhCepsYU` | https://www.youtube.com/watch?v=y0DWhCepsYU | `samples\y0DWhCepsYU.webm` | 480p, 11:16 | Duncan Oil DOT 406 loading/unloading training; close-ups of grounding cord, API connections, drop elbow, hose. | **PROCEDURE/CLOSE-UP REFERENCE.** Terminal loading plus station drop; professional, not CCTV. |
 | `rUvLN0cxOdg` | https://www.youtube.com/watch?v=rUvLN0cxOdg | not downloaded | 1080p, 13:31 | OPW DOT 406 loading/unloading; explicit grounding-cord connection, vapor hose, product hose, station drop. | **PROCEDURE/CLOSE-UP REFERENCE.** Exact sequence; not a fixed station camera. |

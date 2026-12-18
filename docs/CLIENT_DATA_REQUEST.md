@@ -1,9 +1,9 @@
 # Client data request — CCTV and SOP material
 
-**To:** Sir Awais / Go Petroleum operations
+**To:** Sir Awais / Petroleum Station SOP Monitor operations
 **Purpose:** build and honestly evaluate the tanker-unloading and forecourt SOP
 monitor on real sites. The public benchmark (GSO-Net) is useful for training,
-but it cannot prove the product works at Go Petroleum sites.
+but it cannot prove the product works at Petroleum Station SOP Monitor sites.
 
 ## What we need
 
@@ -54,10 +54,10 @@ Also useful:
 ## Privacy and use
 
 - We will use the footage only to train, test, and demonstrate the SOP monitor
-  for Go Petroleum.
+  for Petroleum Station SOP Monitor.
 - We will not publish raw client footage or redistribute it.
 - Faces and plates can be blurred in any demo/report.
-- Please confirm in writing that Go Petroleum has the right to use the footage
+- Please confirm in writing that Petroleum Station SOP Monitor has the right to use the footage
   for model development and that any required staff notice/consent is in place.
 - We will record the footage in `DATA_SOURCES.md` as client-owned and keep it out
   of the public repository.

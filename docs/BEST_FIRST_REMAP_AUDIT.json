@@ -1,5 +1,5 @@
 {
-  "source": "E:\\GO Petroleum Model\\data\\raw\\GSO-Net",
+  "source": "E:\\Petroleum Station SOP Monitor\\data\\raw\\GSO-Net",
   "class_names": [
     "tanker",
     "person",

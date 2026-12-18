@@ -1,4 +1,4 @@
-# Go Petroleum SOP Monitor - lightweight ONNX CPU image (no PyTorch needed)
+# Petroleum Station SOP Monitor SOP Monitor - lightweight ONNX CPU image (no PyTorch needed)
 # Python 3.11 slim image with OpenCV, FFmpeg and ONNX Runtime
 
 FROM python:3.11-slim

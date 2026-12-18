@@ -21,11 +21,11 @@ cells = [
     cell(
         "markdown",
         r"""
-# Resume or Fresh-Start Go Petroleum YOLO11s on Kaggle 2x T4
+# Resume or Fresh-Start Petroleum Station SOP Monitor YOLO11s on Kaggle 2x T4
 
 ## Before running
 
-1. **Find the real 4-epoch checkpoint.** The file `E:\GO Petroleum Model\runs\yolo11s.pt`
+1. **Find the real 4-epoch checkpoint.** The file `E:\Petroleum Station SOP Monitor\runs\yolo11s.pt`
    is the official pretrained base model (`epoch=-1`), not the 4-epoch checkpoint.
    The real file must be `last.pt` (best) or `best.pt` from the 4-epoch run.
 2. **If the old Kaggle session is still open**, download

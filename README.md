@@ -1,4 +1,4 @@
-﻿# Go Petroleum - SOP Violation Detection
+﻿# Petroleum Station SOP Monitor - SOP Violation Detection
 
 Watches fuel-tanker unloading stations and forecourts on video/CCTV and flags
 SOP and safety violations: missing grounding clamp, tanker movement during

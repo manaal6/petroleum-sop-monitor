@@ -154,7 +154,7 @@ notebook = {
         "        \"title\": title,\n",
         "        \"id\": slug,\n",
         "        \"licenses\": [{\"name\": \"CC-BY-NC-4.0\"}],\n",
-        "        \"description\": \"Private GSO-Net part for Go Petroleum SOP monitor.\"\n",
+        "        \"description\": \"Private GSO-Net part for Petroleum Station SOP Monitor SOP monitor.\"\n",
         "    }\n",
         "    (staging / 'dataset-metadata.json').write_text(json.dumps(meta, indent=2))\n",
         "\n",
@@ -238,7 +238,7 @@ notebook = {
   "nbformat_minor": 2
 }
 
-path = Path("E:/GO Petroleum Model/notebooks/upload_parts_to_kaggle.ipynb")
+path = Path("E:/Petroleum Station SOP Monitor/notebooks/upload_parts_to_kaggle.ipynb")
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(notebook, indent=2), encoding="utf-8")
 print(f"wrote {path}")

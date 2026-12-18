@@ -115,7 +115,7 @@ def test_upload_site_and_info_are_served() -> None:
     client = TestClient(api.app)
     page = client.get("/")
     assert page.status_code == 200
-    assert "Go Petroleum" in page.text
+    assert "Petroleum Station SOP Monitor" in page.text
     info = client.get("/api/info")
     assert info.status_code == 200
     body = info.json()

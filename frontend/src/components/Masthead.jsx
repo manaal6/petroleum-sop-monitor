@@ -4,12 +4,12 @@ export default function Masthead({ info, hasEntry, onNewEntry }) {
   return (
     <header className="masthead">
       <div className="page masthead__inner">
-        <a className="brand" href="#top" aria-label="Go Petroleum Duty Log, back to top">
+        <a className="brand" href="#top" aria-label="Petroleum Station SOP Monitor Duty Log, back to top">
           <span className="brand__mark" aria-hidden="true">
             G
           </span>
           <span className="brand__text">
-            <strong>Go Petroleum</strong>
+            <strong>Petroleum Station SOP Monitor</strong>
             <span>SOP Duty Log</span>
           </span>
         </a>

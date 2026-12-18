@@ -39,7 +39,7 @@ from gopetrol.station import apply_station, load_station  # noqa: E402
 from gopetrol.storage.events import CSV_FIELDS, ensure_schema, update_review  # noqa: E402
 from gopetrol.vlm import VLMError, build_verifier, pick_evidence  # noqa: E402
 
-app = FastAPI(title="Go Petroleum SOP Monitor", version="0.2.0")
+app = FastAPI(title="Petroleum Station SOP Monitor SOP Monitor", version="0.2.0")
 
 # Active run directory state
 _ACTIVE_RUN = resolve_path("runs/demo")

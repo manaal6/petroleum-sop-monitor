@@ -23,7 +23,7 @@ from gopetrol.config import load_config, resolve_path  # noqa: E402
 from gopetrol.storage.events import REVIEW_STATUSES, ensure_schema, update_review  # noqa: E402
 from gopetrol.vlm import VLMError, build_verifier, pick_evidence  # noqa: E402
 
-st.set_page_config(page_title="Go Petroleum SOP Monitor", layout="wide")
+st.set_page_config(page_title="Petroleum Station SOP Monitor SOP Monitor", layout="wide")
 
 st.sidebar.header("Run")
 run_dir = st.sidebar.text_input("Run directory", "runs/demo")
@@ -40,7 +40,7 @@ if not summary_path.is_file():
 
 summary = json.loads(summary_path.read_text(encoding="utf-8"))
 
-st.title("Go Petroleum SOP Monitor")
+st.title("Petroleum Station SOP Monitor SOP Monitor")
 st.caption(f"site: {summary.get('site_id')} | detector: {summary.get('detector')}")
 
 review_enabled = db_path.is_file()

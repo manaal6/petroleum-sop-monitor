@@ -22,7 +22,7 @@ def cell(kind: str, source: str) -> dict:
 
 def main() -> int:
     b64 = base64.b64encode(SCRIPT.read_bytes()).decode("ascii")
-    markdown = """# Go Petroleum - Best First Model Training (Dual Tesla T4 DDP)
+    markdown = """# Petroleum Station SOP Monitor - Best First Model Training (Dual Tesla T4 DDP)
 
 - **Architecture:** `yolo11m.pt` @ `imgsz=1280` with hierarchical 8-class remapping and rare-class oversampling.
 - **Hardware:** 2x Tesla T4 GPUs via PyTorch DDP.
