@@ -458,9 +458,10 @@ def _run_job(job_id: str) -> None:
             rules_doc = apply_station(load_rules(), station)
             engine = RulesEngine(rules_doc, classes)
             weights = resolve_path(inf.get("weights", "models/sop_yolo_best_v4.pt"))
-            if not weights.is_file():
-                raise RuntimeError(f"model weights not found: {weights}")
             backend = _inference_backend(weights)
+            effective_weights = weights.with_suffix(".onnx") if backend == "onnx" else weights
+            if not effective_weights.is_file():
+                raise RuntimeError(f"model weights not found: {effective_weights}")
 
             if backend == "onnx":
                 base_detector = build_detector(
