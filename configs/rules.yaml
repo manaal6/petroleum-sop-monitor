@@ -1,21 +1,31 @@
-# Violation rules. This file is the only place rule logic is defined; the
-# engine in src/gopetrol/rules reads it and evaluates it. Adding a rule must
-# never require a code change.
+# Violation rules (plan v2). This file is the only place rule logic is defined.
 #
 # Condition grammar (all keys optional, all must pass):
 #   all:  [state, ...]   every listed state must be true
 #   any:  [state, ...]   at least one must be true
 #   none: [state, ...]   none may be true
-# States come from classes.yaml -> derived_states.
 #
 # Per rule:
+#   module      unloading | forecourt
 #   sustain_s   how long the condition must hold before an alert fires
 #   cooldown_s  minimum gap between two alerts of the same rule at one site
 #   severity    info | warning | critical
-#   site_scope  true  -> evaluated per site, state kept between visits
-#               false -> evaluated per continuous stream segment
+#   vlm_question  optional question for the Tier-2 VLM verifier
+#   enabled     station can switch rules off; this is the default
+#   site_scope  true -> evaluated per site, state kept between visits
 
-version: 1
+version: 2
+
+# Regulatory basis (see docs/REGULATIONS.md; this is a map, not legal advice):
+# grounding_missing        -> 1937 Form Q 4(b), 5(c); 2025 draft 75
+# grounding_unverified     -> detector-miss fallback, not a legal violation
+# tanker_moving_while_...  -> 1937 Form Q 4(a); 1937 r.73(i); 2025 draft 76, 77
+# no_extinguisher          -> 1937 Form Q 5(a); 2025 draft 69; OGRA 17.2.4.2 (forecourt)
+# unattended_transfer      -> 1937 Form Q 3; 1937 r.73(iv); 2025 draft 70, 73(2)
+# fire_or_smoke            -> 1937 r.63/91; 2025 draft 81; OGRA 17.2.4.1
+# smoking_or_open_flame    -> 1937 r.63/91; 2025 draft 81; OGRA 17.2.4.1
+# phone_use_at_pump        -> OGRA 17.2.4.3 sign wording; client SOP decides
+# restricted_zone_intrusion-> derived from separation/attendance/parking rules; site zone config
 
 geometry:
   # Normalised by the tanker box diagonal, so it works across camera distances.
@@ -26,33 +36,49 @@ geometry:
 
 smoothing:
   window_frames: 15
-  # a state must be seen this many times inside the window ...
   presence_min_hits: 3
-  # ... and hold for this many consecutive observations
   min_consecutive_frames: 10
-  # floor applied when a rule omits sustain_s
   min_duration_s: 3.0
 
 sparse_mode:
-  # cameras may only see a site for a few seconds per visit
   enabled: true
   state_ttl_s: 900
-  # reuse the last known state for this long after the last frame of a visit
   carry_over_s: 120
 
 rules:
+  # ---------------- Module A: tanker unloading ----------------
   - id: grounding_missing
-    name: Unloading without grounding clamp connected
+    module: unloading
+    name: Grounding clamp visible but not connected during unloading
     enabled: true
     severity: critical
     site_scope: true
     sustain_s: 5
     cooldown_s: 120
+    vlm_question: Is the grounding clamp attached to both the tanker and the grounding point?
     when:
-      all: [unloading_active]
+      all: [unloading_active, clamp_disconnected_visible]
       none: [clamp_connected]
 
+  # Detector miss / occlusion fallback. This is deliberately a warning, not a
+  # critical violation: the clamp may be present but not detected, or only a
+  # generic clamp box is visible and connection cannot be read. The operator
+  # must confirm before the event is treated as a real grounding failure.
+  - id: grounding_unverified
+    module: unloading
+    name: Grounding state unverified - operator confirmation required
+    enabled: true
+    severity: warning
+    site_scope: true
+    sustain_s: 10
+    cooldown_s: 300
+    vlm_question: Is a grounding clamp visible anywhere between the tanker and the grounding point?
+    when:
+      all: [unloading_active]
+      none: [clamp_connected, clamp_disconnected_visible]
+
   - id: tanker_moving_while_unloading
+    module: unloading
     name: Tanker moved during unloading
     enabled: true
     severity: critical
@@ -63,6 +89,7 @@ rules:
       all: [unloading_active, tanker_moving]
 
   - id: no_extinguisher
+    module: unloading
     name: Unloading started without a deployed fire extinguisher
     enabled: true
     severity: critical
@@ -74,6 +101,7 @@ rules:
       none: [extinguisher_deployed]
 
   - id: unattended_transfer
+    module: unloading
     name: Unattended transfer
     enabled: true
     severity: warning
@@ -85,6 +113,7 @@ rules:
       none: [personnel_present]
 
   - id: step_out_of_order
+    module: unloading
     name: SOP step sequence violation
     enabled: true
     severity: warning
@@ -93,3 +122,87 @@ rules:
     cooldown_s: 300
     when:
       all: [unloading_active, safety_protection_skipped]
+
+  - id: restricted_zone_intrusion
+    module: unloading
+    name: Person or vehicle inside the restricted zone during transfer
+    enabled: true
+    severity: critical
+    site_scope: true
+    sustain_s: 3
+    cooldown_s: 120
+    when:
+      all: [unloading_active]
+      any: [person_in_restricted_zone, tanker_in_restricted_zone]
+
+  # ---------------- Module B: forecourt ----------------
+  - id: fire_or_smoke
+    module: forecourt
+    name: Fire or smoke visible
+    enabled: true
+    severity: critical
+    site_scope: false
+    sustain_s: 1
+    cooldown_s: 60
+    when:
+      all: [fire_or_smoke_visible]
+
+  - id: extinguisher_missing
+    module: forecourt
+    name: No fire extinguisher visible in the pump zone
+    enabled: true
+    severity: warning
+    site_scope: true
+    sustain_s: 300
+    cooldown_s: 600
+    when:
+      none: [fire_extinguisher_in_pump_zone]
+
+  # Tier-2 rules. Flags stay false until the VLM verifier is enabled.
+  - id: smoking_or_open_flame
+    module: forecourt
+    name: Person smoking or holding an open flame at the pump
+    enabled: false
+    severity: critical
+    site_scope: false
+    sustain_s: 0
+    cooldown_s: 60
+    vlm_question: Is any person smoking, holding a cigarette, or holding an open flame in the pump area?
+    when:
+      all: [smoking_or_open_flame]
+
+  - id: phone_use_at_pump
+    module: forecourt
+    name: Person using a phone at the pump
+    enabled: false
+    severity: warning
+    site_scope: false
+    sustain_s: 0
+    cooldown_s: 120
+    vlm_question: Is any person holding or using a mobile phone in the pump area?
+    when:
+      all: [phone_use_at_pump]
+
+  - id: spill_or_leak
+    module: forecourt
+    name: Liquid spill or leak near pump or tanker
+    enabled: false
+    severity: warning
+    site_scope: false
+    sustain_s: 0
+    cooldown_s: 300
+    vlm_question: Is there a liquid pool, spill, or visible leak on the ground near the pump or tanker?
+    when:
+      all: [spill_or_leak]
+
+  - id: nozzle_unattended
+    module: forecourt
+    name: Nozzle out of holster with no person nearby
+    enabled: false
+    severity: warning
+    site_scope: false
+    sustain_s: 30
+    cooldown_s: 120
+    when:
+      all: [nozzle_out_of_holster]
+      none: [person_in_pump_zone]

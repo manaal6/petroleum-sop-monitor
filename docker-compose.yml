@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  gopetrol-api:
+    build: .
+    container_name: gopetrol-api
+    ports:
+      - "8000:8000"
+    environment:
+      - GOPETROL_DATA_ROOT=/data
+      - GOPETROL_RUN_DIR=/app/runs/demo
+    volumes:
+      - dataset_volume:/data
+      - ./models:/app/models
+      - ./runs:/app/runs
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+  gopetrol-dashboard:
+    build: .
+    container_name: gopetrol-dashboard
+    command: streamlit run app/dashboard.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+    ports:
+      - "8501:8501"
+    environment:
+      - GOPETROL_RUN_DIR=/app/runs/demo
+    volumes:
+      - ./runs:/app/runs
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+volumes:
+  dataset_volume:

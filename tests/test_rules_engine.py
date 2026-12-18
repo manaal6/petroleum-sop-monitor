@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from gopetrol.config import load_classes, load_rules
 from gopetrol.rules.engine import RulesEngine
+from gopetrol.rules.states import derive_states
 from gopetrol.rules.types import Detection, Observation
 
 TANKER = Detection("tanker", 0.9, (0.0, 0.0, 200.0, 100.0))
@@ -61,14 +62,127 @@ def of(alerts, rule_id: str):
     return [a for a in alerts if a.rule_id == rule_id]
 
 
-def test_grounding_violation_fires_after_sustain() -> None:
-    alerts = feed(make_engine(), 20, hose=True, person=True)
+GEOMETRY = {
+    "clamp_to_tanker_max": 0.35,
+    "hose_to_tanker_max": 0.45,
+    "extinguisher_to_tanker_max": 1.50,
+    "person_to_tanker_max": 1.50,
+}
+
+
+def test_fine_connected_labels_set_states_directly() -> None:
+    obs = Observation(
+        0.0,
+        "s1",
+        (
+            Detection("tanker_moving_false", 0.9, (0.0, 0.0, 200.0, 100.0)),
+            Detection("clamp_connected", 0.9, (90.0, 40.0, 110.0, 60.0)),
+            Detection("discharge_connected", 0.9, (100.0, 45.0, 130.0, 65.0)),
+            Detection("extinguisher_deployed", 0.9, (220.0, 40.0, 260.0, 80.0)),
+            Detection("staff_operating", 0.9, (90.0, 60.0, 130.0, 160.0)),
+        ),
+    )
+    states = derive_states(obs, GEOMETRY)
+    assert states["clamp_connected"] is True
+    assert states["hose_connected"] is True
+    assert states["extinguisher_deployed"] is True
+    assert states["personnel_present"] is True
+
+
+def test_fine_disconnected_clamp_overrides_geometry() -> None:
+    obs = Observation(
+        0.0,
+        "s1",
+        (
+            Detection("tanker_stopped_true", 0.9, (0.0, 0.0, 200.0, 100.0)),
+            Detection("clamp_disconnected", 0.9, (90.0, 40.0, 110.0, 60.0)),
+            Detection("discharge_connected", 0.9, (100.0, 45.0, 130.0, 65.0)),
+        ),
+    )
+    states = derive_states(obs, GEOMETRY)
+    assert states["clamp_connected"] is False
+    assert states["hose_connected"] is True
+
+
+def test_fine_moving_label_sets_tanker_moving_without_tracker() -> None:
+    obs = Observation(
+        0.0,
+        "s1",
+        (Detection("tanker_moving_true", 0.9, (0.0, 0.0, 200.0, 100.0)),),
+    )
+    assert derive_states(obs, GEOMETRY)["tanker_moving"] is True
+
+
+def test_fine_labels_fire_unverified_alert_end_to_end() -> None:
+    engine = make_engine(sparse=False)
+    alerts = []
+    for i in range(20):
+        obs = Observation(
+            timestamp=float(i),
+            site_id="s1",
+            detections=(
+                Detection("tanker_stopped_true", 0.9, (0.0, 0.0, 200.0, 100.0)),
+                Detection("discharge_connected", 0.9, (100.0, 45.0, 130.0, 65.0)),
+                Detection("staff_standing", 0.9, (90.0, 60.0, 130.0, 160.0)),
+            ),
+            frame_id=f"f{i}",
+        )
+        alerts.extend(engine.update(obs))
+    assert of(alerts, "grounding_unverified")
+    assert of(alerts, "grounding_missing") == []
+
+
+def test_grounding_missing_fires_when_disconnected_clamp_is_visible() -> None:
+    engine = make_engine(sparse=False)
+    alerts = []
+    for i in range(20):
+        obs = Observation(
+            timestamp=float(i),
+            site_id="s1",
+            detections=(
+                Detection("tanker_stopped_true", 0.9, (0.0, 0.0, 200.0, 100.0)),
+                Detection("clamp_disconnected", 0.9, (90.0, 40.0, 110.0, 60.0)),
+                Detection("discharge_connected", 0.9, (100.0, 45.0, 130.0, 65.0)),
+            ),
+            frame_id=f"f{i}",
+        )
+        alerts.extend(engine.update(obs))
     hits = of(alerts, "grounding_missing")
     assert len(hits) == 1
-    assert 14 <= hits[0].timestamp <= 16
     assert hits[0].severity == "critical"
-    assert hits[0].states["unloading_active"] is True
+    assert hits[0].states["clamp_visible"] is True
+    assert hits[0].states["clamp_disconnected_visible"] is True
     assert hits[0].states["clamp_connected"] is False
+
+
+def test_generic_clamp_box_is_unverified_not_critical() -> None:
+    engine = make_engine(sparse=False)
+    alerts = []
+    for i in range(20):
+        obs = Observation(
+            timestamp=float(i),
+            site_id="s1",
+            detections=(
+                Detection("tanker_stopped_true", 0.9, (0.0, 0.0, 200.0, 100.0)),
+                Detection("grounding_clamp", 0.9, (400.0, 400.0, 420.0, 420.0)),
+                Detection("discharge_connected", 0.9, (100.0, 45.0, 130.0, 65.0)),
+            ),
+            frame_id=f"f{i}",
+        )
+        alerts.extend(engine.update(obs))
+    assert of(alerts, "grounding_missing") == []
+    assert of(alerts, "grounding_unverified")
+
+
+def test_grounding_unverified_fires_after_sustain_when_no_clamp_is_seen() -> None:
+    alerts = feed(make_engine(), 20, hose=True, person=True)
+    hits = of(alerts, "grounding_unverified")
+    assert len(hits) == 1
+    assert 18 <= hits[0].timestamp <= 20
+    assert hits[0].severity == "warning"
+    assert hits[0].states["unloading_active"] is True
+    assert hits[0].states["clamp_visible"] is False
+    assert of(alerts, "grounding_missing") == []
 
 
 def test_grounding_does_not_fire_when_clamp_is_connected() -> None:
@@ -116,7 +230,7 @@ def test_correct_step_order_does_not_flag_sequence() -> None:
 
 def test_alert_cooldown_prevents_spam() -> None:
     alerts = feed(make_engine(), 40, hose=True, person=True)
-    assert len(of(alerts, "grounding_missing")) == 1
+    assert len(of(alerts, "grounding_unverified")) == 1
 
 
 def test_sparse_mode_carries_protective_state_over_a_gap() -> None:
@@ -131,14 +245,14 @@ def test_carry_over_expires() -> None:
     feed(eng, 10, clamp=True, hose=True, person=True)
     feed(eng, 10, start=20.0, hose=True, person=True)
     alerts = feed(eng, 15, start=200.0, hose=True, person=True)
-    assert of(alerts, "grounding_missing")
+    assert of(alerts, "grounding_unverified")
 
 
 def test_sparse_disabled_does_not_carry_state() -> None:
     eng = make_engine(sparse=False)
     feed(eng, 10, clamp=True, hose=True, person=True)
     alerts = feed(eng, 20, start=20.0, hose=True, person=True)
-    assert of(alerts, "grounding_missing")
+    assert of(alerts, "grounding_unverified")
 
 
 def test_sites_do_not_share_state() -> None:
@@ -153,4 +267,4 @@ def test_reset_clears_site_state() -> None:
     feed(eng, 20, hose=True, person=True)
     eng.reset("s1")
     alerts = feed(eng, 20, hose=True, person=True)
-    assert of(alerts, "grounding_missing")
+    assert of(alerts, "grounding_unverified")

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from gopetrol.logging_utils import get_logger
+from gopetrol.rules.labels import detection_coarse_label
 from gopetrol.rules.smoothing import Smoother
 from gopetrol.rules.states import derive_states
 from gopetrol.rules.steps import StepMachine
@@ -36,6 +37,8 @@ class Rule:
     sustain_s: float
     cooldown_s: float
     when: dict[str, list[str]]
+    module: str = ""
+    vlm_question: str | None = None
 
 
 def parse_rules(doc: Mapping[str, Any], default_sustain: float = 0.0) -> list[Rule]:
@@ -51,6 +54,8 @@ def parse_rules(doc: Mapping[str, Any], default_sustain: float = 0.0) -> list[Ru
                 sustain_s=float(raw.get("sustain_s", default_sustain)),
                 cooldown_s=float(raw.get("cooldown_s", 0.0)),
                 when={k: list(v) for k, v in raw.get("when", {}).items()},
+                module=str(raw.get("module", "")),
+                vlm_question=raw.get("vlm_question"),
             )
         )
     return rules
@@ -64,6 +69,7 @@ class SiteState:
     last_alert: dict[str, float] = field(default_factory=dict)
     last_true_ts: dict[str, float] = field(default_factory=dict)
     last_ts: float | None = None
+    last_states: dict[str, bool] = field(default_factory=dict)
 
     def reset_runtime(self) -> None:
         self.smoother.reset()
@@ -104,7 +110,7 @@ class RulesEngine:
     def _apply_carry(self, site: SiteState, raw: dict[str, bool], obs: Observation, now: float) -> dict[str, bool]:
         if not self.sparse_enabled:
             return raw
-        present = {d.label for d in obs.detections}
+        present = {detection_coarse_label(d) for d in obs.detections}
         for state, label in CARRY_STATES.items():
             if raw.get(state):
                 continue
@@ -131,6 +137,7 @@ class RulesEngine:
         site = self._site(obs.site_id, now)
 
         raw = derive_states(obs, self.geometry)
+        raw.update({k: bool(v) for k, v in obs.flags.items()})
         raw = self._apply_carry(site, raw, obs, now)
         smoothed = site.smoother.update(raw)
         for state in CARRY_STATES:
@@ -143,6 +150,12 @@ class RulesEngine:
             smoothed.get("hose_connected") or obs.step == "oil_unloading"
         )
         states.update(flags)
+
+        confidence = (
+            sum(d.confidence for d in obs.detections) / len(obs.detections)
+            if obs.detections
+            else 0.0
+        )
 
         alerts: list[Alert] = []
         for rule in self.rules:
@@ -162,13 +175,23 @@ class RulesEngine:
                     started_at=started,
                     states=dict(states),
                     frame_id=obs.frame_id,
+                    confidence=round(confidence, 4),
                 )
                 alerts.append(alert)
                 site.last_alert[rule.id] = now
                 log.info("alert %s at %s (sustained %.1fs)", rule.id, obs.site_id, sustained)
 
         site.last_ts = now
+        site.last_states = dict(states)
         return alerts
+
+    def current_states(self, site_id: str) -> dict[str, bool]:
+        site = self._sites.get(site_id)
+        return dict(site.last_states) if site else {}
+
+    def current_step(self, site_id: str) -> str | None:
+        site = self._sites.get(site_id)
+        return site.steps.current if site else None
 
     def reset(self, site_id: str | None = None) -> None:
         if site_id is None:

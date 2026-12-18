@@ -1,0 +1,12 @@
+{
+  "selected_frames": 276,
+  "label_studio_tasks": 276,
+  "detections_by_class": {
+    "person": 150,
+    "tanker": 42
+  },
+  "focus_crops": 0,
+  "focus_crop_counts": {},
+  "frames": 276,
+  "out": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\label_batch"
+}

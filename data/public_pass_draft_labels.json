@@ -1,0 +1,13 @@
+[
+  {"video": "fL1Daxxlfp8", "time_s": 10.0, "label": "clamp_not_connected", "box": [0.08, 0.36, 0.24, 0.52], "note": "clamp held in hand"},
+  {"video": "fL1Daxxlfp8", "time_s": 12.0, "label": "clamp_not_connected", "box": [0.08, 0.35, 0.24, 0.51], "note": "clamp held in hand"},
+  {"video": "fL1Daxxlfp8", "time_s": 15.0, "label": "clamp_not_connected", "box": [0.08, 0.41, 0.23, 0.57], "note": "clamp held in hand"},
+  {"video": "fL1Daxxlfp8", "time_s": 20.0, "label": "clamp_not_connected", "box": [0.09, 0.40, 0.21, 0.54], "note": "clamp held in hand"},
+  {"video": "fL1Daxxlfp8", "time_s": 23.0, "label": "clamp_not_connected", "box": [0.055, 0.40, 0.15, 0.55], "note": "clamp held in hand"},
+  {"video": "oKvK8p9ZHRc", "time_s": 11.01, "label": "clamp_connected", "box": [0.69, 0.14, 1.0, 0.36], "note": "clamp grips flat bar"},
+  {"video": "oKvK8p9ZHRc", "time_s": 14.01, "label": "clamp_connected", "box": [0.60, 0.30, 0.84, 0.51], "note": "clamp grips flat bar"},
+  {"video": "oKvK8p9ZHRc", "time_s": 16.02, "label": "clamp_connected", "box": [0.63, 0.38, 0.87, 0.58], "note": "clamp grips flat bar"},
+  {"video": "oKvK8p9ZHRc", "time_s": 19.02, "label": "clamp_connected", "box": [0.68, 0.53, 0.91, 0.75], "note": "clamp at right, needs review"},
+  {"video": "Bd5NHHfoxpk", "time_s": 204.16, "label": "clamp_connected", "box": [0.30, 0.16, 0.98, 0.99], "note": "close-up clamp on strip"},
+  {"video": "8A3CQu0k6zw", "time_s": 7.01, "label": "clamp_not_connected", "box": [0.71, 0.31, 0.88, 0.62], "note": "gloved hand carrying clamp; needs review"}
+]

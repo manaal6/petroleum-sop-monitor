@@ -1,0 +1,46 @@
+# Example station. Copy per station during onboarding (plan v2, section 4).
+# Zone polygons are pixel coordinates on a still frame, clockwise or not.
+
+site_id: demo_station
+
+camera:
+  source: null          # file path or RTSP URL; overridden by the CLI
+  width: 1280
+  height: 720
+  fps: 10
+
+zones:
+  unloading_zone:
+    - [40, 40]
+    - [600, 40]
+    - [600, 700]
+    - [40, 700]
+  pump_zone:
+    - [660, 40]
+    - [1240, 40]
+    - [1240, 700]
+    - [660, 700]
+  restricted_zone:
+    - [620, 300]
+    - [900, 300]
+    - [900, 700]
+    - [620, 700]
+
+# null means "use the defaults in configs/rules.yaml"
+enabled_rules:
+  - grounding_missing
+  - grounding_unverified
+  - tanker_moving_while_unloading
+  - no_extinguisher
+  - unattended_transfer
+  - step_out_of_order
+  - restricted_zone_intrusion
+  - fire_or_smoke
+  - extinguisher_missing
+
+# Per-station threshold overrides, merged over rules.yaml geometry.
+thresholds:
+  clamp_to_tanker_max: 0.35
+  hose_to_tanker_max: 0.45
+  extinguisher_to_tanker_max: 1.50
+  person_to_tanker_max: 1.50

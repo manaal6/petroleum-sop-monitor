@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from typing import Mapping
 
+from gopetrol.rules.labels import FINE_STATE_VALUES, coarse_label
 from gopetrol.rules.types import Detection, Observation
 
 # state -> (detector class that evidences it, geometry threshold key)
@@ -45,24 +46,55 @@ def normalized_distance(a: Detection, b: Detection) -> float:
 
 
 def derive_states(obs: Observation, geometry: Mapping[str, float]) -> dict[str, bool]:
-    tankers = [d for d in obs.detections if d.label == "tanker"]
     states: dict[str, bool] = {
         "clamp_connected": False,
+        "clamp_visible": False,
+        "clamp_disconnected_visible": False,
         "hose_connected": False,
         "extinguisher_deployed": False,
         "personnel_present": False,
         "tanker_moving": bool(obs.tanker_moving),
     }
+    detections: list[Detection] = []
+    explicit: set[str] = set()
+
+    for det in obs.detections:
+        fine = det.fine_label or det.label
+        detections.append(
+            Detection(
+                label=coarse_label(fine),
+                confidence=det.confidence,
+                box=det.box,
+                track_id=det.track_id,
+                fine_label=fine,
+            )
+        )
+        if det.label == "grounding_clamp" or fine in {
+            "clamp_connected",
+            "clamp_disconnected",
+            "clamp_floating",
+            "clamp_not_connected",
+        }:
+            states["clamp_visible"] = True
+        if fine in {"clamp_disconnected", "clamp_floating", "clamp_not_connected"}:
+            states["clamp_disconnected_visible"] = True
+        for state, value in FINE_STATE_VALUES.get(fine, {}).items():
+            states[state] = bool(states.get(state)) or value
+            explicit.add(state)
+
+    tankers = [d for d in detections if d.label == "tanker"]
 
     if not tankers:
         # No tanker in view: relations are unknowable. Personnel falls back to
         # "any person", which only matters when a step label says unloading.
-        states["personnel_present"] = any(d.label == "person" for d in obs.detections)
+        states["personnel_present"] = any(d.label == "person" for d in detections)
         return states
 
     for state, (label, key) in PRESENCE_STATES.items():
+        if state in explicit:
+            continue
         threshold = float(geometry.get(key, 0.0))
-        for det in obs.detections:
+        for det in detections:
             if det.label != label:
                 continue
             if min(normalized_distance(det, t) for t in tankers) <= threshold:

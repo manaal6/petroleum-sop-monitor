@@ -1,0 +1,4113 @@
+{
+  "videos": 11,
+  "frames_kept": 988,
+  "videos_ok": 11,
+  "results": [
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\6GPixDDL2VE.f605.mp4",
+      "source_stem": "6GPixDDL2VE.f605",
+      "fps": 25.0,
+      "duration_s": 411.08,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 10277,
+      "frames_kept": 121,
+      "duplicate_skips": 60,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0002.28.jpg",
+          "time_s": 2.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0004.56.jpg",
+          "time_s": 4.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0006.84.jpg",
+          "time_s": 6.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0009.12.jpg",
+          "time_s": 9.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0011.40.jpg",
+          "time_s": 11.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0015.96.jpg",
+          "time_s": 15.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0018.24.jpg",
+          "time_s": 18.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0034.20.jpg",
+          "time_s": 34.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0036.48.jpg",
+          "time_s": 36.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0038.76.jpg",
+          "time_s": 38.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0041.04.jpg",
+          "time_s": 41.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0043.32.jpg",
+          "time_s": 43.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0045.60.jpg",
+          "time_s": 45.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0050.16.jpg",
+          "time_s": 50.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0052.44.jpg",
+          "time_s": 52.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0054.72.jpg",
+          "time_s": 54.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0057.00.jpg",
+          "time_s": 57.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0063.84.jpg",
+          "time_s": 63.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0068.40.jpg",
+          "time_s": 68.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0070.68.jpg",
+          "time_s": 70.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0072.96.jpg",
+          "time_s": 72.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0079.80.jpg",
+          "time_s": 79.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0086.64.jpg",
+          "time_s": 86.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0088.92.jpg",
+          "time_s": 88.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0091.20.jpg",
+          "time_s": 91.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0095.76.jpg",
+          "time_s": 95.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0098.04.jpg",
+          "time_s": 98.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0102.60.jpg",
+          "time_s": 102.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0104.88.jpg",
+          "time_s": 104.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0107.16.jpg",
+          "time_s": 107.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0111.72.jpg",
+          "time_s": 111.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0114.00.jpg",
+          "time_s": 114.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0116.28.jpg",
+          "time_s": 116.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0132.24.jpg",
+          "time_s": 132.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0134.52.jpg",
+          "time_s": 134.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0136.80.jpg",
+          "time_s": 136.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0143.64.jpg",
+          "time_s": 143.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0145.92.jpg",
+          "time_s": 145.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0148.20.jpg",
+          "time_s": 148.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0150.48.jpg",
+          "time_s": 150.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0152.76.jpg",
+          "time_s": 152.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0157.32.jpg",
+          "time_s": 157.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0159.60.jpg",
+          "time_s": 159.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0161.88.jpg",
+          "time_s": 161.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0164.16.jpg",
+          "time_s": 164.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0171.00.jpg",
+          "time_s": 171.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0173.28.jpg",
+          "time_s": 173.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0177.84.jpg",
+          "time_s": 177.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0180.12.jpg",
+          "time_s": 180.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0182.40.jpg",
+          "time_s": 182.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0184.68.jpg",
+          "time_s": 184.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0186.96.jpg",
+          "time_s": 186.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0189.24.jpg",
+          "time_s": 189.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0191.52.jpg",
+          "time_s": 191.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0193.80.jpg",
+          "time_s": 193.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0207.48.jpg",
+          "time_s": 207.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0225.72.jpg",
+          "time_s": 225.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0228.00.jpg",
+          "time_s": 228.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0230.28.jpg",
+          "time_s": 230.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0232.56.jpg",
+          "time_s": 232.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0234.84.jpg",
+          "time_s": 234.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0253.08.jpg",
+          "time_s": 253.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0255.36.jpg",
+          "time_s": 255.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0257.64.jpg",
+          "time_s": 257.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0259.92.jpg",
+          "time_s": 259.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0262.20.jpg",
+          "time_s": 262.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0269.04.jpg",
+          "time_s": 269.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0273.60.jpg",
+          "time_s": 273.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0282.72.jpg",
+          "time_s": 282.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0285.00.jpg",
+          "time_s": 285.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0287.28.jpg",
+          "time_s": 287.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0289.56.jpg",
+          "time_s": 289.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0291.84.jpg",
+          "time_s": 291.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0294.12.jpg",
+          "time_s": 294.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0298.68.jpg",
+          "time_s": 298.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0300.96.jpg",
+          "time_s": 300.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0307.80.jpg",
+          "time_s": 307.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0310.08.jpg",
+          "time_s": 310.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0312.36.jpg",
+          "time_s": 312.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0314.64.jpg",
+          "time_s": 314.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0316.92.jpg",
+          "time_s": 316.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0321.48.jpg",
+          "time_s": 321.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0323.76.jpg",
+          "time_s": 323.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0326.04.jpg",
+          "time_s": 326.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0328.32.jpg",
+          "time_s": 328.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0330.60.jpg",
+          "time_s": 330.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0332.88.jpg",
+          "time_s": 332.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0335.16.jpg",
+          "time_s": 335.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0337.44.jpg",
+          "time_s": 337.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0339.72.jpg",
+          "time_s": 339.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0344.28.jpg",
+          "time_s": 344.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0346.56.jpg",
+          "time_s": 346.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0348.84.jpg",
+          "time_s": 348.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0351.12.jpg",
+          "time_s": 351.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0353.40.jpg",
+          "time_s": 353.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0355.68.jpg",
+          "time_s": 355.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0357.96.jpg",
+          "time_s": 357.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0360.24.jpg",
+          "time_s": 360.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0362.52.jpg",
+          "time_s": 362.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0364.80.jpg",
+          "time_s": 364.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0367.08.jpg",
+          "time_s": 367.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0369.36.jpg",
+          "time_s": 369.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0371.64.jpg",
+          "time_s": 371.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0373.92.jpg",
+          "time_s": 373.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0376.20.jpg",
+          "time_s": 376.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0378.48.jpg",
+          "time_s": 378.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0380.76.jpg",
+          "time_s": 380.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0383.04.jpg",
+          "time_s": 383.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0385.32.jpg",
+          "time_s": 385.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0387.60.jpg",
+          "time_s": 387.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0389.88.jpg",
+          "time_s": 389.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0392.16.jpg",
+          "time_s": 392.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0394.44.jpg",
+          "time_s": 394.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0396.72.jpg",
+          "time_s": 396.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0399.00.jpg",
+          "time_s": 399.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0401.28.jpg",
+          "time_s": 401.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0403.56.jpg",
+          "time_s": 403.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0405.84.jpg",
+          "time_s": 405.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0408.12.jpg",
+          "time_s": 408.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\6GPixDDL2VE.f605\\6GPixDDL2VE.f605_0410.40.jpg",
+          "time_s": 410.4
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\Bd5NHHfoxpk.mp4",
+      "source_stem": "Bd5NHHfoxpk",
+      "fps": 25.0,
+      "duration_s": 318.88,
+      "width": 854,
+      "height": 480,
+      "frames_scanned": 7972,
+      "frames_kept": 144,
+      "duplicate_skips": 38,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0001.76.jpg",
+          "time_s": 1.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0003.52.jpg",
+          "time_s": 3.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0005.28.jpg",
+          "time_s": 5.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0007.04.jpg",
+          "time_s": 7.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0008.80.jpg",
+          "time_s": 8.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0010.56.jpg",
+          "time_s": 10.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0012.32.jpg",
+          "time_s": 12.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0014.08.jpg",
+          "time_s": 14.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0015.84.jpg",
+          "time_s": 15.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0019.36.jpg",
+          "time_s": 19.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0021.12.jpg",
+          "time_s": 21.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0022.88.jpg",
+          "time_s": 22.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0024.64.jpg",
+          "time_s": 24.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0028.16.jpg",
+          "time_s": 28.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0029.92.jpg",
+          "time_s": 29.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0031.68.jpg",
+          "time_s": 31.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0033.44.jpg",
+          "time_s": 33.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0035.20.jpg",
+          "time_s": 35.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0036.96.jpg",
+          "time_s": 36.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0038.72.jpg",
+          "time_s": 38.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0040.48.jpg",
+          "time_s": 40.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0042.24.jpg",
+          "time_s": 42.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0044.00.jpg",
+          "time_s": 44.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0045.76.jpg",
+          "time_s": 45.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0047.52.jpg",
+          "time_s": 47.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0049.28.jpg",
+          "time_s": 49.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0051.04.jpg",
+          "time_s": 51.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0052.80.jpg",
+          "time_s": 52.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0054.56.jpg",
+          "time_s": 54.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0056.32.jpg",
+          "time_s": 56.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0058.08.jpg",
+          "time_s": 58.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0059.84.jpg",
+          "time_s": 59.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0061.60.jpg",
+          "time_s": 61.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0063.36.jpg",
+          "time_s": 63.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0065.12.jpg",
+          "time_s": 65.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0066.88.jpg",
+          "time_s": 66.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0068.64.jpg",
+          "time_s": 68.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0070.40.jpg",
+          "time_s": 70.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0072.16.jpg",
+          "time_s": 72.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0073.92.jpg",
+          "time_s": 73.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0077.44.jpg",
+          "time_s": 77.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0079.20.jpg",
+          "time_s": 79.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0080.96.jpg",
+          "time_s": 80.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0082.72.jpg",
+          "time_s": 82.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0084.48.jpg",
+          "time_s": 84.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0086.24.jpg",
+          "time_s": 86.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0088.00.jpg",
+          "time_s": 88.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0089.76.jpg",
+          "time_s": 89.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0091.52.jpg",
+          "time_s": 91.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0093.28.jpg",
+          "time_s": 93.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0098.56.jpg",
+          "time_s": 98.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0102.08.jpg",
+          "time_s": 102.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0103.84.jpg",
+          "time_s": 103.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0109.12.jpg",
+          "time_s": 109.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0117.92.jpg",
+          "time_s": 117.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0119.68.jpg",
+          "time_s": 119.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0121.44.jpg",
+          "time_s": 121.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0123.20.jpg",
+          "time_s": 123.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0126.72.jpg",
+          "time_s": 126.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0130.24.jpg",
+          "time_s": 130.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0132.00.jpg",
+          "time_s": 132.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0133.76.jpg",
+          "time_s": 133.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0135.52.jpg",
+          "time_s": 135.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0137.28.jpg",
+          "time_s": 137.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0139.04.jpg",
+          "time_s": 139.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0140.80.jpg",
+          "time_s": 140.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0142.56.jpg",
+          "time_s": 142.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0146.08.jpg",
+          "time_s": 146.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0147.84.jpg",
+          "time_s": 147.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0149.60.jpg",
+          "time_s": 149.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0151.36.jpg",
+          "time_s": 151.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0153.12.jpg",
+          "time_s": 153.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0154.88.jpg",
+          "time_s": 154.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0156.64.jpg",
+          "time_s": 156.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0158.40.jpg",
+          "time_s": 158.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0160.16.jpg",
+          "time_s": 160.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0163.68.jpg",
+          "time_s": 163.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0165.44.jpg",
+          "time_s": 165.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0168.96.jpg",
+          "time_s": 168.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0172.48.jpg",
+          "time_s": 172.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0179.52.jpg",
+          "time_s": 179.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0184.80.jpg",
+          "time_s": 184.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0188.32.jpg",
+          "time_s": 188.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0190.08.jpg",
+          "time_s": 190.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0191.84.jpg",
+          "time_s": 191.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0193.60.jpg",
+          "time_s": 193.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0195.36.jpg",
+          "time_s": 195.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0197.12.jpg",
+          "time_s": 197.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0198.88.jpg",
+          "time_s": 198.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0202.40.jpg",
+          "time_s": 202.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0204.16.jpg",
+          "time_s": 204.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0205.92.jpg",
+          "time_s": 205.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0209.44.jpg",
+          "time_s": 209.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0211.20.jpg",
+          "time_s": 211.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0212.96.jpg",
+          "time_s": 212.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0214.72.jpg",
+          "time_s": 214.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0216.48.jpg",
+          "time_s": 216.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0218.24.jpg",
+          "time_s": 218.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0220.00.jpg",
+          "time_s": 220.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0221.76.jpg",
+          "time_s": 221.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0225.28.jpg",
+          "time_s": 225.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0227.04.jpg",
+          "time_s": 227.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0230.56.jpg",
+          "time_s": 230.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0232.32.jpg",
+          "time_s": 232.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0234.08.jpg",
+          "time_s": 234.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0239.36.jpg",
+          "time_s": 239.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0244.64.jpg",
+          "time_s": 244.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0246.40.jpg",
+          "time_s": 246.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0248.16.jpg",
+          "time_s": 248.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0249.92.jpg",
+          "time_s": 249.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0251.68.jpg",
+          "time_s": 251.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0253.44.jpg",
+          "time_s": 253.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0255.20.jpg",
+          "time_s": 255.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0256.96.jpg",
+          "time_s": 256.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0258.72.jpg",
+          "time_s": 258.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0260.48.jpg",
+          "time_s": 260.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0262.24.jpg",
+          "time_s": 262.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0264.00.jpg",
+          "time_s": 264.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0267.52.jpg",
+          "time_s": 267.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0269.28.jpg",
+          "time_s": 269.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0271.04.jpg",
+          "time_s": 271.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0272.80.jpg",
+          "time_s": 272.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0274.56.jpg",
+          "time_s": 274.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0276.32.jpg",
+          "time_s": 276.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0279.84.jpg",
+          "time_s": 279.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0281.60.jpg",
+          "time_s": 281.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0283.36.jpg",
+          "time_s": 283.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0285.12.jpg",
+          "time_s": 285.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0286.88.jpg",
+          "time_s": 286.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0288.64.jpg",
+          "time_s": 288.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0290.40.jpg",
+          "time_s": 290.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0292.16.jpg",
+          "time_s": 292.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0295.68.jpg",
+          "time_s": 295.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0299.20.jpg",
+          "time_s": 299.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0300.96.jpg",
+          "time_s": 300.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0302.72.jpg",
+          "time_s": 302.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0304.48.jpg",
+          "time_s": 304.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0306.24.jpg",
+          "time_s": 306.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0308.00.jpg",
+          "time_s": 308.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0309.76.jpg",
+          "time_s": 309.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0311.52.jpg",
+          "time_s": 311.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0313.28.jpg",
+          "time_s": 313.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0315.04.jpg",
+          "time_s": 315.04
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\bGkSIlhST14.mp4",
+      "source_stem": "bGkSIlhST14",
+      "fps": 23.976,
+      "duration_s": 414.79,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 9945,
+      "frames_kept": 34,
+      "duplicate_skips": 147,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0006.88.jpg",
+          "time_s": 6.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0013.76.jpg",
+          "time_s": 13.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0016.06.jpg",
+          "time_s": 16.06
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0022.94.jpg",
+          "time_s": 22.94
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0025.23.jpg",
+          "time_s": 25.23
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0036.70.jpg",
+          "time_s": 36.7
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0041.29.jpg",
+          "time_s": 41.29
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0045.88.jpg",
+          "time_s": 45.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0059.64.jpg",
+          "time_s": 59.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0080.29.jpg",
+          "time_s": 80.29
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0098.64.jpg",
+          "time_s": 98.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0126.17.jpg",
+          "time_s": 126.17
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0128.46.jpg",
+          "time_s": 128.46
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0133.05.jpg",
+          "time_s": 133.05
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0135.34.jpg",
+          "time_s": 135.34
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0137.64.jpg",
+          "time_s": 137.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0139.93.jpg",
+          "time_s": 139.93
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0144.52.jpg",
+          "time_s": 144.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0149.11.jpg",
+          "time_s": 149.11
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0162.87.jpg",
+          "time_s": 162.87
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0178.93.jpg",
+          "time_s": 178.93
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0201.87.jpg",
+          "time_s": 201.87
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0224.81.jpg",
+          "time_s": 224.81
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0240.87.jpg",
+          "time_s": 240.87
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0243.16.jpg",
+          "time_s": 243.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0263.80.jpg",
+          "time_s": 263.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0282.16.jpg",
+          "time_s": 282.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0284.45.jpg",
+          "time_s": 284.45
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0289.04.jpg",
+          "time_s": 289.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0298.21.jpg",
+          "time_s": 298.21
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0318.86.jpg",
+          "time_s": 318.86
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0341.80.jpg",
+          "time_s": 341.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\bGkSIlhST14\\bGkSIlhST14_0360.15.jpg",
+          "time_s": 360.15
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\c0taO3BqtEs.mp4",
+      "source_stem": "c0taO3BqtEs",
+      "fps": 25.0,
+      "duration_s": 187.4,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 4685,
+      "frames_kept": 130,
+      "duplicate_skips": 51,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0001.04.jpg",
+          "time_s": 1.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0003.12.jpg",
+          "time_s": 3.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0004.16.jpg",
+          "time_s": 4.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0009.36.jpg",
+          "time_s": 9.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0011.44.jpg",
+          "time_s": 11.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0012.48.jpg",
+          "time_s": 12.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0014.56.jpg",
+          "time_s": 14.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0017.68.jpg",
+          "time_s": 17.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0018.72.jpg",
+          "time_s": 18.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0022.88.jpg",
+          "time_s": 22.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0024.96.jpg",
+          "time_s": 24.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0026.00.jpg",
+          "time_s": 26.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0029.12.jpg",
+          "time_s": 29.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0030.16.jpg",
+          "time_s": 30.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0031.20.jpg",
+          "time_s": 31.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0032.24.jpg",
+          "time_s": 32.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0033.28.jpg",
+          "time_s": 33.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0034.32.jpg",
+          "time_s": 34.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0035.36.jpg",
+          "time_s": 35.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0036.40.jpg",
+          "time_s": 36.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0037.44.jpg",
+          "time_s": 37.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0038.48.jpg",
+          "time_s": 38.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0039.52.jpg",
+          "time_s": 39.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0040.56.jpg",
+          "time_s": 40.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0041.60.jpg",
+          "time_s": 41.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0042.64.jpg",
+          "time_s": 42.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0043.68.jpg",
+          "time_s": 43.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0044.72.jpg",
+          "time_s": 44.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0045.76.jpg",
+          "time_s": 45.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0046.80.jpg",
+          "time_s": 46.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0047.84.jpg",
+          "time_s": 47.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0048.88.jpg",
+          "time_s": 48.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0050.96.jpg",
+          "time_s": 50.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0055.12.jpg",
+          "time_s": 55.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0056.16.jpg",
+          "time_s": 56.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0057.20.jpg",
+          "time_s": 57.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0058.24.jpg",
+          "time_s": 58.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0059.28.jpg",
+          "time_s": 59.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0060.32.jpg",
+          "time_s": 60.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0061.36.jpg",
+          "time_s": 61.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0062.40.jpg",
+          "time_s": 62.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0063.44.jpg",
+          "time_s": 63.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0065.52.jpg",
+          "time_s": 65.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0068.64.jpg",
+          "time_s": 68.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0069.68.jpg",
+          "time_s": 69.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0070.72.jpg",
+          "time_s": 70.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0071.76.jpg",
+          "time_s": 71.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0072.80.jpg",
+          "time_s": 72.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0073.84.jpg",
+          "time_s": 73.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0074.88.jpg",
+          "time_s": 74.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0075.92.jpg",
+          "time_s": 75.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0076.96.jpg",
+          "time_s": 76.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0078.00.jpg",
+          "time_s": 78.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0079.04.jpg",
+          "time_s": 79.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0080.08.jpg",
+          "time_s": 80.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0081.12.jpg",
+          "time_s": 81.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0082.16.jpg",
+          "time_s": 82.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0083.20.jpg",
+          "time_s": 83.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0084.24.jpg",
+          "time_s": 84.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0085.28.jpg",
+          "time_s": 85.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0086.32.jpg",
+          "time_s": 86.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0087.36.jpg",
+          "time_s": 87.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0088.40.jpg",
+          "time_s": 88.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0089.44.jpg",
+          "time_s": 89.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0090.48.jpg",
+          "time_s": 90.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0091.52.jpg",
+          "time_s": 91.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0092.56.jpg",
+          "time_s": 92.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0094.64.jpg",
+          "time_s": 94.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0098.80.jpg",
+          "time_s": 98.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0099.84.jpg",
+          "time_s": 99.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0107.12.jpg",
+          "time_s": 107.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0108.16.jpg",
+          "time_s": 108.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0109.20.jpg",
+          "time_s": 109.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0110.24.jpg",
+          "time_s": 110.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0111.28.jpg",
+          "time_s": 111.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0112.32.jpg",
+          "time_s": 112.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0113.36.jpg",
+          "time_s": 113.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0114.40.jpg",
+          "time_s": 114.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0115.44.jpg",
+          "time_s": 115.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0116.48.jpg",
+          "time_s": 116.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0117.52.jpg",
+          "time_s": 117.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0118.56.jpg",
+          "time_s": 118.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0119.60.jpg",
+          "time_s": 119.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0120.64.jpg",
+          "time_s": 120.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0121.68.jpg",
+          "time_s": 121.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0122.72.jpg",
+          "time_s": 122.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0123.76.jpg",
+          "time_s": 123.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0124.80.jpg",
+          "time_s": 124.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0125.84.jpg",
+          "time_s": 125.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0126.88.jpg",
+          "time_s": 126.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0127.92.jpg",
+          "time_s": 127.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0128.96.jpg",
+          "time_s": 128.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0130.00.jpg",
+          "time_s": 130.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0131.04.jpg",
+          "time_s": 131.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0132.08.jpg",
+          "time_s": 132.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0133.12.jpg",
+          "time_s": 133.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0134.16.jpg",
+          "time_s": 134.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0135.20.jpg",
+          "time_s": 135.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0136.24.jpg",
+          "time_s": 136.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0137.28.jpg",
+          "time_s": 137.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0138.32.jpg",
+          "time_s": 138.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0139.36.jpg",
+          "time_s": 139.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0140.40.jpg",
+          "time_s": 140.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0141.44.jpg",
+          "time_s": 141.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0142.48.jpg",
+          "time_s": 142.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0143.52.jpg",
+          "time_s": 143.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0144.56.jpg",
+          "time_s": 144.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0145.60.jpg",
+          "time_s": 145.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0146.64.jpg",
+          "time_s": 146.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0148.72.jpg",
+          "time_s": 148.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0150.80.jpg",
+          "time_s": 150.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0159.12.jpg",
+          "time_s": 159.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0162.24.jpg",
+          "time_s": 162.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0163.28.jpg",
+          "time_s": 163.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0164.32.jpg",
+          "time_s": 164.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0165.36.jpg",
+          "time_s": 165.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0166.40.jpg",
+          "time_s": 166.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0167.44.jpg",
+          "time_s": 167.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0168.48.jpg",
+          "time_s": 168.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0169.52.jpg",
+          "time_s": 169.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0170.56.jpg",
+          "time_s": 170.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0171.60.jpg",
+          "time_s": 171.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0172.64.jpg",
+          "time_s": 172.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0173.68.jpg",
+          "time_s": 173.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0175.76.jpg",
+          "time_s": 175.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0176.80.jpg",
+          "time_s": 176.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0177.84.jpg",
+          "time_s": 177.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0178.88.jpg",
+          "time_s": 178.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0179.92.jpg",
+          "time_s": 179.92
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\CG55RTvcjXs.mp4",
+      "source_stem": "CG55RTvcjXs",
+      "fps": 25.0,
+      "duration_s": 224.52,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 5613,
+      "frames_kept": 167,
+      "duplicate_skips": 15,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0001.24.jpg",
+          "time_s": 1.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0002.48.jpg",
+          "time_s": 2.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0003.72.jpg",
+          "time_s": 3.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0004.96.jpg",
+          "time_s": 4.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0006.20.jpg",
+          "time_s": 6.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0007.44.jpg",
+          "time_s": 7.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0009.92.jpg",
+          "time_s": 9.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0011.16.jpg",
+          "time_s": 11.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0012.40.jpg",
+          "time_s": 12.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0013.64.jpg",
+          "time_s": 13.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0014.88.jpg",
+          "time_s": 14.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0016.12.jpg",
+          "time_s": 16.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0017.36.jpg",
+          "time_s": 17.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0018.60.jpg",
+          "time_s": 18.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0019.84.jpg",
+          "time_s": 19.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0021.08.jpg",
+          "time_s": 21.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0022.32.jpg",
+          "time_s": 22.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0023.56.jpg",
+          "time_s": 23.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0024.80.jpg",
+          "time_s": 24.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0026.04.jpg",
+          "time_s": 26.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0027.28.jpg",
+          "time_s": 27.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0028.52.jpg",
+          "time_s": 28.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0029.76.jpg",
+          "time_s": 29.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0031.00.jpg",
+          "time_s": 31.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0033.48.jpg",
+          "time_s": 33.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0034.72.jpg",
+          "time_s": 34.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0035.96.jpg",
+          "time_s": 35.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0037.20.jpg",
+          "time_s": 37.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0038.44.jpg",
+          "time_s": 38.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0039.68.jpg",
+          "time_s": 39.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0042.16.jpg",
+          "time_s": 42.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0043.40.jpg",
+          "time_s": 43.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0045.88.jpg",
+          "time_s": 45.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0047.12.jpg",
+          "time_s": 47.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0048.36.jpg",
+          "time_s": 48.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0049.60.jpg",
+          "time_s": 49.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0050.84.jpg",
+          "time_s": 50.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0052.08.jpg",
+          "time_s": 52.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0053.32.jpg",
+          "time_s": 53.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0054.56.jpg",
+          "time_s": 54.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0055.80.jpg",
+          "time_s": 55.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0057.04.jpg",
+          "time_s": 57.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0058.28.jpg",
+          "time_s": 58.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0059.52.jpg",
+          "time_s": 59.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0060.76.jpg",
+          "time_s": 60.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0062.00.jpg",
+          "time_s": 62.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0063.24.jpg",
+          "time_s": 63.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0064.48.jpg",
+          "time_s": 64.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0065.72.jpg",
+          "time_s": 65.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0066.96.jpg",
+          "time_s": 66.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0068.20.jpg",
+          "time_s": 68.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0069.44.jpg",
+          "time_s": 69.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0070.68.jpg",
+          "time_s": 70.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0071.92.jpg",
+          "time_s": 71.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0074.40.jpg",
+          "time_s": 74.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0075.64.jpg",
+          "time_s": 75.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0076.88.jpg",
+          "time_s": 76.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0078.12.jpg",
+          "time_s": 78.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0079.36.jpg",
+          "time_s": 79.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0080.60.jpg",
+          "time_s": 80.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0081.84.jpg",
+          "time_s": 81.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0083.08.jpg",
+          "time_s": 83.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0084.32.jpg",
+          "time_s": 84.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0085.56.jpg",
+          "time_s": 85.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0086.80.jpg",
+          "time_s": 86.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0088.04.jpg",
+          "time_s": 88.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0089.28.jpg",
+          "time_s": 89.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0090.52.jpg",
+          "time_s": 90.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0091.76.jpg",
+          "time_s": 91.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0093.00.jpg",
+          "time_s": 93.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0094.24.jpg",
+          "time_s": 94.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0095.48.jpg",
+          "time_s": 95.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0096.72.jpg",
+          "time_s": 96.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0097.96.jpg",
+          "time_s": 97.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0100.44.jpg",
+          "time_s": 100.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0101.68.jpg",
+          "time_s": 101.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0102.92.jpg",
+          "time_s": 102.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0104.16.jpg",
+          "time_s": 104.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0105.40.jpg",
+          "time_s": 105.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0106.64.jpg",
+          "time_s": 106.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0107.88.jpg",
+          "time_s": 107.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0109.12.jpg",
+          "time_s": 109.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0110.36.jpg",
+          "time_s": 110.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0111.60.jpg",
+          "time_s": 111.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0112.84.jpg",
+          "time_s": 112.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0114.08.jpg",
+          "time_s": 114.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0115.32.jpg",
+          "time_s": 115.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0116.56.jpg",
+          "time_s": 116.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0117.80.jpg",
+          "time_s": 117.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0119.04.jpg",
+          "time_s": 119.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0120.28.jpg",
+          "time_s": 120.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0121.52.jpg",
+          "time_s": 121.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0122.76.jpg",
+          "time_s": 122.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0124.00.jpg",
+          "time_s": 124.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0125.24.jpg",
+          "time_s": 125.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0126.48.jpg",
+          "time_s": 126.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0127.72.jpg",
+          "time_s": 127.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0128.96.jpg",
+          "time_s": 128.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0130.20.jpg",
+          "time_s": 130.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0131.44.jpg",
+          "time_s": 131.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0132.68.jpg",
+          "time_s": 132.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0133.92.jpg",
+          "time_s": 133.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0135.16.jpg",
+          "time_s": 135.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0136.40.jpg",
+          "time_s": 136.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0137.64.jpg",
+          "time_s": 137.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0138.88.jpg",
+          "time_s": 138.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0140.12.jpg",
+          "time_s": 140.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0141.36.jpg",
+          "time_s": 141.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0145.08.jpg",
+          "time_s": 145.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0146.32.jpg",
+          "time_s": 146.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0147.56.jpg",
+          "time_s": 147.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0148.80.jpg",
+          "time_s": 148.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0150.04.jpg",
+          "time_s": 150.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0151.28.jpg",
+          "time_s": 151.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0152.52.jpg",
+          "time_s": 152.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0153.76.jpg",
+          "time_s": 153.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0155.00.jpg",
+          "time_s": 155.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0156.24.jpg",
+          "time_s": 156.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0157.48.jpg",
+          "time_s": 157.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0158.72.jpg",
+          "time_s": 158.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0159.96.jpg",
+          "time_s": 159.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0161.20.jpg",
+          "time_s": 161.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0162.44.jpg",
+          "time_s": 162.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0169.88.jpg",
+          "time_s": 169.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0171.12.jpg",
+          "time_s": 171.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0172.36.jpg",
+          "time_s": 172.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0173.60.jpg",
+          "time_s": 173.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0174.84.jpg",
+          "time_s": 174.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0176.08.jpg",
+          "time_s": 176.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0177.32.jpg",
+          "time_s": 177.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0178.56.jpg",
+          "time_s": 178.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0181.04.jpg",
+          "time_s": 181.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0182.28.jpg",
+          "time_s": 182.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0183.52.jpg",
+          "time_s": 183.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0184.76.jpg",
+          "time_s": 184.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0186.00.jpg",
+          "time_s": 186.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0187.24.jpg",
+          "time_s": 187.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0188.48.jpg",
+          "time_s": 188.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0189.72.jpg",
+          "time_s": 189.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0190.96.jpg",
+          "time_s": 190.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0192.20.jpg",
+          "time_s": 192.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0193.44.jpg",
+          "time_s": 193.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0194.68.jpg",
+          "time_s": 194.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0195.92.jpg",
+          "time_s": 195.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0197.16.jpg",
+          "time_s": 197.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0198.40.jpg",
+          "time_s": 198.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0199.64.jpg",
+          "time_s": 199.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0200.88.jpg",
+          "time_s": 200.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0203.36.jpg",
+          "time_s": 203.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0204.60.jpg",
+          "time_s": 204.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0205.84.jpg",
+          "time_s": 205.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0207.08.jpg",
+          "time_s": 207.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0208.32.jpg",
+          "time_s": 208.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0209.56.jpg",
+          "time_s": 209.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0210.80.jpg",
+          "time_s": 210.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0212.04.jpg",
+          "time_s": 212.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0213.28.jpg",
+          "time_s": 213.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0214.52.jpg",
+          "time_s": 214.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0215.76.jpg",
+          "time_s": 215.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0217.00.jpg",
+          "time_s": 217.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0218.24.jpg",
+          "time_s": 218.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0219.48.jpg",
+          "time_s": 219.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0220.72.jpg",
+          "time_s": 220.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0221.96.jpg",
+          "time_s": 221.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0223.20.jpg",
+          "time_s": 223.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\CG55RTvcjXs\\CG55RTvcjXs_0224.44.jpg",
+          "time_s": 224.44
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\db-aGM-95xM.mp4",
+      "source_stem": "db-aGM-95xM",
+      "fps": 25.0,
+      "duration_s": 443.04,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 11076,
+      "frames_kept": 149,
+      "duplicate_skips": 30,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0002.48.jpg",
+          "time_s": 2.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0004.96.jpg",
+          "time_s": 4.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0007.44.jpg",
+          "time_s": 7.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0012.40.jpg",
+          "time_s": 12.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0014.88.jpg",
+          "time_s": 14.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0017.36.jpg",
+          "time_s": 17.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0019.84.jpg",
+          "time_s": 19.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0022.32.jpg",
+          "time_s": 22.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0024.80.jpg",
+          "time_s": 24.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0027.28.jpg",
+          "time_s": 27.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0032.24.jpg",
+          "time_s": 32.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0037.20.jpg",
+          "time_s": 37.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0039.68.jpg",
+          "time_s": 39.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0042.16.jpg",
+          "time_s": 42.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0044.64.jpg",
+          "time_s": 44.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0047.12.jpg",
+          "time_s": 47.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0052.08.jpg",
+          "time_s": 52.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0054.56.jpg",
+          "time_s": 54.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0059.52.jpg",
+          "time_s": 59.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0066.96.jpg",
+          "time_s": 66.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0069.44.jpg",
+          "time_s": 69.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0071.92.jpg",
+          "time_s": 71.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0074.40.jpg",
+          "time_s": 74.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0076.88.jpg",
+          "time_s": 76.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0079.36.jpg",
+          "time_s": 79.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0081.84.jpg",
+          "time_s": 81.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0084.32.jpg",
+          "time_s": 84.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0086.80.jpg",
+          "time_s": 86.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0089.28.jpg",
+          "time_s": 89.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0091.76.jpg",
+          "time_s": 91.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0094.24.jpg",
+          "time_s": 94.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0096.72.jpg",
+          "time_s": 96.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0099.20.jpg",
+          "time_s": 99.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0101.68.jpg",
+          "time_s": 101.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0104.16.jpg",
+          "time_s": 104.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0106.64.jpg",
+          "time_s": 106.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0111.60.jpg",
+          "time_s": 111.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0114.08.jpg",
+          "time_s": 114.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0116.56.jpg",
+          "time_s": 116.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0119.04.jpg",
+          "time_s": 119.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0121.52.jpg",
+          "time_s": 121.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0124.00.jpg",
+          "time_s": 124.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0126.48.jpg",
+          "time_s": 126.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0128.96.jpg",
+          "time_s": 128.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0131.44.jpg",
+          "time_s": 131.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0133.92.jpg",
+          "time_s": 133.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0136.40.jpg",
+          "time_s": 136.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0138.88.jpg",
+          "time_s": 138.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0141.36.jpg",
+          "time_s": 141.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0143.84.jpg",
+          "time_s": 143.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0146.32.jpg",
+          "time_s": 146.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0148.80.jpg",
+          "time_s": 148.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0151.28.jpg",
+          "time_s": 151.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0153.76.jpg",
+          "time_s": 153.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0156.24.jpg",
+          "time_s": 156.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0158.72.jpg",
+          "time_s": 158.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0161.20.jpg",
+          "time_s": 161.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0163.68.jpg",
+          "time_s": 163.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0166.16.jpg",
+          "time_s": 166.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0168.64.jpg",
+          "time_s": 168.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0171.12.jpg",
+          "time_s": 171.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0173.60.jpg",
+          "time_s": 173.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0176.08.jpg",
+          "time_s": 176.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0178.56.jpg",
+          "time_s": 178.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0183.52.jpg",
+          "time_s": 183.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0186.00.jpg",
+          "time_s": 186.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0188.48.jpg",
+          "time_s": 188.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0190.96.jpg",
+          "time_s": 190.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0193.44.jpg",
+          "time_s": 193.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0198.40.jpg",
+          "time_s": 198.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0200.88.jpg",
+          "time_s": 200.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0203.36.jpg",
+          "time_s": 203.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0205.84.jpg",
+          "time_s": 205.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0208.32.jpg",
+          "time_s": 208.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0210.80.jpg",
+          "time_s": 210.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0213.28.jpg",
+          "time_s": 213.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0215.76.jpg",
+          "time_s": 215.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0218.24.jpg",
+          "time_s": 218.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0220.72.jpg",
+          "time_s": 220.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0223.20.jpg",
+          "time_s": 223.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0225.68.jpg",
+          "time_s": 225.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0228.16.jpg",
+          "time_s": 228.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0230.64.jpg",
+          "time_s": 230.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0233.12.jpg",
+          "time_s": 233.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0235.60.jpg",
+          "time_s": 235.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0240.56.jpg",
+          "time_s": 240.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0243.04.jpg",
+          "time_s": 243.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0245.52.jpg",
+          "time_s": 245.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0248.00.jpg",
+          "time_s": 248.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0250.48.jpg",
+          "time_s": 250.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0252.96.jpg",
+          "time_s": 252.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0255.44.jpg",
+          "time_s": 255.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0257.92.jpg",
+          "time_s": 257.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0260.40.jpg",
+          "time_s": 260.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0262.88.jpg",
+          "time_s": 262.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0265.36.jpg",
+          "time_s": 265.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0267.84.jpg",
+          "time_s": 267.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0270.32.jpg",
+          "time_s": 270.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0275.28.jpg",
+          "time_s": 275.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0277.76.jpg",
+          "time_s": 277.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0282.72.jpg",
+          "time_s": 282.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0287.68.jpg",
+          "time_s": 287.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0292.64.jpg",
+          "time_s": 292.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0295.12.jpg",
+          "time_s": 295.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0297.60.jpg",
+          "time_s": 297.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0300.08.jpg",
+          "time_s": 300.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0302.56.jpg",
+          "time_s": 302.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0305.04.jpg",
+          "time_s": 305.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0307.52.jpg",
+          "time_s": 307.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0314.96.jpg",
+          "time_s": 314.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0317.44.jpg",
+          "time_s": 317.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0322.40.jpg",
+          "time_s": 322.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0327.36.jpg",
+          "time_s": 327.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0334.80.jpg",
+          "time_s": 334.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0337.28.jpg",
+          "time_s": 337.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0339.76.jpg",
+          "time_s": 339.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0342.24.jpg",
+          "time_s": 342.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0344.72.jpg",
+          "time_s": 344.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0347.20.jpg",
+          "time_s": 347.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0349.68.jpg",
+          "time_s": 349.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0352.16.jpg",
+          "time_s": 352.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0354.64.jpg",
+          "time_s": 354.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0357.12.jpg",
+          "time_s": 357.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0359.60.jpg",
+          "time_s": 359.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0362.08.jpg",
+          "time_s": 362.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0364.56.jpg",
+          "time_s": 364.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0367.04.jpg",
+          "time_s": 367.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0372.00.jpg",
+          "time_s": 372.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0374.48.jpg",
+          "time_s": 374.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0376.96.jpg",
+          "time_s": 376.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0379.44.jpg",
+          "time_s": 379.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0381.92.jpg",
+          "time_s": 381.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0384.40.jpg",
+          "time_s": 384.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0386.88.jpg",
+          "time_s": 386.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0389.36.jpg",
+          "time_s": 389.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0391.84.jpg",
+          "time_s": 391.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0396.80.jpg",
+          "time_s": 396.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0399.28.jpg",
+          "time_s": 399.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0404.24.jpg",
+          "time_s": 404.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0409.20.jpg",
+          "time_s": 409.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0416.64.jpg",
+          "time_s": 416.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0419.12.jpg",
+          "time_s": 419.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0421.60.jpg",
+          "time_s": 421.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0424.08.jpg",
+          "time_s": 424.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0434.00.jpg",
+          "time_s": 434.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0436.48.jpg",
+          "time_s": 436.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0438.96.jpg",
+          "time_s": 438.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\db-aGM-95xM\\db-aGM-95xM_0441.44.jpg",
+          "time_s": 441.44
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\fL1Daxxlfp8.mp4",
+      "source_stem": "fL1Daxxlfp8",
+      "fps": 25.0,
+      "duration_s": 29.12,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 728,
+      "frames_kept": 21,
+      "duplicate_skips": 9,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0002.00.jpg",
+          "time_s": 2.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0003.00.jpg",
+          "time_s": 3.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0005.00.jpg",
+          "time_s": 5.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0009.00.jpg",
+          "time_s": 9.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0010.00.jpg",
+          "time_s": 10.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0011.00.jpg",
+          "time_s": 11.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0012.00.jpg",
+          "time_s": 12.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0013.00.jpg",
+          "time_s": 13.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0015.00.jpg",
+          "time_s": 15.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0016.00.jpg",
+          "time_s": 16.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0017.00.jpg",
+          "time_s": 17.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0018.00.jpg",
+          "time_s": 18.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0020.00.jpg",
+          "time_s": 20.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0021.00.jpg",
+          "time_s": 21.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0022.00.jpg",
+          "time_s": 22.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0023.00.jpg",
+          "time_s": 23.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0024.00.jpg",
+          "time_s": 24.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0025.00.jpg",
+          "time_s": 25.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0026.00.jpg",
+          "time_s": 26.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0027.00.jpg",
+          "time_s": 27.0
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\KBx4Hjji3LE.mp4",
+      "source_stem": "KBx4Hjji3LE",
+      "fps": 30.0,
+      "duration_s": 74.97,
+      "width": 510,
+      "height": 360,
+      "frames_scanned": 2249,
+      "frames_kept": 15,
+      "duplicate_skips": 60,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0005.00.jpg",
+          "time_s": 5.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0010.00.jpg",
+          "time_s": 10.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0015.00.jpg",
+          "time_s": 15.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0020.00.jpg",
+          "time_s": 20.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0025.00.jpg",
+          "time_s": 25.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0030.00.jpg",
+          "time_s": 30.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0035.00.jpg",
+          "time_s": 35.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0040.00.jpg",
+          "time_s": 40.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0045.00.jpg",
+          "time_s": 45.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0050.00.jpg",
+          "time_s": 50.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0055.00.jpg",
+          "time_s": 55.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0060.00.jpg",
+          "time_s": 60.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0065.00.jpg",
+          "time_s": 65.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0070.00.jpg",
+          "time_s": 70.0
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\Me3zziX6lx0.mp4",
+      "source_stem": "Me3zziX6lx0",
+      "fps": 29.97,
+      "duration_s": 767.27,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 22995,
+      "frames_kept": 178,
+      "duplicate_skips": 2,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0004.27.jpg",
+          "time_s": 4.27
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0008.54.jpg",
+          "time_s": 8.54
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0012.81.jpg",
+          "time_s": 12.81
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0017.08.jpg",
+          "time_s": 17.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0021.35.jpg",
+          "time_s": 21.35
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0025.63.jpg",
+          "time_s": 25.63
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0029.90.jpg",
+          "time_s": 29.9
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0034.17.jpg",
+          "time_s": 34.17
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0038.44.jpg",
+          "time_s": 38.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0042.71.jpg",
+          "time_s": 42.71
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0046.98.jpg",
+          "time_s": 46.98
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0051.25.jpg",
+          "time_s": 51.25
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0055.52.jpg",
+          "time_s": 55.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0059.79.jpg",
+          "time_s": 59.79
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0064.06.jpg",
+          "time_s": 64.06
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0068.33.jpg",
+          "time_s": 68.33
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0072.61.jpg",
+          "time_s": 72.61
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0076.88.jpg",
+          "time_s": 76.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0081.15.jpg",
+          "time_s": 81.15
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0085.42.jpg",
+          "time_s": 85.42
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0089.69.jpg",
+          "time_s": 89.69
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0093.96.jpg",
+          "time_s": 93.96
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0098.23.jpg",
+          "time_s": 98.23
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0102.50.jpg",
+          "time_s": 102.5
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0106.77.jpg",
+          "time_s": 106.77
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0111.04.jpg",
+          "time_s": 111.04
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0115.32.jpg",
+          "time_s": 115.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0119.59.jpg",
+          "time_s": 119.59
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0123.86.jpg",
+          "time_s": 123.86
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0128.13.jpg",
+          "time_s": 128.13
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0132.40.jpg",
+          "time_s": 132.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0136.67.jpg",
+          "time_s": 136.67
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0140.94.jpg",
+          "time_s": 140.94
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0145.21.jpg",
+          "time_s": 145.21
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0149.48.jpg",
+          "time_s": 149.48
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0153.75.jpg",
+          "time_s": 153.75
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0158.02.jpg",
+          "time_s": 158.02
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0162.30.jpg",
+          "time_s": 162.3
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0166.57.jpg",
+          "time_s": 166.57
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0170.84.jpg",
+          "time_s": 170.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0179.38.jpg",
+          "time_s": 179.38
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0183.65.jpg",
+          "time_s": 183.65
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0187.92.jpg",
+          "time_s": 187.92
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0192.19.jpg",
+          "time_s": 192.19
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0196.46.jpg",
+          "time_s": 196.46
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0200.73.jpg",
+          "time_s": 200.73
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0205.00.jpg",
+          "time_s": 205.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0209.28.jpg",
+          "time_s": 209.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0213.55.jpg",
+          "time_s": 213.55
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0217.82.jpg",
+          "time_s": 217.82
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0222.09.jpg",
+          "time_s": 222.09
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0226.36.jpg",
+          "time_s": 226.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0230.63.jpg",
+          "time_s": 230.63
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0234.90.jpg",
+          "time_s": 234.9
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0239.17.jpg",
+          "time_s": 239.17
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0243.44.jpg",
+          "time_s": 243.44
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0247.71.jpg",
+          "time_s": 247.71
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0251.98.jpg",
+          "time_s": 251.98
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0256.26.jpg",
+          "time_s": 256.26
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0260.53.jpg",
+          "time_s": 260.53
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0264.80.jpg",
+          "time_s": 264.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0269.07.jpg",
+          "time_s": 269.07
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0273.34.jpg",
+          "time_s": 273.34
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0277.61.jpg",
+          "time_s": 277.61
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0281.88.jpg",
+          "time_s": 281.88
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0286.15.jpg",
+          "time_s": 286.15
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0290.42.jpg",
+          "time_s": 290.42
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0294.69.jpg",
+          "time_s": 294.69
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0298.97.jpg",
+          "time_s": 298.97
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0303.24.jpg",
+          "time_s": 303.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0307.51.jpg",
+          "time_s": 307.51
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0311.78.jpg",
+          "time_s": 311.78
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0316.05.jpg",
+          "time_s": 316.05
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0320.32.jpg",
+          "time_s": 320.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0324.59.jpg",
+          "time_s": 324.59
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0328.86.jpg",
+          "time_s": 328.86
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0333.13.jpg",
+          "time_s": 333.13
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0337.40.jpg",
+          "time_s": 337.4
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0341.67.jpg",
+          "time_s": 341.67
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0345.95.jpg",
+          "time_s": 345.95
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0350.22.jpg",
+          "time_s": 350.22
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0354.49.jpg",
+          "time_s": 354.49
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0358.76.jpg",
+          "time_s": 358.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0363.03.jpg",
+          "time_s": 363.03
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0367.30.jpg",
+          "time_s": 367.3
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0371.57.jpg",
+          "time_s": 371.57
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0375.84.jpg",
+          "time_s": 375.84
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0380.11.jpg",
+          "time_s": 380.11
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0384.38.jpg",
+          "time_s": 384.38
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0388.65.jpg",
+          "time_s": 388.65
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0392.93.jpg",
+          "time_s": 392.93
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0397.20.jpg",
+          "time_s": 397.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0405.74.jpg",
+          "time_s": 405.74
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0410.01.jpg",
+          "time_s": 410.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0414.28.jpg",
+          "time_s": 414.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0418.55.jpg",
+          "time_s": 418.55
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0422.82.jpg",
+          "time_s": 422.82
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0427.09.jpg",
+          "time_s": 427.09
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0431.36.jpg",
+          "time_s": 431.36
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0435.63.jpg",
+          "time_s": 435.63
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0439.91.jpg",
+          "time_s": 439.91
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0444.18.jpg",
+          "time_s": 444.18
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0448.45.jpg",
+          "time_s": 448.45
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0452.72.jpg",
+          "time_s": 452.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0456.99.jpg",
+          "time_s": 456.99
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0461.26.jpg",
+          "time_s": 461.26
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0465.53.jpg",
+          "time_s": 465.53
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0469.80.jpg",
+          "time_s": 469.8
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0474.07.jpg",
+          "time_s": 474.07
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0478.34.jpg",
+          "time_s": 478.34
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0482.62.jpg",
+          "time_s": 482.62
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0486.89.jpg",
+          "time_s": 486.89
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0491.16.jpg",
+          "time_s": 491.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0495.43.jpg",
+          "time_s": 495.43
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0499.70.jpg",
+          "time_s": 499.7
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0503.97.jpg",
+          "time_s": 503.97
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0508.24.jpg",
+          "time_s": 508.24
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0512.51.jpg",
+          "time_s": 512.51
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0516.78.jpg",
+          "time_s": 516.78
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0521.05.jpg",
+          "time_s": 521.05
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0525.32.jpg",
+          "time_s": 525.32
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0529.60.jpg",
+          "time_s": 529.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0533.87.jpg",
+          "time_s": 533.87
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0538.14.jpg",
+          "time_s": 538.14
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0542.41.jpg",
+          "time_s": 542.41
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0546.68.jpg",
+          "time_s": 546.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0550.95.jpg",
+          "time_s": 550.95
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0555.22.jpg",
+          "time_s": 555.22
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0559.49.jpg",
+          "time_s": 559.49
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0563.76.jpg",
+          "time_s": 563.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0568.03.jpg",
+          "time_s": 568.03
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0572.30.jpg",
+          "time_s": 572.3
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0576.58.jpg",
+          "time_s": 576.58
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0580.85.jpg",
+          "time_s": 580.85
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0585.12.jpg",
+          "time_s": 585.12
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0589.39.jpg",
+          "time_s": 589.39
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0593.66.jpg",
+          "time_s": 593.66
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0597.93.jpg",
+          "time_s": 597.93
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0602.20.jpg",
+          "time_s": 602.2
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0606.47.jpg",
+          "time_s": 606.47
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0610.74.jpg",
+          "time_s": 610.74
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0615.01.jpg",
+          "time_s": 615.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0619.28.jpg",
+          "time_s": 619.28
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0623.56.jpg",
+          "time_s": 623.56
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0627.83.jpg",
+          "time_s": 627.83
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0632.10.jpg",
+          "time_s": 632.1
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0636.37.jpg",
+          "time_s": 636.37
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0640.64.jpg",
+          "time_s": 640.64
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0644.91.jpg",
+          "time_s": 644.91
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0649.18.jpg",
+          "time_s": 649.18
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0653.45.jpg",
+          "time_s": 653.45
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0657.72.jpg",
+          "time_s": 657.72
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0661.99.jpg",
+          "time_s": 661.99
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0666.27.jpg",
+          "time_s": 666.27
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0670.54.jpg",
+          "time_s": 670.54
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0674.81.jpg",
+          "time_s": 674.81
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0679.08.jpg",
+          "time_s": 679.08
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0683.35.jpg",
+          "time_s": 683.35
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0687.62.jpg",
+          "time_s": 687.62
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0691.89.jpg",
+          "time_s": 691.89
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0696.16.jpg",
+          "time_s": 696.16
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0700.43.jpg",
+          "time_s": 700.43
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0704.70.jpg",
+          "time_s": 704.7
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0708.97.jpg",
+          "time_s": 708.97
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0713.25.jpg",
+          "time_s": 713.25
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0717.52.jpg",
+          "time_s": 717.52
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0721.79.jpg",
+          "time_s": 721.79
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0726.06.jpg",
+          "time_s": 726.06
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0730.33.jpg",
+          "time_s": 730.33
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0734.60.jpg",
+          "time_s": 734.6
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0738.87.jpg",
+          "time_s": 738.87
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0743.14.jpg",
+          "time_s": 743.14
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0747.41.jpg",
+          "time_s": 747.41
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0751.68.jpg",
+          "time_s": 751.68
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0755.95.jpg",
+          "time_s": 755.95
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0760.23.jpg",
+          "time_s": 760.23
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Me3zziX6lx0\\Me3zziX6lx0_0764.50.jpg",
+          "time_s": 764.5
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\oKvK8p9ZHRc.mp4",
+      "source_stem": "oKvK8p9ZHRc",
+      "fps": 29.97,
+      "duration_s": 20.75,
+      "width": 640,
+      "height": 360,
+      "frames_scanned": 622,
+      "frames_kept": 17,
+      "duplicate_skips": 4,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0001.00.jpg",
+          "time_s": 1.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0002.00.jpg",
+          "time_s": 2.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0003.00.jpg",
+          "time_s": 3.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0004.00.jpg",
+          "time_s": 4.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0006.01.jpg",
+          "time_s": 6.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0008.01.jpg",
+          "time_s": 8.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0009.01.jpg",
+          "time_s": 9.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0010.01.jpg",
+          "time_s": 10.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0011.01.jpg",
+          "time_s": 11.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0012.01.jpg",
+          "time_s": 12.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0013.01.jpg",
+          "time_s": 13.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0014.01.jpg",
+          "time_s": 14.01
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0016.02.jpg",
+          "time_s": 16.02
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0017.02.jpg",
+          "time_s": 17.02
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0018.02.jpg",
+          "time_s": 18.02
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\oKvK8p9ZHRc\\oKvK8p9ZHRc_0019.02.jpg",
+          "time_s": 19.02
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\videos\\TgOceVirw0Q.f605.mp4",
+      "source_stem": "TgOceVirw0Q.f605",
+      "fps": 27.581,
+      "duration_s": 601.36,
+      "width": 640,
+      "height": 296,
+      "frames_scanned": 16585,
+      "frames_kept": 12,
+      "duplicate_skips": 169,
+      "frames_dir": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605",
+      "frames": [
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0000.00.jpg",
+          "time_s": 0.0
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0026.69.jpg",
+          "time_s": 26.69
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0136.76.jpg",
+          "time_s": 136.76
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0223.49.jpg",
+          "time_s": 223.49
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0253.51.jpg",
+          "time_s": 253.51
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0303.54.jpg",
+          "time_s": 303.54
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0320.22.jpg",
+          "time_s": 320.22
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0353.58.jpg",
+          "time_s": 353.58
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0373.59.jpg",
+          "time_s": 373.59
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0376.93.jpg",
+          "time_s": 376.93
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0593.74.jpg",
+          "time_s": 593.74
+        },
+        {
+          "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\TgOceVirw0Q.f605\\TgOceVirw0Q.f605_0597.08.jpg",
+          "time_s": 597.08
+        }
+      ]
+    }
+  ]
+}

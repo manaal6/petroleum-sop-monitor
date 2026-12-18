@@ -1,0 +1,231 @@
+"""Video pipeline: frames -> detector -> tracker -> zones -> rules -> outputs.
+
+Every frame is written to the annotated video; the detector/rules run every
+`sample_interval_s` seconds so a CPU-only box can keep up. Timestamps are video
+time, not wall time, so alerts line up with playback.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import time
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+import cv2
+
+from gopetrol.config import resolve_path
+from gopetrol.inference.annotate import annotate
+from gopetrol.inference.detector import Detector
+from gopetrol.inference.tracker import IoUTracker
+from gopetrol.rules.engine import RulesEngine
+from gopetrol.rules.types import Alert, Observation
+from gopetrol.station import StationConfig
+from gopetrol.storage.events import EventStore
+from gopetrol.zones import zone_flags
+
+
+def ensure_browser_playable(path: Path, timeout_s: int = 600) -> bool:
+    """Re-encode an OpenCV mp4v file to H.264 so browsers can play it."""
+    if not path.is_file():
+        return False
+    ffmpeg = None
+    try:
+        import imageio_ffmpeg
+
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001 - ffmpeg is an optional encoder
+        ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return False
+    tmp = path.with_name(f"{path.stem}.web{path.suffix}")
+    cmd = [
+        ffmpeg,
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(path),
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-an",
+        str(tmp),
+    ]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, timeout=timeout_s)
+    except Exception:  # noqa: BLE001 - keep the OpenCV output as fallback
+        tmp.unlink(missing_ok=True)
+        return False
+    if tmp.is_file() and tmp.stat().st_size > 0:
+        tmp.replace(path)
+        return True
+    tmp.unlink(missing_ok=True)
+    return False
+
+
+@dataclass
+class RunSummary:
+    video: str
+    site_id: str
+    detector: str
+    model_version: str
+    frames_total: int
+    frames_processed: int
+    duration_s: float
+    processing_s: float
+    processed_fps: float
+    alerts: int
+    alerts_by_rule: dict[str, int] = field(default_factory=dict)
+    output_video: str | None = None
+    events_db: str = ""
+    events_csv: str = ""
+    screenshots: str = ""
+    crops: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class VideoPipeline:
+    def __init__(
+        self,
+        detector: Detector,
+        engine: RulesEngine,
+        station: StationConfig,
+        tracker: IoUTracker | None = None,
+        sample_interval_s: float = 0.5,
+        draw: bool = True,
+        model_version: str = "",
+        max_frames: int | None = None,
+    ) -> None:
+        self.detector = detector
+        self.engine = engine
+        self.station = station
+        self.tracker = tracker or IoUTracker()
+        self.sample_interval_s = max(0.0, float(sample_interval_s))
+        self.draw = draw
+        self.model_version = model_version
+        self.max_frames = max_frames
+
+    def run(self, video_path: str | Path, out_dir: str | Path) -> RunSummary:
+        video = resolve_path(video_path)
+        if not video.is_file():
+            raise FileNotFoundError(f"video not found: {video}")
+        out = Path(out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+
+        cap = cv2.VideoCapture(str(video))
+        if not cap.isOpened():
+            raise RuntimeError(f"cannot open video: {video}")
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+        if not fps or fps != fps or fps <= 0:
+            fps = 10.0
+        step = max(1, int(round(fps * self.sample_interval_s)))
+        total_hint = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+
+        detector_name = type(self.detector).__name__
+        store = EventStore(out, self.station.site_id, self.model_version, detector_name)
+        writer: cv2.VideoWriter | None = None
+        out_video = out / "annotated.mp4"
+
+        last_dets = []
+        last_states: dict[str, bool] = {}
+        last_step: str | None = None
+        last_alerts: list[Alert] = []
+        rows: list[dict[str, str]] = []
+        by_rule: Counter[str] = Counter()
+
+        index = 0
+        processed = 0
+        processing_s = 0.0
+        try:
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                if index % step == 0:
+                    t0 = time.perf_counter()
+                    raw = self.detector.predict(frame, index)
+                    dets, moving = self.tracker.update(raw, index)
+                    flags = zone_flags(dets, self.station.zones)
+                    obs = Observation(
+                        timestamp=index / fps,
+                        site_id=self.station.site_id,
+                        detections=tuple(dets),
+                        step=None,
+                        tanker_moving=moving,
+                        frame_id=str(index),
+                        flags=flags,
+                    )
+                    alerts = self.engine.update(obs)
+                    for alert in alerts:
+                        rows.append(store.add(alert, frame, dets))
+                        by_rule[alert.rule_id] += 1
+                    last_dets = dets
+                    last_alerts = alerts
+                    last_states = self.engine.current_states(self.station.site_id)
+                    last_step = self.engine.current_step(self.station.site_id)
+                    processed += 1
+                    processing_s += time.perf_counter() - t0
+
+                if self.draw:
+                    if writer is None:
+                        h, w = frame.shape[:2]
+                        writer = cv2.VideoWriter(
+                            str(out_video),
+                            cv2.VideoWriter_fourcc(*"mp4v"),
+                            fps,
+                            (w, h),
+                        )
+                    annotate(frame, last_dets, last_states, last_step, last_alerts)
+                    writer.write(frame)
+
+                index += 1
+                if self.max_frames is not None and index >= self.max_frames:
+                    break
+        finally:
+            cap.release()
+            if writer is not None:
+                writer.release()
+            store.close()
+
+        if self.draw and out_video.is_file():
+            ensure_browser_playable(out_video)
+
+        frames_total = index
+        if total_hint and self.max_frames is None:
+            frames_total = total_hint
+        summary = RunSummary(
+            video=str(video),
+            site_id=self.station.site_id,
+            detector=detector_name,
+            model_version=self.model_version,
+            frames_total=frames_total,
+            frames_processed=processed,
+            duration_s=round(index / fps, 3),
+            processing_s=round(processing_s, 3),
+            processed_fps=round(processed / processing_s, 2) if processing_s > 0 else 0.0,
+            alerts=len(rows),
+            alerts_by_rule=dict(sorted(by_rule.items())),
+            output_video=str(out_video) if self.draw else None,
+            events_db=str(store.db_path),
+            events_csv=str(store.csv_path),
+            screenshots=str(store.screenshots_dir),
+            crops=str(store.crops_dir),
+        )
+        (out / "summary.json").write_text(
+            json.dumps(summary.to_dict(), indent=2), encoding="utf-8"
+        )
+        return summary

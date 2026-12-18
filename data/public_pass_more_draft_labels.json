@@ -1,0 +1,186 @@
+{
+  "source": "public_pass_more contact sheets + 10pct grid previews",
+  "status": "visually estimated, not box-precise",
+  "rows": [
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0000.00.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 0.0,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.28,
+        0.29,
+        0.53,
+        0.49
+      ],
+      "note": "clamp held in hand over open red toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0004.00.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 4.0,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.18,
+        0.02,
+        0.53,
+        0.55
+      ],
+      "note": "clamp held up close; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0005.00.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 5.0,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.16,
+        0.23,
+        0.33,
+        0.68
+      ],
+      "note": "clamp held upright over toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0006.01.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 6.01,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.17,
+        0.36,
+        0.34,
+        0.66
+      ],
+      "note": "clamp held over toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0008.51.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 8.51,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.15,
+        0.33,
+        0.31,
+        0.64
+      ],
+      "note": "clamp held over toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0012.01.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 12.01,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.11,
+        0.29,
+        0.3,
+        0.9
+      ],
+      "note": "full clamp standing in front of toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\xgHakqV_rkc\\xgHakqV_rkc_0012.51.jpg",
+      "video": "xgHakqV_rkc",
+      "time_s": 12.51,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.11,
+        0.27,
+        0.29,
+        0.9
+      ],
+      "note": "full clamp standing in front of toolbox; 10pct grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\sGADb8XpCCw\\sGADb8XpCCw_0005.28.jpg",
+      "video": "sGADb8XpCCw",
+      "time_s": 5.28,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.11,
+        0.28,
+        0.35,
+        0.49
+      ],
+      "note": "product clamp SC-01 on white; disconnected; grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\sGADb8XpCCw\\sGADb8XpCCw_0005.28.jpg",
+      "video": "sGADb8XpCCw",
+      "time_s": 5.28,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.59,
+        0.29,
+        0.85,
+        0.46
+      ],
+      "note": "product clamp SC-02 on white; disconnected; grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\sGADb8XpCCw\\sGADb8XpCCw_0005.28.jpg",
+      "video": "sGADb8XpCCw",
+      "time_s": 5.28,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.14,
+        0.58,
+        0.3,
+        0.76
+      ],
+      "note": "product clamp SC-01 on white; disconnected; grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\sGADb8XpCCw\\sGADb8XpCCw_0005.28.jpg",
+      "video": "sGADb8XpCCw",
+      "time_s": 5.28,
+      "label": "clamp_not_connected",
+      "class_id": 3,
+      "box": [
+        0.53,
+        0.58,
+        0.9,
+        0.75
+      ],
+      "note": "product clamp SC-02 on white; disconnected; grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    },
+    {
+      "source_frame": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass_more\\frames\\NNShKCHUEv4\\NNShKCHUEv4_0010.00.jpg",
+      "video": "NNShKCHUEv4",
+      "time_s": 10.0,
+      "label": "clamp_connected",
+      "class_id": 2,
+      "box": [
+        0.42,
+        0.26,
+        0.48,
+        0.5
+      ],
+      "note": "clamp attached to red tanker metal edge in marketing photo; grid estimate",
+      "status": "visually_estimated_from_10pct_grid"
+    }
+  ]
+}

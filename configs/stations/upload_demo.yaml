@@ -1,0 +1,30 @@
+# Default station used by the web upload demo. Zones are intentionally empty:
+# zone geometry is site-specific and must be calibrated per camera, so zone
+# intrusion rules stay silent until a station file exists for that site.
+
+site_id: uploaded_clip
+
+camera:
+  source: null
+  width: 1280
+  height: 720
+  fps: 10
+
+zones: {}
+
+enabled_rules:
+  - grounding_missing
+  - grounding_unverified
+  - tanker_moving_while_unloading
+  - no_extinguisher
+  - unattended_transfer
+  - step_out_of_order
+  - restricted_zone_intrusion
+  - fire_or_smoke
+  - extinguisher_missing
+
+thresholds:
+  clamp_to_tanker_max: 0.35
+  hose_to_tanker_max: 0.45
+  extinguisher_to_tanker_max: 1.50
+  person_to_tanker_max: 1.50

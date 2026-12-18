@@ -1,0 +1,69 @@
+version: 4
+
+names:
+  0: tanker
+  1: person
+  2: clamp_connected
+  3: clamp_not_connected
+  4: extinguisher_deployed
+  5: extinguisher_carried
+  6: discharge_connected
+  7: discharge_disconnected
+
+core_state_classes:
+  - clamp_connected
+  - clamp_not_connected
+  - discharge_connected
+  - discharge_disconnected
+  - extinguisher_deployed
+  - extinguisher_carried
+
+coarse_objects:
+  tanker: [0]
+  person: [1]
+  grounding_clamp: [2, 3]
+  fire_extinguisher: [4, 5]
+  discharge_hose: [6, 7]
+
+derived_states:
+  - unloading_active
+  - clamp_connected
+  - clamp_visible
+  - clamp_disconnected_visible
+  - hose_connected
+  - extinguisher_deployed
+  - tanker_moving
+  - personnel_present
+  - supervision_present
+  - safety_protection_skipped
+  - fire_or_smoke_visible
+  - fire_extinguisher_in_pump_zone
+  - person_in_pump_zone
+  - person_in_restricted_zone
+  - tanker_in_restricted_zone
+  - smoking_or_open_flame
+  - phone_use_at_pump
+  - nozzle_out_of_holster
+  - spill_or_leak
+
+steps:
+  0: idle
+  1: entry
+  2: safety_protection
+  3: safety_check
+  4: pre_unload_confirm
+  5: oil_unloading
+  6: supervision
+  7: receipt_acceptance
+  8: post_processing
+
+source_maps:
+  gso_net_v4:
+    "0": "tanker"
+    "1": "person"
+    "2": "clamp_connected"
+    "3": "clamp_not_connected"
+    "4": "extinguisher_deployed"
+    "5": "extinguisher_carried"
+    "6": "discharge_connected"
+    "7": "discharge_disconnected"

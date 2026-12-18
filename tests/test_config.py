@@ -14,6 +14,7 @@ from gopetrol.config import (
     load_yaml,
     resolve_path,
 )
+from gopetrol.rules.labels import coarse_label
 
 
 def test_load_config_has_required_sections() -> None:
@@ -66,12 +67,27 @@ def test_class_names_are_contiguous_from_zero() -> None:
     assert sorted(names) == list(range(len(names)))
 
 
-def test_core_and_optional_classes_are_defined() -> None:
+def test_core_and_coarse_classes_are_defined() -> None:
     doc = load_classes()
-    defined = set(doc["names"].values())
-    assert set(doc["core_classes"]) <= defined
-    assert set(doc["optional_classes"]) <= defined
-    assert not set(doc["core_classes"]) & set(doc["optional_classes"])
+    names = doc["names"]
+    defined = set(names.values())
+    assert set(doc["core_state_classes"]) <= defined
+    coarse = doc["coarse_objects"]
+    assert set(coarse) == {"tanker", "person", "grounding_clamp", "fire_extinguisher", "discharge_hose"}
+    all_ids = []
+    for name, ids in coarse.items():
+        assert ids, f"{name} has no class ids"
+        assert all(i in names for i in ids), f"{name} references unknown ids"
+        all_ids.extend(ids)
+    assert sorted(all_ids) == sorted(names), "coarse_objects must cover every class id exactly once"
+
+
+def test_every_fine_label_maps_to_its_coarse_object() -> None:
+    doc = load_classes()
+    names = {int(k): str(v) for k, v in doc["names"].items()}
+    for coarse, ids in doc["coarse_objects"].items():
+        for class_id in ids:
+            assert coarse_label(names[class_id]) == coarse
 
 
 def test_steps_match_product_spec() -> None:

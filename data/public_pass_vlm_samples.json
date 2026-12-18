@@ -1,0 +1,82 @@
+[
+  {
+    "video": "8A3CQu0k6zw",
+    "time_s": 0.0,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\8A3CQu0k6zw\\8A3CQu0k6zw_0000.00.jpg",
+    "clamp": "unclear",
+    "confidence": 1.0,
+    "reason": "The image shows a logo and text, not a fuel tanker or grounding equipment.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 3.32
+  },
+  {
+    "video": "8A3CQu0k6zw",
+    "time_s": 14.01,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\8A3CQu0k6zw\\8A3CQu0k6zw_0014.01.jpg",
+    "clamp": "unclear",
+    "confidence": 0.95,
+    "reason": "The image shows a tanker truck driving on a highway, not at an unloading station, and no grounding clamp is visible.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.84
+  },
+  {
+    "video": "H-k_c2lwqow",
+    "time_s": 135.0,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\H-k_c2lwqow\\H-k_c2lwqow_0135.00.jpg",
+    "clamp": "unclear",
+    "confidence": 0.0,
+    "reason": "No grounding clamp or cable visible in the image",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.6
+  },
+  {
+    "video": "pYKMgdrZcpQ",
+    "time_s": 95.04,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\pYKMgdrZcpQ\\pYKMgdrZcpQ_0095.04.jpg",
+    "clamp": "unclear",
+    "confidence": 0.0,
+    "reason": "The image shows a monitoring device and cables, but no grounding clamp or crocodile clip is visible.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.64
+  },
+  {
+    "video": "Bd5NHHfoxpk",
+    "time_s": 153.12,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\Bd5NHHfoxpk\\Bd5NHHfoxpk_0153.12.jpg",
+    "clamp": "unclear",
+    "confidence": 0.9,
+    "reason": "The image shows a presentation slide and a person, not a live fuel tanker unloading scene, so no physical grounding clamp is visible.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.55
+  },
+  {
+    "video": "c0taO3BqtEs",
+    "time_s": 90.48,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\c0taO3BqtEs\\c0taO3BqtEs_0090.48.jpg",
+    "clamp": "unclear",
+    "confidence": 0.9,
+    "reason": "No grounding clamp or crocodile clip is visible in the image; only a junction box and cables are shown.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.67
+  },
+  {
+    "video": "fL1Daxxlfp8",
+    "time_s": 16.0,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\fL1Daxxlfp8\\fL1Daxxlfp8_0016.00.jpg",
+    "clamp": "disconnected",
+    "confidence": 0.95,
+    "reason": "The grounding clamp is being held in a person's hand and is not attached to a tanker or any grounded point.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.78
+  },
+  {
+    "video": "KBx4Hjji3LE",
+    "time_s": 35.0,
+    "file": "C:\\Users\\HP\\gopetrol_data\\external\\public_pass\\frames\\KBx4Hjji3LE\\KBx4Hjji3LE_0035.00.jpg",
+    "clamp": "unclear",
+    "confidence": 0.0,
+    "reason": "The image is a schematic diagram illustrating a potential spark gap, not a photograph of a physical grounding clamp or crocodile clip.",
+    "model": "qwen/qwen3.8-27b",
+    "latency_s": 0.8
+  }
+]

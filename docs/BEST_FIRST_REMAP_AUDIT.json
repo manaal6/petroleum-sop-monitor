@@ -1,0 +1,217 @@
+{
+  "source": "E:\\GO Petroleum Model\\data\\raw\\GSO-Net",
+  "class_names": [
+    "tanker",
+    "person",
+    "clamp_connected",
+    "clamp_not_connected",
+    "extinguisher_deployed",
+    "extinguisher_carried",
+    "discharge_connected",
+    "discharge_disconnected"
+  ],
+  "train": {
+    "images": 40976,
+    "empty_images": 1140,
+    "boxes": {
+      "tanker": 39347,
+      "person": 72716,
+      "clamp_connected": 27668,
+      "clamp_not_connected": 1513,
+      "extinguisher_deployed": 88430,
+      "extinguisher_carried": 3977,
+      "discharge_connected": 22353,
+      "discharge_disconnected": 7638
+    },
+    "images_per_class": {
+      "tanker": 39347,
+      "person": 38132,
+      "clamp_connected": 27668,
+      "clamp_not_connected": 1513,
+      "extinguisher_deployed": 34391,
+      "extinguisher_carried": 3441,
+      "discharge_connected": 21957,
+      "discharge_disconnected": 6740
+    },
+    "old_boxes": {
+      "clamp_connected": 27668,
+      "clamp_disconnected": 509,
+      "clamp_floating": 1004,
+      "discharge_connected": 22353,
+      "discharge_disconnected": 7638,
+      "extinguisher_carried": 3977,
+      "extinguisher_deployed": 88430,
+      "staff_bending": 427,
+      "staff_operating": 28301,
+      "staff_standing": 34141,
+      "staff_walking": 9847,
+      "tanker_moving_false": 4646,
+      "tanker_moving_true": 4,
+      "tanker_stopped_false": 12961,
+      "tanker_stopped_true": 21736
+    },
+    "box_size_stats": {
+      "tanker": {
+        "median_area_pct": 35.6043,
+        "p10_area_pct": 13.6987,
+        "p90_area_pct": 59.2682,
+        "median_px_area_at_1280": 583341.1
+      },
+      "person": {
+        "median_area_pct": 0.5911,
+        "p10_area_pct": 0.2406,
+        "p90_area_pct": 1.5588,
+        "median_px_area_at_1280": 9684.0
+      },
+      "clamp_connected": {
+        "median_area_pct": 0.0211,
+        "p10_area_pct": 0.0056,
+        "p90_area_pct": 0.0642,
+        "median_px_area_at_1280": 346.4
+      },
+      "clamp_not_connected": {
+        "median_area_pct": 0.0358,
+        "p10_area_pct": 0.0098,
+        "p90_area_pct": 0.1215,
+        "median_px_area_at_1280": 586.0
+      },
+      "extinguisher_deployed": {
+        "median_area_pct": 0.104,
+        "p10_area_pct": 0.0395,
+        "p90_area_pct": 0.4753,
+        "median_px_area_at_1280": 1703.4
+      },
+      "extinguisher_carried": {
+        "median_area_pct": 0.124,
+        "p10_area_pct": 0.0349,
+        "p90_area_pct": 0.5057,
+        "median_px_area_at_1280": 2032.3
+      },
+      "discharge_connected": {
+        "median_area_pct": 0.0959,
+        "p10_area_pct": 0.035,
+        "p90_area_pct": 0.2548,
+        "median_px_area_at_1280": 1570.5
+      },
+      "discharge_disconnected": {
+        "median_area_pct": 0.047,
+        "p10_area_pct": 0.0244,
+        "p90_area_pct": 0.2077,
+        "median_px_area_at_1280": 770.9
+      }
+    }
+  },
+  "val_and_test": {
+    "images": 9349,
+    "empty_images": 162,
+    "boxes": {
+      "tanker": 9062,
+      "person": 16804,
+      "clamp_connected": 6616,
+      "clamp_not_connected": 99,
+      "extinguisher_deployed": 18641,
+      "extinguisher_carried": 337,
+      "discharge_connected": 4931,
+      "discharge_disconnected": 1300
+    },
+    "images_per_class": {
+      "tanker": 9062,
+      "person": 8930,
+      "clamp_connected": 6616,
+      "clamp_not_connected": 99,
+      "extinguisher_deployed": 8040,
+      "extinguisher_carried": 303,
+      "discharge_connected": 4931,
+      "discharge_disconnected": 1274
+    },
+    "old_boxes": {
+      "clamp_connected": 6616,
+      "clamp_disconnected": 7,
+      "clamp_floating": 92,
+      "discharge_connected": 4931,
+      "discharge_disconnected": 1300,
+      "extinguisher_carried": 337,
+      "extinguisher_deployed": 18641,
+      "staff_bending": 305,
+      "staff_operating": 6187,
+      "staff_standing": 7907,
+      "staff_walking": 2405,
+      "tanker_moving_false": 1130,
+      "tanker_stopped_false": 3033,
+      "tanker_stopped_true": 4899
+    },
+    "box_size_stats": {
+      "tanker": {
+        "median_area_pct": 20.0445,
+        "p10_area_pct": 9.9676,
+        "p90_area_pct": 55.4492,
+        "median_px_area_at_1280": 328408.5
+      },
+      "person": {
+        "median_area_pct": 0.4368,
+        "p10_area_pct": 0.2092,
+        "p90_area_pct": 1.1974,
+        "median_px_area_at_1280": 7156.3
+      },
+      "clamp_connected": {
+        "median_area_pct": 0.0086,
+        "p10_area_pct": 0.0052,
+        "p90_area_pct": 0.0147,
+        "median_px_area_at_1280": 140.3
+      },
+      "clamp_not_connected": {
+        "median_area_pct": 0.0161,
+        "p10_area_pct": 0.0051,
+        "p90_area_pct": 0.051,
+        "median_px_area_at_1280": 264.6
+      },
+      "extinguisher_deployed": {
+        "median_area_pct": 0.0946,
+        "p10_area_pct": 0.0273,
+        "p90_area_pct": 0.5057,
+        "median_px_area_at_1280": 1550.4
+      },
+      "extinguisher_carried": {
+        "median_area_pct": 0.0817,
+        "p10_area_pct": 0.0277,
+        "p90_area_pct": 0.2922,
+        "median_px_area_at_1280": 1338.0
+      },
+      "discharge_connected": {
+        "median_area_pct": 0.0723,
+        "p10_area_pct": 0.0242,
+        "p90_area_pct": 0.2199,
+        "median_px_area_at_1280": 1185.0
+      },
+      "discharge_disconnected": {
+        "median_area_pct": 0.0209,
+        "p10_area_pct": 0.0139,
+        "p90_area_pct": 0.1382,
+        "median_px_area_at_1280": 342.9
+      }
+    }
+  },
+  "val_station_images": {
+    "02": 1087,
+    "06": 547,
+    "07": 231,
+    "09": 1090,
+    "15": 492,
+    "16": 1086,
+    "18": 1152
+  },
+  "test_station_images": {
+    "35": 321,
+    "44": 480,
+    "48": 942,
+    "57": 264,
+    "62": 884,
+    "64": 773
+  },
+  "oversample": {
+    "clamp_not_connected_x4": true,
+    "extinguisher_carried_x2": true,
+    "discharge_disconnected_x2": true,
+    "estimated_train_images_after_repeat": 55696
+  }
+}

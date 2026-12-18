@@ -1,49 +1,71 @@
 # Canonical class list for the unified dataset.
 #
-# Two levels, deliberately kept separate:
-#   names          -> what the detector draws a box around (visual entities)
-#   derived_states -> what the rules engine infers from boxes + geometry + time
-#                     (relations are not detector classes; a box cannot say
-#                      "connected", only "clamp near coupling")
-#   steps          -> macro SOP stage, from the state machine in rules/
+# Direct state classes (0-14) preserve fine-grained operational evidence from GSO-SOP:
+# grounding state, hose connection status, tanker motion, personnel posture.
+#
+# Geometry-based state inference remains as a secondary fallback for datasets
+# (e.g. COCO, Roboflow) that only carry coarse object boxes.
 
-version: 1
+version: 3
 
 names:
-  0: tanker
-  1: person
-  2: grounding_clamp
-  3: fire_extinguisher
-  4: discharge_hose
-  5: safety_cone
-  6: ppe_helmet
-  7: unloading_panel
+  0: tanker_moving_true
+  1: tanker_moving_false
+  2: tanker_stopped_true
+  3: tanker_stopped_false
+  4: staff_standing
+  5: staff_bending
+  6: staff_walking
+  7: staff_operating
+  8: clamp_connected
+  9: clamp_disconnected
+  10: clamp_floating
+  11: extinguisher_deployed
+  12: extinguisher_carried
+  13: discharge_connected
+  14: discharge_disconnected
 
-# Classes we actually train on first. The rest are optional and only used if a
-# source dataset provides them. Keep the detector small: every extra class
-# costs AP on the small safety-critical ones.
-core_classes:
-  - tanker
-  - person
-  - grounding_clamp
-  - fire_extinguisher
-  - discharge_hose
+core_state_classes:
+  - clamp_connected
+  - clamp_disconnected
+  - clamp_floating
+  - discharge_connected
+  - discharge_disconnected
+  - extinguisher_deployed
+  - extinguisher_carried
+  - tanker_stopped_true
+  - tanker_moving_true
 
-optional_classes:
-  - safety_cone
-  - ppe_helmet
-  - unloading_panel
+coarse_objects:
+  tanker: [0, 1, 2, 3]
+  person: [4, 5, 6, 7]
+  grounding_clamp: [8, 9, 10]
+  fire_extinguisher: [11, 12]
+  discharge_hose: [13, 14]
 
 derived_states:
+  # tanker unloading module
   - unloading_active
   - clamp_connected
+  - clamp_visible
+  - clamp_disconnected_visible
   - hose_connected
   - extinguisher_deployed
   - tanker_moving
   - personnel_present
   - supervision_present
-  # produced by the step machine, consumed by the sequence rule
   - safety_protection_skipped
+  # forecourt module
+  - fire_or_smoke_visible
+  - fire_extinguisher_in_pump_zone
+  - person_in_pump_zone
+  - person_in_restricted_zone
+  - tanker_in_restricted_zone
+  # Tier-2 VLM-only hazard states (rules stay disabled until the VLM is enabled)
+  - smoking_or_open_flame
+  - phone_use_at_pump
+  - nozzle_out_of_holster
+  - spill_or_leak
 
 steps:
   0: idle
@@ -56,8 +78,30 @@ steps:
   7: receipt_acceptance
   8: post_processing
 
-# Per-source label -> canonical class. Filled in Phase 1 after inspecting the
-# real label files (GSO-SOP ships 15 micro-states + 9 macro steps; its micro
-# state names are not guessed here). Anything unmapped is reported, never
-# silently dropped.
-source_maps: {}
+source_maps:
+  gso_net:
+    "0": "tanker_moving_true"
+    "1": "tanker_moving_false"
+    "2": "tanker_stopped_true"
+    "3": "tanker_stopped_false"
+    "4": "staff_standing"
+    "5": "staff_bending"
+    "6": "staff_walking"
+    "7": "staff_operating"
+    "8": "clamp_connected"
+    "9": "clamp_disconnected"
+    "10": "clamp_floating"
+    "11": "extinguisher_deployed"
+    "12": "extinguisher_carried"
+    "13": "discharge_connected"
+    "14": "discharge_disconnected"
+    # macro-steps 15-23 mapped to null for object/state detector
+    "15": null
+    "16": null
+    "17": null
+    "18": null
+    "19": null
+    "20": null
+    "21": null
+    "22": null
+    "23": null

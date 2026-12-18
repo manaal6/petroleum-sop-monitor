@@ -58,7 +58,8 @@ def load_config(name: str = "default.yaml") -> dict[str, Any]:
 
 
 def load_classes() -> dict[str, Any]:
-    return load_yaml(CONFIG_DIR / "classes.yaml")
+    name = os.environ.get("GOPETROL_CLASSES_CONFIG", "classes_v4.yaml")
+    return load_yaml(CONFIG_DIR / name)
 
 
 def load_rules() -> dict[str, Any]:

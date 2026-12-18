@@ -43,3 +43,13 @@ logs/*
 
 # Generated, machine-specific
 docs/ENVIRONMENT.md
+
+# Frontend dependencies/build; app/static holds the deployed build
+frontend/node_modules/
+frontend/dist/
+
+# Local external source material (regulations, downloaded videos)
+data/external/
+
+# Local verification screenshots
+duty-log-*.png
