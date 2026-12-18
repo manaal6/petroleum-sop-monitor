@@ -1,0 +1,4 @@
+# Lightweight CPU serving stack for the deployed upload site.
+# Uses the exported ONNX model; no PyTorch/Ultralytics training stack.
+-r requirements.txt
+onnxruntime>=1.18,<2
