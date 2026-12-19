@@ -22,14 +22,20 @@ needs labelled footage before alerts are trusted.
 
 ## What works today
 
-- **Upload console:** drag/drop MP4, MOV, AVI, MKV, WEBM, M4V, MPEG or MPG; optional
-  polygon calibration for `restricted_zone` and `pump_zone`.
+- **Upload console:** drag/drop or select one or many MP4, MOV, AVI, MKV, WEBM,
+  M4V, MPEG or MPG files, choose a folder of clips, or enter an RTSP/RTSPS/HTTP/
+  HTTPS stream URL for a bounded read window. Optional polygon calibration for
+  `restricted_zone` and `pump_zone`.
 - **Pipeline:** sampled frames -> detector -> IoU tracker -> state derivation ->
   configurable rules engine -> annotated video, SQLite/CSV log, screenshots.
+  Live findings update in the findings column while a job is still reading.
 - **Review console:** evidence frame, context crop, state snapshot at the flag,
   confirm/dismiss with a note, on-demand vision re-check, CSV export.
 - **Rules are configurable in `configs/rules.yaml`**, not hardcoded. Temporal
   smoothing and minimum durations stop single-frame errors from raising alerts.
+- **Optional alert webhook:** set `GOPETROL_ALERT_WEBHOOK_URL` to POST each new
+  finding as JSON (job id, rule, severity, confidence, states, timestamp,
+  optional screenshot URL). Nothing is sent when the variable is empty.
 - **Deployment:** FastAPI serves the API and the built React site from one
   process. The Docker image uses the lightweight ONNX serving stack.
 
@@ -42,7 +48,7 @@ needs labelled footage before alerts are trusted.
 - **Runtime environment:** `GOPETROL_INFERENCE_BACKEND=onnx`,
   `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SIDE=960`,
   `GOPETROL_DEMO_MAX_SECONDS=15`, `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`,
-  `GOPETROL_MAX_UPLOAD_MB=100`,
+  `GOPETROL_DEMO_STREAM_SECONDS=15`, `GOPETROL_MAX_UPLOAD_MB=100`,
   `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`.
 - **Measured live runs:** a 15-second clip uploaded through the site completed
   15/15 sampled frames in 79.0 s and, in a later check, 117.0 s (shared CPU
@@ -70,6 +76,9 @@ $env:GOPETROL_DEMO_IMGSZ="640"
 $env:GOPETROL_DEMO_MAX_SIDE="960"
 $env:GOPETROL_DEMO_MAX_SECONDS="15"
 $env:GOPETROL_DEMO_SAMPLE_INTERVAL_S="1.0"
+$env:GOPETROL_DEMO_STREAM_SECONDS="15"
+# optional free alert delivery: POST JSON to a webhook (Slack/Discord/your API)
+$env:GOPETROL_ALERT_WEBHOOK_URL=""
 .\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
@@ -196,7 +205,7 @@ runs/, data/      gitignored outputs and datasets
 | 2 | Model-assisted pre-labelling, CVAT/Label Studio export | tooling exists; manual export not completed |
 | 3 | Training and evaluation | done for v4; CPU fallback regressed and was not merged |
 | 4 | `rules.yaml`, step state machine, smoothing, sparse-site memory, tests | done |
-| 5 | Product surface: pipeline, playback, alerts, review, CSV, dashboard, API | done for upload/offline; live RTSP/stream ingestion pending |
+| 5 | Product surface: pipeline, playback, alerts, review, CSV, dashboard, API | done for upload/folder/batch and bounded RTSP/HTTP stream; continuous multi-camera orchestration pending |
 | 6 | Held-out-site evaluation, violation-level precision/recall, failure cases | done for detector and reliable SOP rules; see `EXPERIMENTS.md` |
 | 7 | Docker, compose, `.env`, README, deploy, CI, limitations | done - Render deployment and GitHub Actions CI |
 
@@ -209,8 +218,11 @@ runs/, data/      gitignored outputs and datasets
 - The free demo host reads only the first 15 seconds at 1 frame/s and takes
   roughly 5 seconds per sampled frame on two shared CPU cores.
 - The free demo resets stored jobs on restart/redeploy.
-- Live RTSP/RTSP-over-WebRTC and multi-camera station orchestration are not yet
-  implemented in the product UI.
+- Stream input is a bounded window (15 s by default, 60 s max on the API), not
+  a permanent 24/7 recorder; RTSP-over-WebRTC browser preview and multi-camera
+  station orchestration are not implemented.
+- The free demo host is CPU-only; webhook delivery needs an external endpoint
+  and is disabled unless `GOPETROL_ALERT_WEBHOOK_URL` is set.
 
 ## Data licensing
 

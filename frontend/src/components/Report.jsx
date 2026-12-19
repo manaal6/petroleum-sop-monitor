@@ -81,11 +81,19 @@ function ProgressPanel({ job }) {
       <dl className="processing__meta">
         <div>
           <dt>Clip</dt>
-          <dd>{job.probe?.width}×{job.probe?.height} · {job.probe?.fps} fps</dd>
+          <dd>
+            {job.source_type === "stream"
+              ? `Live stream · ${job.probe?.fps ?? 25} fps`
+              : `${job.probe?.width}×${job.probe?.height} · ${job.probe?.fps} fps`}
+          </dd>
         </div>
         <div>
           <dt>Read window</dt>
-          <dd>{job.analyzed_s} s{job.trimmed ? ` of ${job.probe?.duration_s} s` : ""}</dd>
+          <dd>
+            {job.source_type === "stream"
+              ? `${job.analyzed_s || job.settings?.stream_seconds || 15} s live window`
+              : `${job.analyzed_s} s${job.trimmed ? ` of ${job.probe?.duration_s} s` : ""}`}
+          </dd>
         </div>
         <div>
           <dt>Rules</dt>
@@ -371,6 +379,7 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
   const stamp = useMemo(() => stampFor(alerts, job.status), [alerts, job.status]);
   const done = job.status === "done";
   const error = job.status === "error";
+  const live = !done && !error;
   const summary = job.summary || {};
 
   const refresh = async () => {
@@ -395,9 +404,10 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
               {job.filename}
             </h2>
             <p className="entry__meta">
-              {fmtDate(job.created_at)} · {job.analyzed_s} s read
-              {job.trimmed ? ` of ${job.probe?.duration_s} s` : ""} · {job.probe?.width}×{job.probe?.height} ·{" "}
-              {job.probe?.fps} fps
+              {fmtDate(job.created_at)} ·{" "}
+              {job.source_type === "stream"
+                ? `${job.analyzed_s || job.settings?.stream_seconds || 15} s live read · stream`
+                : `${job.analyzed_s} s read${job.trimmed ? ` of ${job.probe?.duration_s} s` : ""} · ${job.probe?.width}×${job.probe?.height} · ${job.probe?.fps} fps`}
             </p>
           </div>
           <Stamp stamp={stamp} />
@@ -423,7 +433,11 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
             <div className="findings__bar">
               <h3 className="findings__title">Findings</h3>
               <span className="findings__count mono" aria-live="polite">
-                {done ? `${alerts.length} flag${alerts.length === 1 ? "" : "s"}` : "reading"}
+                {done
+                  ? `${alerts.length} flag${alerts.length === 1 ? "" : "s"}`
+                  : alerts.length > 0
+                    ? `${alerts.length} live flag${alerts.length === 1 ? "" : "s"}`
+                    : "reading"}
               </span>
               {done && (
                 <a className="btn btn--outline btn--small findings__csv" href={`/api/jobs/${job.id}/events.csv`}>
@@ -433,10 +447,10 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
               )}
             </div>
 
-            {!done && !error && (
+            {!done && !error && alerts.length === 0 && (
               <div className="findings__pending">
                 <ScanLine size={22} strokeWidth={1.6} aria-hidden="true" />
-                <p>Findings are written as rules fire. This column fills when the clip finishes.</p>
+                <p>Findings are written as rules fire and appear here while the clip is still being read.</p>
               </div>
             )}
 
@@ -451,7 +465,7 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
               </div>
             )}
 
-            {done &&
+            {(done || alerts.length > 0) &&
               alerts.map((alert, index) => (
                 <FindingRow
                   key={alert.id}
@@ -462,6 +476,12 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
                   openImage={setLightbox}
                 />
               ))}
+
+            {live && alerts.length > 0 && (
+              <p className="findings__footer">
+                Live findings update as rules fire. The annotated video and CSV appear when this read finishes.
+              </p>
+            )}
 
             {done && (
               <p className="findings__footer">

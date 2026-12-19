@@ -52,8 +52,10 @@ export default function App() {
           setJob((prev) => (prev && prev.id === id ? next : prev));
           if (next.status === "done" || next.status === "error") {
             stopPoll();
-            if (next.status === "done") await fetchAlerts(id);
+            await fetchAlerts(id);
             await loadJobs();
+          } else if (next.status === "processing") {
+            await fetchAlerts(id);
           }
         } catch {
           /* transient network error, the next tick retries */
@@ -94,11 +96,11 @@ export default function App() {
         if (!res.ok) throw new Error("missing");
         const next = await res.json();
         setJob(next);
-        if (next.status === "done") {
+        if (next.status === "done" || next.status === "error") {
           await fetchAlerts(id);
           stopPoll();
         } else if (next.status === "processing" || next.status === "queued") {
-          setAlerts([]);
+          await fetchAlerts(id);
           beginPoll(id);
         }
         scrollTo("entry");
@@ -110,16 +112,53 @@ export default function App() {
   );
 
   const upload = useCallback(
-    async (file, options = {}) => {
+    async (files, options = {}) => {
+      setFatal("");
+      const list = (Array.isArray(files) ? files : files ? [files] : []).filter(Boolean);
+      if (!list.length) return "No clips were selected.";
+      const created = [];
+      let firstError = "";
+      const drawnZones = options.zones && Object.keys(options.zones).length > 0 ? options.zones : null;
+      for (const file of list) {
+        try {
+          const body = new FormData();
+          body.append("file", file);
+          if (drawnZones) body.append("zones", JSON.stringify(drawnZones));
+          const res = await fetch("/api/jobs", { method: "POST", body });
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            firstError = payload.detail || `${file.name} could not be uploaded.`;
+            continue;
+          }
+          created.push(payload);
+        } catch {
+          return "Could not reach the analysis server. Check that it is running and try again.";
+        }
+      }
+      if (!created.length) return firstError || "No clips were uploaded.";
+      const first = created[0];
+      setJob(first.job);
+      setAlerts([]);
+      beginPoll(first.id);
+      loadJobs();
+      scrollTo("entry");
+      return "";
+    },
+    [beginPoll, loadJobs, scrollTo]
+  );
+
+  const uploadStream = useCallback(
+    async (url, options = {}) => {
       setFatal("");
       try {
         const body = new FormData();
-        body.append("file", file);
+        body.append("url", url);
+        if (options.seconds) body.append("seconds", String(options.seconds));
         const drawnZones = options.zones && Object.keys(options.zones).length > 0 ? options.zones : null;
         if (drawnZones) body.append("zones", JSON.stringify(drawnZones));
-        const res = await fetch("/api/jobs", { method: "POST", body });
+        const res = await fetch("/api/jobs/stream", { method: "POST", body });
         const payload = await res.json().catch(() => ({}));
-        if (!res.ok) return payload.detail || "The clip could not be uploaded.";
+        if (!res.ok) return payload.detail || "The stream could not be opened.";
         setJob(payload.job);
         setAlerts([]);
         beginPoll(payload.id);
@@ -168,7 +207,7 @@ export default function App() {
             onNewEntry={newEntry}
           />
         ) : (
-          <UploadHero info={info} onUpload={upload} />
+          <UploadHero info={info} onUpload={upload} onUploadStream={uploadStream} />
         )}
 
         <RecentEntries jobs={jobs} onOpen={openJob} />

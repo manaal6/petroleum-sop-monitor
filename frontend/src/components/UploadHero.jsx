@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Loader2, Undo2, Upload, X } from "lucide-react";
+import { ArrowRight, FolderOpen, Link2, Loader2, Undo2, Upload, X } from "lucide-react";
 import { fmtBytes, stateLabel } from "../lib/format";
 
 const ZONE_NAMES = ["restricted_zone", "pump_zone"];
@@ -11,16 +11,19 @@ const extOf = (name) => {
   return found ? found[0] : "";
 };
 
-export default function UploadHero({ info, onUpload }) {
-  const [file, setFile] = useState(null);
+export default function UploadHero({ info, onUpload, onUploadStream }) {
+  const [files, setFiles] = useState([]);
   const [meta, setMeta] = useState(null);
+  const [streamUrl, setStreamUrl] = useState("");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [zones, setZones] = useState(EMPTY_ZONES);
   const [activeZone, setActiveZone] = useState("restricted_zone");
   const inputRef = useRef(null);
+  const folderRef = useRef(null);
   const urlRef = useRef(null);
+  const file = files[0] || null;
 
   useEffect(
     () => () => {
@@ -31,23 +34,35 @@ export default function UploadHero({ info, onUpload }) {
 
   const accept = (picked) => {
     setError("");
-    if (!picked) return;
-    const ext = extOf(picked.name);
+    const list = Array.from(picked || []).filter(Boolean);
+    if (!list.length) return;
     const allowed = info?.extensions || [".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v", ".mpeg", ".mpg"];
-    if (!allowed.includes(ext)) {
-      setError(`That file type (${ext || "unknown"}) is not read here. Allowed: ${allowed.join(", ")}.`);
-      return;
+    const maxBytes = info ? info.max_upload_mb * 1024 * 1024 : Infinity;
+    if (list.length === 1) {
+      const one = list[0];
+      const ext = extOf(one.name);
+      if (!allowed.includes(ext)) {
+        setError(`That file type (${ext || "unknown"}) is not read here. Allowed: ${allowed.join(", ")}.`);
+        return;
+      }
+      if (one.size > maxBytes) {
+        setError(`That clip is ${fmtBytes(one.size)}. The demo limit is ${info.max_upload_mb} MB.`);
+        return;
+      }
     }
-    if (info && picked.size > info.max_upload_mb * 1024 * 1024) {
-      setError(`That clip is ${fmtBytes(picked.size)}. The demo limit is ${info.max_upload_mb} MB.`);
+    const valid = list.filter((pickedFile) => allowed.includes(extOf(pickedFile.name)) && pickedFile.size <= maxBytes);
+    if (!valid.length) {
+      setError(
+        `No supported video files under the ${info?.max_upload_mb ?? "demo"} MB limit were found in that selection.`
+      );
       return;
     }
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    const url = URL.createObjectURL(picked);
+    const url = URL.createObjectURL(valid[0]);
     urlRef.current = url;
     setMeta(null);
     setZones(EMPTY_ZONES);
-    setFile(picked);
+    setFiles(valid);
     const probe = document.createElement("video");
     probe.preload = "metadata";
     probe.src = url;
@@ -66,11 +81,12 @@ export default function UploadHero({ info, onUpload }) {
   const clear = () => {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = null;
-    setFile(null);
+    setFiles([]);
     setMeta(null);
     setZones(EMPTY_ZONES);
     setError("");
     if (inputRef.current) inputRef.current.value = "";
+    if (folderRef.current) folderRef.current.value = "";
   };
 
   const addZonePoint = (event) => {
@@ -94,20 +110,42 @@ export default function UploadHero({ info, onUpload }) {
     setZones((prev) => ({ ...prev, [name]: [] }));
   };
 
-  const submit = async () => {
-    if (!file || busy) return;
+  const zonePayload = () => {
     const partial = ZONE_NAMES.find((name) => zones[name].length > 0 && zones[name].length < 3);
     if (partial) {
       setError(`${stateLabel(partial)} needs at least 3 points, or clear it before writing the entry.`);
-      return;
+      return null;
     }
     const drawnZones = {};
     for (const name of ZONE_NAMES) {
       if (zones[name].length >= 3) drawnZones[name] = zones[name];
     }
+    return drawnZones;
+  };
+
+  const submit = async () => {
+    if (!files.length || busy) return;
+    const drawnZones = zonePayload();
+    if (!drawnZones) return;
     setBusy(true);
     setError("");
-    const message = await onUpload(file, { zones: drawnZones });
+    const message = await onUpload(files, { zones: drawnZones });
+    if (message) setError(message);
+    setBusy(false);
+  };
+
+  const submitStream = async () => {
+    if (busy) return;
+    const value = streamUrl.trim();
+    if (!/^(rtsp|rtsps|http|https):\/\/\S+$/i.test(value)) {
+      setError("Enter an RTSP, RTSPS, HTTP or HTTPS stream URL.");
+      return;
+    }
+    const drawnZones = zonePayload();
+    if (!drawnZones) return;
+    setBusy(true);
+    setError("");
+    const message = await onUploadStream(value, { zones: drawnZones, seconds: info?.stream_seconds });
     if (message) setError(message);
     setBusy(false);
   };
@@ -115,7 +153,7 @@ export default function UploadHero({ info, onUpload }) {
   const onDrop = (event) => {
     event.preventDefault();
     setDragging(false);
-    accept(event.dataTransfer?.files?.[0]);
+    accept(event.dataTransfer?.files);
   };
 
   return (
@@ -130,9 +168,9 @@ export default function UploadHero({ info, onUpload }) {
             <span className="hero__dot">.</span>
           </h1>
           <p className="hero__lede">
-            Attach a clip from an unloading bay. The system reads the footage against your rules and
-            writes a timestamped entry with the evidence frame, confidence and current state for every
-            suspected violation.
+            Attach a clip, a folder of clips, or a live RTSP/HTTP stream from an unloading bay. The system reads the
+            footage against your rules and writes a timestamped entry with the evidence frame, confidence and current
+            state for every suspected violation.
           </p>
 
           <div className="upload" aria-describedby="upload-note">
@@ -150,18 +188,39 @@ export default function UploadHero({ info, onUpload }) {
                 id="clip-input"
                 className="visually-hidden"
                 type="file"
+                multiple
                 accept={(info?.extensions || [".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"]).join(",") + ",video/*"}
-                onChange={(event) => accept(event.target.files?.[0])}
+                onChange={(event) => {
+                  accept(event.target.files);
+                  event.target.value = "";
+                }}
+              />
+              <input
+                ref={folderRef}
+                id="folder-input"
+                className="visually-hidden"
+                type="file"
+                multiple
+                webkitdirectory=""
+                directory=""
+                onChange={(event) => {
+                  accept(event.target.files);
+                  event.target.value = "";
+                }}
               />
 
               {!file ? (
                 <div className="dropzone__empty">
                   <Upload size={26} strokeWidth={1.6} aria-hidden="true" />
-                  <p className="dropzone__title">Drop an unloading clip here</p>
+                  <p className="dropzone__title">Drop unloading clips here</p>
                   <p className="dropzone__sub">
                     or{" "}
                     <label className="inline-label" htmlFor="clip-input">
-                      choose a file
+                      choose video(s)
+                    </label>{" "}
+                    ·{" "}
+                    <label className="inline-label" htmlFor="folder-input">
+                      choose folder
                     </label>
                   </p>
                 </div>
@@ -169,28 +228,33 @@ export default function UploadHero({ info, onUpload }) {
                 <div className="file-sheet">
                   <div className="file-sheet__head">
                     <div>
-                      <p className="file-sheet__name">{file.name}</p>
+                      <p className="file-sheet__name">
+                        {file.name}
+                        {files.length > 1 ? ` + ${files.length - 1} more` : ""}
+                      </p>
                       <p className="file-sheet__meta">
-                        {fmtBytes(file.size)}
+                        {fmtBytes(files.reduce((total, item) => total + item.size, 0))}
                         {meta?.duration
                           ? ` · ${meta.duration.toFixed(1)} s · ${meta.width}×${meta.height}`
                           : meta?.unreadable
                             ? " · video details read on the server"
                             : " · reading metadata…"}
+                        {files.length > 1 ? ` · ${files.length} clips in batch` : ""}
                       </p>
                     </div>
-                    <button type="button" className="icon-btn" onClick={clear} aria-label="Remove selected clip">
+                    <button type="button" className="icon-btn" onClick={clear} aria-label="Remove selected clips">
                       <X size={18} aria-hidden="true" />
                     </button>
                   </div>
                   <div className="file-sheet__actions">
                     <button type="button" className="btn btn--primary" onClick={submit} disabled={busy} aria-busy={busy}>
                       {busy ? <Loader2 size={17} className="spin" aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
-                      {busy ? "Uploading clip" : "Write entry"}
+                      {busy ? `Uploading ${files.length > 1 ? `${files.length} clips` : "clip"}` : "Write entry"}
                     </button>
                     <span className="file-sheet__hint">
                       {info?.demo_max_seconds > 0 ? `First ${info.demo_max_seconds} s` : "Full clip"} · one frame every{" "}
                       {info?.sample_interval_s ?? 0.5} s
+                      {files.length > 1 ? " · same zones for batch" : ""}
                     </span>
                   </div>
                   {meta?.width > 0 && (
@@ -200,6 +264,7 @@ export default function UploadHero({ info, onUpload }) {
                           <p className="zone-calibrator__title">Bay zones (optional)</p>
                           <p className="zone-calibrator__sub">
                             Click the frame to trace an area. Zone rules stay silent when no area is drawn.
+                            {files.length > 1 ? " These zones apply to every clip in the batch." : ""}
                           </p>
                         </div>
                         <div className="zone-calibrator__tabs" role="tablist" aria-label="Zone to draw">
@@ -285,9 +350,44 @@ export default function UploadHero({ info, onUpload }) {
               )}
             </div>
 
+            <div className="stream-entry">
+              <div className="stream-entry__head">
+                <Link2 size={16} strokeWidth={1.7} aria-hidden="true" />
+                <label className="stream-entry__label" htmlFor="stream-url">
+                  Or read a live RTSP / HTTP stream
+                </label>
+              </div>
+              <div className="stream-entry__row">
+                <input
+                  id="stream-url"
+                  className="stream-entry__input"
+                  type="text"
+                  value={streamUrl}
+                  onChange={(event) => setStreamUrl(event.target.value)}
+                  placeholder="rtsp://user:pass@camera/stream"
+                  autoComplete="off"
+                  spellCheck="false"
+                  disabled={busy}
+                />
+                <button
+                  type="button"
+                  className="btn btn--outline btn--small"
+                  onClick={submitStream}
+                  disabled={busy || !streamUrl.trim()}
+                >
+                  {busy ? <Loader2 size={15} className="spin" aria-hidden="true" /> : <FolderOpen size={15} aria-hidden="true" />}
+                  Read {info?.stream_seconds ?? 15} s
+                </button>
+              </div>
+              <p className="stream-entry__hint">
+                Reads one bounded window on the server and writes the same annotated entry and findings. Credentials
+                are hidden from the entry name.
+              </p>
+            </div>
+
             <p className="upload__note" id="upload-note">
-              MP4 / MOV / MKV / WEBM · up to {info?.max_upload_mb ?? 250} MB · clip is read on this server and
-              kept in its entry folder.
+              MP4 / MOV / MKV / WEBM · multi-select or folder · up to {info?.max_upload_mb ?? 250} MB per clip ·
+              RTSP/HTTP stream · clip is read on this server and kept in its entry folder.
             </p>
             {error && (
               <p className="form-error" role="alert">

@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from gopetrol.inference.detector import ScriptedDetector
-from gopetrol.inference.pipeline import VideoPipeline, fit_size
+from gopetrol.inference.pipeline import VideoPipeline, fit_size, redact_source
 from gopetrol.inference.tracker import IoUTracker
 from gopetrol.rules.engine import RulesEngine
 from gopetrol.station import StationConfig
@@ -92,6 +92,7 @@ def test_pipeline_runs_end_to_end_and_writes_outputs(tmp_path: Path) -> None:
     _write_script(script, 60)
 
     station = StationConfig(site_id="test_site", zones={"restricted_zone": ZONE})
+    notified: list[tuple[str, str]] = []
     pipeline = VideoPipeline(
         detector=ScriptedDetector(script),
         engine=_engine(),
@@ -99,11 +100,14 @@ def test_pipeline_runs_end_to_end_and_writes_outputs(tmp_path: Path) -> None:
         tracker=IoUTracker(),
         sample_interval_s=0.5,
         model_version="test",
+        on_alert=lambda alert, row: notified.append((alert.rule_id, row["id"])),
     )
     out = tmp_path / "run"
     summary = pipeline.run(video, out)
 
     assert summary.frames_processed == 12
+    assert len(notified) == summary.alerts
+    assert notified
     assert summary.alerts >= 2
     assert summary.alerts_by_rule.get("grounding_missing", 0) >= 1
     assert summary.alerts_by_rule.get("restricted_zone_intrusion", 0) >= 1
@@ -150,6 +154,12 @@ def test_fit_size_preserves_aspect_ratio() -> None:
     assert fit_size(1080, 1920, 960) == (540, 960)
     assert fit_size(640, 360, 960) == (640, 360)
     assert fit_size(1920, 1080, 0) == (1920, 1080)
+
+
+def test_redact_source_hides_stream_credentials() -> None:
+    assert redact_source("rtsp://user:secret@camera.local/stream") == "rtsp://***@camera.local/stream"
+    assert redact_source("rtsp://camera.local/stream") == "rtsp://camera.local/stream"
+    assert redact_source("clip.mp4") == "clip.mp4"
 
 
 def test_pipeline_caps_output_resolution(tmp_path: Path) -> None:

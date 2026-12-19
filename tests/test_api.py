@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -159,3 +160,57 @@ def test_analyzed_seconds_respects_optional_cap(monkeypatch) -> None:
     monkeypatch.setattr(api, "DEMO_MAX_SECONDS", 45.0)
     assert api._analyzed_seconds(180.0) == 45.0
     assert api._analyzed_seconds(12.0) == 12.0
+
+
+def test_stream_job_creation_hides_credentials(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(api, "JOBS_DIR", tmp_path / "jobs")
+    monkeypatch.setattr(api, "_run_job", lambda job_id: None)
+    client = TestClient(api.app)
+
+    response = client.post(
+        "/api/jobs/stream",
+        data={"url": "rtsp://user:secret@camera.local/live", "seconds": "5"},
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["job"]["source_type"] == "stream"
+    assert payload["job"]["analyzed_s"] == 5.0
+    assert payload["job"]["filename"] == "Stream rtsp://***@camera.local/live"
+    assert "stream_url" not in payload["job"]
+
+    fetched = client.get(f"/api/jobs/{payload['id']}")
+    assert fetched.status_code == 200
+    assert "stream_url" not in fetched.json()
+
+    bad = client.post("/api/jobs/stream", data={"url": "ftp://camera.local/live"})
+    assert bad.status_code == 400
+
+
+def test_webhook_posts_alert_json(monkeypatch) -> None:
+    captured: dict[str, object] = {}
+
+    class FakeResponse:
+        def read(self, amount: int = 1) -> bytes:
+            return b"ok"
+
+        def __enter__(self) -> "FakeResponse":
+            return self
+
+        def __exit__(self, *exc: object) -> bool:
+            return False
+
+    def fake_urlopen(request, timeout=10):  # noqa: ANN001, ANN202
+        captured["url"] = request.full_url
+        captured["body"] = json.loads(request.data.decode("utf-8"))
+        captured["content_type"] = request.get_header("Content-type")
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr(api, "ALERT_WEBHOOK_URL", "https://alerts.example/hook")
+    monkeypatch.setattr(api.urllib.request, "urlopen", fake_urlopen)
+    api._post_alert_webhook({"job_id": "job1", "rule_id": "no_extinguisher"})
+
+    assert captured["url"] == "https://alerts.example/hook"
+    assert captured["body"] == {"job_id": "job1", "rule_id": "no_extinguisher"}
+    assert captured["content_type"] == "application/json"
+    assert captured["timeout"] == 10

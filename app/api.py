@@ -24,6 +24,8 @@ from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
@@ -34,7 +36,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from gopetrol.config import load_classes, load_config, load_rules, resolve_path  # noqa: E402
 from gopetrol.inference.detector import build_detector  # noqa: E402
-from gopetrol.inference.pipeline import VideoPipeline, fit_size  # noqa: E402
+from gopetrol.inference.pipeline import (  # noqa: E402
+    VideoPipeline,
+    fit_size,
+    is_remote_source,
+    open_capture,
+    redact_source,
+)
 from gopetrol.inference.tracker import IoUTracker  # noqa: E402
 from gopetrol.rules.engine import RulesEngine  # noqa: E402
 from gopetrol.station import apply_station, load_station  # noqa: E402
@@ -276,6 +284,10 @@ DEMO_MAX_SECONDS = float(os.environ.get("GOPETROL_DEMO_MAX_SECONDS", "0"))
 DEMO_SAMPLE_INTERVAL_S = float(os.environ.get("GOPETROL_DEMO_SAMPLE_INTERVAL_S", "0.5"))
 DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "640"))
 DEMO_MAX_SIDE = int(os.environ.get("GOPETROL_DEMO_MAX_SIDE", "960"))
+DEMO_STREAM_SECONDS = float(os.environ.get("GOPETROL_DEMO_STREAM_SECONDS", "15"))
+MAX_STREAM_SECONDS = max(1.0, float(os.environ.get("GOPETROL_MAX_STREAM_SECONDS", "60")))
+ALERT_WEBHOOK_URL = os.environ.get("GOPETROL_ALERT_WEBHOOK_URL", "").strip()
+ALLOWED_STREAM_SCHEMES = {"rtsp", "rtsps", "http", "https"}
 SELF_PING_URL = os.environ.get("GOPETROL_SELF_PING_URL", "").strip() or (
     f"{os.environ['RENDER_EXTERNAL_URL'].rstrip('/')}/health"
     if os.environ.get("RENDER_EXTERNAL_URL")
@@ -410,22 +422,26 @@ def _update_job(job_id: str, **changes: object) -> dict | None:
     return snapshot
 
 
-def _get_job(job_id: str) -> dict:
+def _get_job(job_id: str, *, include_secret: bool = False) -> dict:
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
         if job is not None:
-            return dict(job)
+            snapshot = dict(job)
+            return snapshot if include_secret else {k: v for k, v in snapshot.items() if k != "stream_url"}
     run_dir = _job_dir(job_id)
     meta = run_dir / "job.json"
     if not meta.is_file():
         raise HTTPException(status_code=404, detail="job not found")
-    return json.loads(meta.read_text(encoding="utf-8"))
+    snapshot = json.loads(meta.read_text(encoding="utf-8"))
+    return snapshot if include_secret else {k: v for k, v in snapshot.items() if k != "stream_url"}
 
 
-def _probe_video(path: Path) -> dict | None:
+def _probe_video(path: str | Path) -> dict | None:
     import cv2
 
-    cap = cv2.VideoCapture(str(path))
+    remote = is_remote_source(path)
+    source = str(path)
+    cap = open_capture(source, remote)
     try:
         if not cap.isOpened():
             return None
@@ -447,6 +463,57 @@ def _probe_video(path: Path) -> dict | None:
     }
 
 
+def _validate_stream_url(raw: str) -> str:
+    value = (raw or "").strip()
+    if not value:
+        raise HTTPException(status_code=400, detail="stream URL is required")
+    if len(value) > 2048:
+        raise HTTPException(status_code=400, detail="stream URL is too long")
+    parts = urlsplit(value)
+    if parts.scheme.lower() not in ALLOWED_STREAM_SCHEMES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"unsupported stream scheme '{parts.scheme or 'missing'}' (allowed: rtsp, rtsps, http, https)",
+        )
+    if not parts.hostname:
+        raise HTTPException(status_code=400, detail="stream URL must include a host")
+    return value
+
+
+def _stream_display_name(url: str) -> str:
+    return f"Stream {redact_source(url)}"[:160]
+
+
+def _webhook_target() -> str:
+    return ALERT_WEBHOOK_URL or os.environ.get("GOPETROL_ALERT_WEBHOOK_URL", "").strip()
+
+
+def _post_alert_webhook(payload: dict) -> None:
+    url = _webhook_target()
+    if not url:
+        return
+    try:
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": "Petroleum-SOP-Monitor/0.3",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            response.read(1)
+    except Exception:  # noqa: BLE001 - alert delivery must never stop the pipeline
+        pass
+
+
+def _notify_alert(payload: dict) -> None:
+    if not _webhook_target():
+        return
+    threading.Thread(target=_post_alert_webhook, args=(payload,), daemon=True).start()
+
+
 class _ProgressDetector:
     """Counts predicted frames so the browser can show live progress."""
 
@@ -464,11 +531,12 @@ class _ProgressDetector:
 def _run_job(job_id: str) -> None:
     with _JOB_SEM:
         try:
-            meta = _get_job(job_id)
+            meta = _get_job(job_id, include_secret=True)
         except HTTPException:
             return
         run_dir = Path(meta["run_dir"])
-        input_path = Path(meta["input_path"])
+        stream_url = str(meta.get("stream_url") or "").strip()
+        input_source: str | Path = stream_url if stream_url else Path(meta["input_path"])
         _update_job(job_id, status="processing", started_at=_now_iso(), error=None)
         processed = 0
         processed_lock = threading.Lock()
@@ -488,7 +556,16 @@ def _run_job(job_id: str) -> None:
             classes = load_classes()
             allowed = set(classes.get("names", {}).values())
             station = load_station("configs/stations/upload_demo.yaml")
-            probe = meta.get("probe") or {}
+            probe = dict(meta.get("probe") or {})
+            if stream_url and (
+                not probe.get("width") or not probe.get("height") or not probe.get("fps")
+            ):
+                probed = _probe_video(stream_url)
+                if probed:
+                    probed["stream"] = True
+                    probe = {**probe, **probed}
+                    meta["probe"] = probe
+                    _update_job(job_id, probe=probe)
             probe_w = int(probe.get("width") or 0)
             probe_h = int(probe.get("height") or 0)
             if probe_w > 0 and probe_h > 0:
@@ -537,8 +614,40 @@ def _run_job(job_id: str) -> None:
             fps = float(probe.get("fps") or 0.0) or 25.0
             duration = float(probe.get("duration_s") or 0.0)
             max_frames = None
-            if DEMO_MAX_SECONDS > 0 and duration > 0 and duration > DEMO_MAX_SECONDS:
+            if stream_url:
+                stream_seconds = max(1.0, float(meta.get("analyzed_s") or DEMO_STREAM_SECONDS))
+                max_frames = max(1, int(round(stream_seconds * fps)))
+            elif DEMO_MAX_SECONDS > 0 and duration > 0 and duration > DEMO_MAX_SECONDS:
                 max_frames = max(1, int(round(DEMO_MAX_SECONDS * fps)))
+
+            public_base = (
+                os.environ.get("GOPETROL_PUBLIC_URL", "").strip()
+                or os.environ.get("RENDER_EXTERNAL_URL", "").strip()
+            ).rstrip("/")
+
+            def notify_alert(alert: object, row: dict[str, Any]) -> None:
+                shot = str(row.get("screenshot") or "")
+                screenshot_url = f"/api/jobs/{job_id}/screenshot/{Path(shot).name}" if shot else None
+                if screenshot_url and public_base:
+                    screenshot_url = f"{public_base}{screenshot_url}"
+                _notify_alert(
+                    {
+                        "job_id": job_id,
+                        "source": meta.get("filename"),
+                        "alert_id": int(row.get("id") or 0),
+                        "site_id": getattr(alert, "site_id", ""),
+                        "timestamp": getattr(alert, "timestamp", 0.0),
+                        "rule_id": getattr(alert, "rule_id", ""),
+                        "rule_name": getattr(alert, "name", ""),
+                        "severity": getattr(alert, "severity", ""),
+                        "confidence": getattr(alert, "confidence", 0.0),
+                        "states": getattr(alert, "states", {}),
+                        "frame_id": getattr(alert, "frame_id", ""),
+                        "screenshot_url": screenshot_url,
+                        "created_at": _now_iso(),
+                    }
+                )
+
             pipeline = VideoPipeline(
                 detector=detector,  # type: ignore[arg-type]
                 engine=engine,
@@ -549,8 +658,9 @@ def _run_job(job_id: str) -> None:
                 model_version="yolo11m-v4-8class",
                 max_frames=max_frames,
                 max_side=DEMO_MAX_SIDE,
+                on_alert=notify_alert,
             )
-            summary = pipeline.run(input_path, run_dir)
+            summary = pipeline.run(input_source, run_dir)
             _update_job(
                 job_id,
                 status="done",
@@ -598,6 +708,9 @@ def demo_info() -> dict:
         "sample_interval_s": DEMO_SAMPLE_INTERVAL_S,
         "imgsz": DEMO_IMGSZ,
         "max_side": DEMO_MAX_SIDE,
+        "stream_seconds": DEMO_STREAM_SECONDS,
+        "max_stream_seconds": MAX_STREAM_SECONDS,
+        "alert_webhook": bool(_webhook_target()),
         "extensions": sorted(ALLOWED_UPLOAD_EXT),
     }
 
@@ -657,6 +770,7 @@ async def create_job(file: UploadFile = File(...), zones: str = Form("")) -> dic
     job = {
         "id": job_id,
         "filename": original,
+        "source_type": "file",
         "size_bytes": size,
         "status": "queued",
         "created_at": _now_iso(),
@@ -687,6 +801,65 @@ async def create_job(file: UploadFile = File(...), zones: str = Form("")) -> dic
     _save_job(job)
     threading.Thread(target=_run_job, args=(job_id,), daemon=True).start()
     return {"id": job_id, "status": job["status"], "job": job}
+
+
+@app.post("/api/jobs/stream")
+def create_stream_job(
+    url: str = Form(...),
+    zones: str = Form(""),
+    seconds: float | None = Form(None),
+) -> dict:
+    stream_url = _validate_stream_url(url)
+    upload_zones = _parse_upload_zones(zones)
+    window_s = DEMO_STREAM_SECONDS if seconds is None else float(seconds)
+    window_s = min(max(1.0, window_s), MAX_STREAM_SECONDS)
+    JOBS_DIR.mkdir(parents=True, exist_ok=True)
+    job_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+    run_dir = JOBS_DIR / job_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    estimated = max(1, math.ceil(window_s / max(0.1, DEMO_SAMPLE_INTERVAL_S)))
+    job = {
+        "id": job_id,
+        "filename": _stream_display_name(stream_url),
+        "source_type": "stream",
+        "size_bytes": 0,
+        "status": "queued",
+        "created_at": _now_iso(),
+        "started_at": None,
+        "finished_at": None,
+        "error": None,
+        "processed": 0,
+        "estimated": estimated,
+        "probe": {
+            "fps": 25.0,
+            "frames": 0,
+            "width": 0,
+            "height": 0,
+            "duration_s": 0.0,
+            "stream": True,
+        },
+        "analyzed_s": round(window_s, 2),
+        "trimmed": False,
+        "zones": upload_zones,
+        "zone_count": len(upload_zones),
+        "settings": {
+            "imgsz": DEMO_IMGSZ,
+            "max_side": DEMO_MAX_SIDE,
+            "sample_interval_s": DEMO_SAMPLE_INTERVAL_S,
+            "demo_max_seconds": DEMO_MAX_SECONDS,
+            "stream_seconds": round(window_s, 2),
+            "zones": list(upload_zones),
+        },
+        "run_dir": str(run_dir),
+        "input_path": "",
+        "stream_url": stream_url,
+    }
+    with _JOBS_LOCK:
+        _JOBS[job_id] = dict(job)
+    _save_job(job)
+    threading.Thread(target=_run_job, args=(job_id,), daemon=True).start()
+    public_job = {k: v for k, v in job.items() if k != "stream_url"}
+    return {"id": job_id, "status": job["status"], "job": public_job}
 
 
 @app.get("/api/jobs")

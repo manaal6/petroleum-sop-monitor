@@ -14,7 +14,8 @@ import time
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+from urllib.parse import urlsplit, urlunsplit
 
 import cv2
 
@@ -98,6 +99,40 @@ class RunSummary:
         return asdict(self)
 
 
+def is_remote_source(value: str | Path) -> bool:
+    text = str(value)
+    return text.lower().startswith(("rtsp://", "rtsps://", "http://", "https://"))
+
+
+def redact_source(value: str | Path) -> str:
+    """Hide credentials embedded in a stream URL before saving or showing it."""
+    text = str(value)
+    if not is_remote_source(text):
+        return text
+    parts = urlsplit(text)
+    host = parts.hostname or ""
+    if parts.port:
+        host = f"{host}:{parts.port}"
+    if parts.username or parts.password:
+        return urlunsplit((parts.scheme, f"***@{host}", parts.path, parts.query, parts.fragment))
+    return text
+
+
+def open_capture(source: str, remote: bool) -> cv2.VideoCapture:
+    if remote:
+        params: list[int] = []
+        open_timeout = getattr(cv2, "CAP_PROP_OPEN_TIMEOUT_MSEC", None)
+        read_timeout = getattr(cv2, "CAP_PROP_READ_TIMEOUT_MSEC", None)
+        if open_timeout is not None and read_timeout is not None:
+            params = [open_timeout, 10000, read_timeout, 10000]
+        if params:
+            try:
+                return cv2.VideoCapture(source, cv2.CAP_FFMPEG, params)
+            except Exception:  # noqa: BLE001 - backend may not support timeout params
+                pass
+    return cv2.VideoCapture(source)
+
+
 def fit_size(width: int, height: int, max_side: int | None) -> tuple[int, int]:
     """Scale a frame down to fit max_side, preserving aspect ratio."""
     if width <= 0 or height <= 0:
@@ -120,6 +155,7 @@ class VideoPipeline:
         model_version: str = "",
         max_frames: int | None = None,
         max_side: int | None = None,
+        on_alert: Callable[[Alert, dict[str, Any]], None] | None = None,
     ) -> None:
         self.detector = detector
         self.engine = engine
@@ -130,17 +166,19 @@ class VideoPipeline:
         self.model_version = model_version
         self.max_frames = max_frames
         self.max_side = int(max_side) if max_side and int(max_side) > 0 else None
+        self.on_alert = on_alert
 
     def run(self, video_path: str | Path, out_dir: str | Path) -> RunSummary:
-        video = resolve_path(video_path)
-        if not video.is_file():
+        remote = is_remote_source(video_path)
+        video: str | Path = str(video_path) if remote else resolve_path(video_path)
+        if not remote and not Path(video).is_file():
             raise FileNotFoundError(f"video not found: {video}")
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
 
-        cap = cv2.VideoCapture(str(video))
+        cap = open_capture(str(video), remote)
         if not cap.isOpened():
-            raise RuntimeError(f"cannot open video: {video}")
+            raise RuntimeError(f"cannot open video: {redact_source(video)}")
         fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
         if not fps or fps != fps or fps <= 0:
             fps = 10.0
@@ -188,8 +226,11 @@ class VideoPipeline:
                     )
                     alerts = self.engine.update(obs)
                     for alert in alerts:
-                        rows.append(store.add(alert, frame, dets))
+                        row = store.add(alert, frame, dets)
+                        rows.append(row)
                         by_rule[alert.rule_id] += 1
+                        if self.on_alert is not None:
+                            self.on_alert(alert, row)
                     last_dets = dets
                     last_alerts = alerts
                     last_states = self.engine.current_states(self.station.site_id)
@@ -225,7 +266,7 @@ class VideoPipeline:
         if total_hint and self.max_frames is None:
             frames_total = total_hint
         summary = RunSummary(
-            video=str(video),
+            video=redact_source(video),
             site_id=self.station.site_id,
             detector=detector_name,
             model_version=self.model_version,

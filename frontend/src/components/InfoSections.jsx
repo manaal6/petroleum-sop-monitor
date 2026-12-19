@@ -1,19 +1,19 @@
 const steps = [
   {
-    title: "Upload",
-    body: "The clip is probed for duration, frame rate and size. Bay zones drawn on the preview are scaled to the clip before rules run.",
+    title: "Collect",
+    body: "A clip, folder batch or bounded RTSP/HTTP stream is probed for duration, frame rate and size. Bay zones drawn on the preview are scaled before rules run.",
   },
   {
     title: "Sample",
-    body: "One frame every the configured sample interval is resized to the configured input size and passed to the detector. Audio is ignored.",
+    body: "One frame every configured sample interval is resized to the configured input size and passed to the detector. Audio is ignored.",
   },
   {
     title: "Read",
-    body: "YOLO11m marks eight classes. A tracker smooths presence and movement so one bad frame does not raise an alert.",
+    body: "YOLO11m marks eight classes. A tracker smooths presence and movement so one bad frame does not raise an alert. Findings appear live as rules fire.",
   },
   {
     title: "Write",
-    body: "Configured rules fire on sustained conditions. Each finding keeps its timestamp, evidence frame, confidence and state snapshot.",
+    body: "Configured rules fire on sustained conditions. Each finding keeps its timestamp, evidence frame, confidence and state snapshot; optional webhook delivery can notify an external endpoint.",
   },
 ];
 
@@ -22,8 +22,8 @@ export function HowItReads({ info }) {
   const interval = info?.sample_interval_s ?? 0.5;
   const imgsz = info?.imgsz ?? 640;
   const firstStep = cap > 0
-    ? `The clip is probed for duration, frame rate and size, then capped at the first ${cap} seconds for this configuration.`
-    : "The clip is probed for duration, frame rate and size, then read for its full length. Bay zones drawn on the preview are scaled to the clip before rules run.";
+    ? `A clip, folder batch or bounded RTSP/HTTP stream is probed, then limited to the first ${cap} seconds for this configuration.`
+    : "A clip, folder batch or bounded RTSP/HTTP stream is probed and read for the configured window. Bay zones drawn on the preview are scaled before rules run.";
   const sampleStep = `One frame every ${interval} s is resized to ${imgsz} px and passed to the detector. Audio is ignored.`;
   return (
     <section className="section how" id="how" aria-labelledby="how-title">

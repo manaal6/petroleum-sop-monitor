@@ -596,6 +596,57 @@ p {
   color: var(--steel);
 }
 
+.stream-entry {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair-strong);
+  display: grid;
+  gap: 10px;
+}
+
+.stream-entry__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+
+.stream-entry__label {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.stream-entry__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stream-entry__input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hair-strong);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.stream-entry__input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.stream-entry__hint {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--steel);
+}
+
 .zone-calibrator {
   border-top: 1px solid var(--hair);
   padding-top: 16px;
