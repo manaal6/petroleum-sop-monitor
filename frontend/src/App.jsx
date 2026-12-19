@@ -3,7 +3,7 @@ import Masthead from "./components/Masthead";
 import UploadHero from "./components/UploadHero";
 import Report from "./components/Report";
 import RecentEntries from "./components/RecentEntries";
-import { HowItReads, KnownLimits } from "./components/InfoSections";
+import { DemoNote, HowItReads } from "./components/InfoSections";
 
 const reduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -173,7 +173,7 @@ export default function App() {
 
         <RecentEntries jobs={jobs} onOpen={openJob} />
         <HowItReads info={info} />
-        <KnownLimits info={info} />
+        <DemoNote />
       </main>
 
       <footer className="footer">

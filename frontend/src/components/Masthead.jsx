@@ -20,7 +20,7 @@ export default function Masthead({ info, hasEntry, onNewEntry }) {
           </button>
           {hasEntry && <a href="#entry">Current entry</a>}
           <a href="#how">How it reads</a>
-          <a href="#limits">Known limits</a>
+          <a href="#limits">Demo note</a>
         </nav>
 
         <p className="masthead__status">

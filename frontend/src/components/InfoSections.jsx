@@ -17,24 +17,6 @@ const steps = [
   },
 ];
 
-const limits = [
-  {
-    label: "L3",
-    title: "Zones are blank for uploads.",
-    body: "Uploaded clips use an empty zone map. Restricted-zone and spot-check rules stay silent because those areas must be drawn per camera.",
-  },
-  {
-    label: "L4",
-    title: "Only the first 45 seconds are read.",
-    body: "For this demo the pipeline stops at 45 seconds and samples every 0.5 seconds. Longer clips are trimmed rather than streamed.",
-  },
-  {
-    label: "L5",
-    title: "This demo is a general model on CPU.",
-    body: "It is a general model for petrol pump unloading bays and this public demo is deliberately CPU-only. When client footage is provided, the model is trained specifically for that site and production runs on GPU for live monitoring.",
-  },
-];
-
 export function HowItReads({ info }) {
   const cap = Number(info?.demo_max_seconds || 0);
   const interval = info?.sample_interval_s ?? 0.5;
@@ -81,46 +63,26 @@ export function HowItReads({ info }) {
   );
 }
 
-export function KnownLimits({ info }) {
-  const cap = Number(info?.demo_max_seconds || 0);
-  const visible = limits
-    .filter((limit) => {
-      if (limit.label === "L3" && info?.upload_zones) return false;
-      if (limit.label === "L4" && info?.full_length) return false;
-      return true;
-    })
-    .map((limit) => {
-      if (limit.label === "L4" && cap > 0) {
-        return {
-          ...limit,
-          title: `Only the first ${cap} seconds are read.`,
-          body: `This server caps analysis at ${cap} seconds. Longer clips are trimmed by frame count before inference.`,
-        };
-      }
-      return limit;
-    });
+export function DemoNote() {
   return (
-    <section className="section limits" id="limits" aria-labelledby="limits-title">
+    <section className="section" id="limits" aria-labelledby="limits-title">
       <div className="page">
         <div className="limits__head">
-          <p className="kicker">04 / Constraints</p>
-          <h2 id="limits-title">Known limits</h2>
-          <p>
-            These are the failure cases we would tell the client on day one. They are part of the product, not
-            fine print.
+          <p className="kicker">04 / Demo note</p>
+          <h2 id="limits-title">A note on this demo</h2>
+        </div>
+        <div className="scope-note">
+          <p className="scope-note__lead">This demo is a general model on CPU.</p>
+          <p className="scope-note__body">
+            It is a general model for petrol pump unloading bays and this public demo is deliberately
+            CPU-only. When client footage is provided, the model is trained specifically for that site and
+            production runs on GPU for live monitoring.
+          </p>
+          <p className="scope-note__close">
+            The limitations are due to this demo setup. On client footage, they are solved by a
+            site-specific model and GPU deployment.
           </p>
         </div>
-        <dl className="limits__grid">
-          {visible.map((limit) => (
-            <div className="limit" key={limit.label}>
-              <dt>
-                <span className="mono">{limit.label}</span>
-                <strong>{limit.title}</strong>
-              </dt>
-              <dd>{limit.body}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
