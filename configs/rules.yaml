@@ -47,6 +47,8 @@ sparse_mode:
 
 rules:
   # ---------------- Module A: tanker unloading ----------------
+  # Premium add-on: grounding clamp rules are not part of the MVP and are
+  # intentionally excluded from default station configs.
   - id: grounding_missing
     module: unloading
     name: Grounding clamp visible but not connected during unloading

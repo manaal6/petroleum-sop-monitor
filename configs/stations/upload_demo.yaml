@@ -12,9 +12,8 @@ camera:
 
 zones: {}
 
+# MVP scope: grounding rules are a premium add-on and are intentionally not enabled here.
 enabled_rules:
-  - grounding_missing
-  - grounding_unverified
   - tanker_moving_while_unloading
   - no_extinguisher
   - unattended_transfer

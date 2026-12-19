@@ -445,8 +445,8 @@ export default function Report({ job, alerts, onRefreshAlerts, onNewEntry, onJob
                 <ShieldCheck size={26} strokeWidth={1.5} aria-hidden="true" />
                 <p className="findings__empty-title">No rule fired on the frames read.</p>
                 <p>
-                  That is not proof the procedure was followed. Clamp and hose states are the weakest part of
-                  the detector — see known limits below.
+                  That is not proof the procedure was followed. These MVP rules have known
+                  limits; see the demo note.
                 </p>
               </div>
             )}

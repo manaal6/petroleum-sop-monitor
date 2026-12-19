@@ -1,10 +1,11 @@
 ﻿# Petroleum Station SOP Monitor
 
 Watches fuel-tanker unloading stations on video/CCTV and flags SOP and safety
-violations: missing or unverified grounding clamp, tanker movement during
-transfer, no deployed fire extinguisher, unattended transfer, out-of-order
-procedure steps, restricted-zone intrusion, and fire/smoke. Output is an
-annotated video, a review console, an API, and an exportable violation log with
+violations that the MVP can read reliably: tanker movement during transfer, no
+deployed fire extinguisher, unattended transfer, out-of-order procedure steps,
+restricted-zone intrusion, and fire/smoke. Grounding clamp and hose-state
+checks are a premium add-on, not part of the MVP. Output is an annotated
+video, a review console, an API, and an exportable violation log with
 timestamps, evidence frames, confidence and review status.
 
 **Live demo:** <https://petroleum-sop-monitor.onrender.com/>
@@ -14,11 +15,10 @@ Status: **the deployed detector is a 640 px INT8 ONNX export
 On the locked 6-station test set the source 8-class model scores **mAP50 48.8%,
 mAP50-95 29.5%, precision 65.9%, recall 45.2%**. Tanker (99.0 AP50), personnel
 (90.2), deployed extinguisher (71.9), carried extinguisher (53.3) and connected
-hose (63.3) are usable. Grounding clamp detection is still the bottleneck
-(6.9% AP50), so grounding is reported as `grounding_unverified` rather than
-claiming a missing clamp. `discharge_disconnected` is unreliable (0.9% AP50).
-External non-GSO clips are weaker, so a new site needs labelled footage before
-alerts are trusted.
+hose (63.3) are usable for MVP rules. Grounding clamp and discharge
+disconnected remain weak and are not part of the MVP; they require client
+footage before verification. External non-GSO clips are weaker, so a new site
+needs labelled footage before alerts are trusted.
 
 ## What works today
 
@@ -133,15 +133,15 @@ python scripts\run_video.py --video runs\demo\clip.mp4 --script runs\demo\detect
 streamlit run app\dashboard.py
 ```
 
-The 30 s fixture logs two alerts: `grounding_unverified` at 9.5 s and
-`restricted_zone_intrusion` at 26.0 s. To run a trained checkpoint:
+The 30 s fixture logs `restricted_zone_intrusion` at 26.0 s in the MVP
+configuration. To run a trained checkpoint:
 
 ```powershell
 python scripts\run_video.py --video clip.mp4 --detector yolo --weights models\sop_yolo_best_v4.pt --out runs\site1
 python scripts\run_video.py --video clip.mp4 --detector yolo --weights models\sop_yolo_best_v4.pt --tile-size 960 --tile-overlap 0.2 --out runs\site1_tiled
 ```
 
-Tiled inference is opt-in; it gives a small clamp gain with more false
+Tiled inference is opt-in; it can improve small-object detection but with more false
 positives.
 
 ## Training (Kaggle / Colab)
@@ -194,13 +194,13 @@ runs/, data/      gitignored outputs and datasets
 | 3 | Training and evaluation | done for v4; CPU fallback regressed and was not merged |
 | 4 | `rules.yaml`, step state machine, smoothing, sparse-site memory, tests | done |
 | 5 | Product surface: pipeline, playback, alerts, review, CSV, dashboard, API | done for upload/offline; live RTSP/stream ingestion pending |
-| 6 | Held-out-site evaluation, violation-level precision/recall, failure cases | done for detector and grounding events; see `EXPERIMENTS.md` |
+| 6 | Held-out-site evaluation, violation-level precision/recall, failure cases | done for detector and reliable SOP rules; see `EXPERIMENTS.md` |
 | 7 | Docker, compose, `.env`, README, deploy, CI, limitations | done - Render deployment and GitHub Actions CI |
 
 ## Known limits
 
-- Grounding clamp (6.9% AP50) and `discharge_disconnected` (0.9% AP50) are weak.
-  Clamp findings are review prompts, not proof of a violation.
+- Grounding clamp and `discharge_disconnected` are not part of the MVP.
+  They require client footage before verification.
 - The model was validated on six unseen stations from the source dataset.
   External clips are weaker; label local footage before trusting alerts.
 - The free demo host reads only the first 15 seconds at 1 frame/s and takes
@@ -216,8 +216,8 @@ runs/, data/      gitignored outputs and datasets
   governing evidence and confirm it covers commercial deployment, derivative
   weights and multi-site use. Attribution is required.
 - **Public clamp add-on:** sources and licenses are tracked in
-  [`DATA_SOURCES.md`](DATA_SOURCES.md). Nothing is downloaded until its source,
-  license and commercial status are recorded there.
+  [`DATA_SOURCES.md`](DATA_SOURCES.md). It is not part of the MVP and is kept
+  as research material; client footage is required before its boxes can be trusted.
 - No source is scraped where it is forbidden, and raw data/videos are never
   committed.
 

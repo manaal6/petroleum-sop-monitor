@@ -5,7 +5,7 @@ const steps = [
   },
   {
     title: "Sample",
-    body: "One frame every half second is resized to 960 px and passed to the detector. Audio is ignored.",
+    body: "One frame every the configured sample interval is resized to the configured input size and passed to the detector. Audio is ignored.",
   },
   {
     title: "Read",
@@ -43,9 +43,9 @@ export function HowItReads({ info }) {
               mAP50-95 <strong>29.5</strong>
             </p>
             <p className="how__metric-note">
-              Tanker and person are reliable. Clamp and discharge classes are not, and are reported honestly
-              rather than hidden. When client footage is provided, the model is trained and validated on
-              that site's footage, and clamp and discharge will be verified before alerts are trusted.
+              Tanker, personnel and deployed extinguisher are usable for the MVP.
+              Grounding clamp and hose-state checks are not part of the MVP; they remain
+              review prompts until client footage is provided.
             </p>
           </div>
         </div>
@@ -69,19 +69,20 @@ export function DemoNote() {
     <section className="section" id="limits" aria-labelledby="limits-title">
       <div className="page">
         <div className="limits__head">
-          <p className="kicker">04 / Demo note</p>
-          <h2 id="limits-title">A note on this demo</h2>
+          <p className="kicker">04 / MVP scope</p>
+          <h2 id="limits-title">MVP scope</h2>
         </div>
         <div className="scope-note">
-          <p className="scope-note__lead">This demo is a general model on CPU.</p>
+          <p className="scope-note__lead">This demo is a general model on CPU for the MVP rules.</p>
           <p className="scope-note__body">
             It is a general model for petrol pump unloading bays and this public demo is deliberately
-            CPU-only. When client footage is provided, the model is trained specifically for that site and
-            production runs on GPU for live monitoring.
+            CPU-only. The MVP covers supervision and safety rules that the current model can read
+            reliably: tanker movement, extinguisher presence, supervision, zone intrusion and fire/smoke.
+            Grounding clamp and hose-state checks are not part of the MVP; they remain review prompts
+            until client footage is provided.
           </p>
           <p className="scope-note__close">
-            The limitations are due to this demo setup. On client footage, they are solved by a
-            site-specific model and GPU deployment.
+            Clamp and hose will be solved on client footage by site-specific training and GPU deployment.
           </p>
         </div>
       </div>

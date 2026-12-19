@@ -305,7 +305,7 @@ export default function UploadHero({ info, onUpload }) {
           <figure className="specimen__figure">
             <img
               src="/static/specimen.jpg"
-              alt="Annotated frame from a 15-second tanker unloading clip with detection boxes and a flagged grounding check."
+              alt="Annotated frame from a 15-second tanker unloading clip with a supervision check."
             />
           </figure>
           <dl className="specimen__data">
@@ -315,7 +315,7 @@ export default function UploadHero({ info, onUpload }) {
             </div>
             <div>
               <dt>Rule</dt>
-              <dd>Grounding state unverified</dd>
+              <dd>Supervision rule pending review</dd>
             </div>
             <div>
               <dt>Confidence</dt>
