@@ -75,8 +75,8 @@ function ProgressPanel({ job }) {
         />
       </div>
       <p className="processing__note">
-        One frame every {job.settings?.sample_interval_s ?? 0.5} s at {job.settings?.imgsz ?? 640} px.
-        CPU inference takes a few seconds per sampled frame. Keep this page open while the clip is read.
+        One frame every {job.settings?.sample_interval_s ?? 0.5} s at {job.settings?.imgsz ?? 640} px. CPU
+        inference runs slower than real time in this demo; you can leave this page open.
       </p>
       <dl className="processing__meta">
         <div>
@@ -337,7 +337,7 @@ function FindingRow({ alert, index, jobId, onChanged, openImage }) {
             aria-busy={pending === "verify"}
           >
             {pending === "verify" ? <Loader2 size={15} className="spin" aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
-            Vision re-check
+            AI second read
           </button>
         </div>
       </div>
