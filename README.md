@@ -46,13 +46,16 @@ needs labelled footage before alerts are trusted.
   from `master` (trigger a Render deploy for the target commit if auto-deploy
   does not fire).
 - **Runtime environment:** `GOPETROL_INFERENCE_BACKEND=onnx`,
-  `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SIDE=960`,
-  `GOPETROL_DEMO_MAX_SECONDS=15`, `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`,
-  `GOPETROL_DEMO_STREAM_SECONDS=15`, `GOPETROL_MAX_UPLOAD_MB=100`,
+  `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SIDE=640`,
+  `GOPETROL_DEMO_MAX_SECONDS=10`, `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`,
+  `GOPETROL_DEMO_STREAM_SECONDS=10`, `GOPETROL_MAX_STREAM_SECONDS=20`,
+  `GOPETROL_MAX_UPLOAD_MB=100`,
   `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`.
-- **Measured live runs:** a 15-second clip uploaded through the site completed
-  15/15 sampled frames in 79.0 s and, in a later check, 117.0 s (shared CPU
-  timing varies; no OOM). Annotated video and CSV returned HTTP 200.
+- **Measured live runs:** earlier 15 s / 960 px runs completed 15/15 sampled
+  frames in 79–117 s, but the 512 MiB instance later restarted during another
+  15-frame job. The hosted demo now analyzes 10 s at 640 px output and releases
+  the ONNX session before a single-thread H.264 encode; verifying the revised
+  live job is part of the deployment check.
 - **Free-tier behavior:** Render sleeps after about 15 minutes idle and the first
   request after sleep can take roughly 30 s. Two keepalive mechanisms exist:
   `.github/workflows/render-keepalive.yml` pings `/api/info`, and the app pings
@@ -73,18 +76,22 @@ To run the deployed configuration locally:
 ```powershell
 $env:GOPETROL_INFERENCE_BACKEND="onnx"
 $env:GOPETROL_DEMO_IMGSZ="640"
-$env:GOPETROL_DEMO_MAX_SIDE="960"
-$env:GOPETROL_DEMO_MAX_SECONDS="15"
+$env:GOPETROL_DEMO_MAX_SIDE="640"
+$env:GOPETROL_DEMO_MAX_SECONDS="10"
 $env:GOPETROL_DEMO_SAMPLE_INTERVAL_S="1.0"
-$env:GOPETROL_DEMO_STREAM_SECONDS="15"
+$env:GOPETROL_DEMO_STREAM_SECONDS="10"
+$env:GOPETROL_MAX_STREAM_SECONDS="20"
 # optional free alert delivery: POST JSON to a webhook (Slack/Discord/your API)
 $env:GOPETROL_ALERT_WEBHOOK_URL=""
 .\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
 Defaults read the full clip (`GOPETROL_DEMO_MAX_SECONDS=0`), sample every
-0.5 s, infer at 640 px, cap annotated output at 960 px on its longest side
-(`GOPETROL_DEMO_MAX_SIDE=0` disables the cap) and allow 250 MB uploads. Upload
+0.5 s, infer at 640 px, cap annotated output at 640 px on its longest side
+(`GOPETROL_DEMO_MAX_SIDE=0` disables the cap), default streams to a 10 s window
+(max 20 s), and allow 250 MB uploads. The API releases the ONNX session before
+the H.264 browser encode and limits ffmpeg to one thread so the free 512 MiB
+instance stays stable. Upload
 job outputs go to `runs/jobs/<id>/`. If no bay zone is drawn, zone rules stay
 silent. Blank uploads use `configs/stations/upload_demo.yaml`.
 

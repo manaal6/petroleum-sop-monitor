@@ -57,6 +57,12 @@ def ensure_browser_playable(path: Path, timeout_s: int = 600) -> bool:
         "veryfast",
         "-crf",
         "23",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-x264-params",
+        "threads=1:lookahead_threads=1:sliced_threads=1",
         "-pix_fmt",
         "yuv420p",
         "-movflags",
@@ -168,7 +174,13 @@ class VideoPipeline:
         self.max_side = int(max_side) if max_side and int(max_side) > 0 else None
         self.on_alert = on_alert
 
-    def run(self, video_path: str | Path, out_dir: str | Path) -> RunSummary:
+    def run(
+        self,
+        video_path: str | Path,
+        out_dir: str | Path,
+        *,
+        encode_browser: bool = True,
+    ) -> RunSummary:
         remote = is_remote_source(video_path)
         video: str | Path = str(video_path) if remote else resolve_path(video_path)
         if not remote and not Path(video).is_file():
@@ -259,7 +271,7 @@ class VideoPipeline:
                 writer.release()
             store.close()
 
-        if self.draw and out_video.is_file():
+        if self.draw and encode_browser and out_video.is_file():
             ensure_browser_playable(out_video)
 
         frames_total = index

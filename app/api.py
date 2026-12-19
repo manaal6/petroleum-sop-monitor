@@ -9,6 +9,7 @@ and returns summary and alerts.
 from __future__ import annotations
 
 import csv
+import gc
 import io
 import json
 import math
@@ -38,6 +39,7 @@ from gopetrol.config import load_classes, load_config, load_rules, resolve_path 
 from gopetrol.inference.detector import build_detector  # noqa: E402
 from gopetrol.inference.pipeline import (  # noqa: E402
     VideoPipeline,
+    ensure_browser_playable,
     fit_size,
     is_remote_source,
     open_capture,
@@ -283,9 +285,9 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 DEMO_MAX_SECONDS = float(os.environ.get("GOPETROL_DEMO_MAX_SECONDS", "0"))
 DEMO_SAMPLE_INTERVAL_S = float(os.environ.get("GOPETROL_DEMO_SAMPLE_INTERVAL_S", "0.5"))
 DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "640"))
-DEMO_MAX_SIDE = int(os.environ.get("GOPETROL_DEMO_MAX_SIDE", "960"))
-DEMO_STREAM_SECONDS = float(os.environ.get("GOPETROL_DEMO_STREAM_SECONDS", "15"))
-MAX_STREAM_SECONDS = max(1.0, float(os.environ.get("GOPETROL_MAX_STREAM_SECONDS", "60")))
+DEMO_MAX_SIDE = int(os.environ.get("GOPETROL_DEMO_MAX_SIDE", "640"))
+DEMO_STREAM_SECONDS = float(os.environ.get("GOPETROL_DEMO_STREAM_SECONDS", "10"))
+MAX_STREAM_SECONDS = max(1.0, float(os.environ.get("GOPETROL_MAX_STREAM_SECONDS", "20")))
 ALERT_WEBHOOK_URL = os.environ.get("GOPETROL_ALERT_WEBHOOK_URL", "").strip()
 ALLOWED_STREAM_SCHEMES = {"rtsp", "rtsps", "http", "https"}
 SELF_PING_URL = os.environ.get("GOPETROL_SELF_PING_URL", "").strip() or (
@@ -660,7 +662,13 @@ def _run_job(job_id: str) -> None:
                 max_side=DEMO_MAX_SIDE,
                 on_alert=notify_alert,
             )
-            summary = pipeline.run(input_source, run_dir)
+            summary = pipeline.run(input_source, run_dir, encode_browser=False)
+            if summary.output_video and Path(summary.output_video).is_file():
+                base_detector = None
+                detector = None
+                pipeline = None
+                gc.collect()
+                ensure_browser_playable(Path(summary.output_video))
             _update_job(
                 job_id,
                 status="done",
