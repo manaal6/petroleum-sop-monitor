@@ -53,9 +53,9 @@ needs labelled footage before alerts are trusted.
   `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`.
 - **Measured live runs:** earlier 15 s / 960 px runs completed 15/15 sampled
   frames in 79–117 s, but the 512 MiB instance later restarted during another
-  15-frame job. The hosted demo now analyzes 10 s at 640 px output and releases
-  the ONNX session before a single-thread H.264 encode; verifying the revised
-  live job is part of the deployment check.
+  15-frame job. With the revised 10 s / 640 px settings, a live upload completed
+  10/10 frames in 94.8 s with zero polling errors, returned annotated video
+  HTTP 200, and left the service running.
 - **Free-tier behavior:** Render sleeps after about 15 minutes idle and the first
   request after sleep can take roughly 30 s. Two keepalive mechanisms exist:
   `.github/workflows/render-keepalive.yml` pings `/api/info`, and the app pings
