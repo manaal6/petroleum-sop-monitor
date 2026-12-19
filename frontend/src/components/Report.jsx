@@ -45,7 +45,6 @@ function ProgressPanel({ job }) {
   const processed = job.processed || 0;
   const estimated = job.estimated || 0;
   const pct = estimated > 0 ? Math.min(100, Math.round((processed / estimated) * 100)) : 0;
-  const cpuSeconds = Math.max(1, Math.ceil(estimated / 0.38));
 
   return (
     <div className="processing" aria-busy="true">
@@ -76,8 +75,8 @@ function ProgressPanel({ job }) {
         />
       </div>
       <p className="processing__note">
-        One frame every {job.settings?.sample_interval_s ?? 0.5} s at {job.settings?.imgsz ?? 960} px. Roughly{" "}
-        {cpuSeconds} s on this CPU. You can leave this page open.
+        One frame every {job.settings?.sample_interval_s ?? 0.5} s at {job.settings?.imgsz ?? 640} px.
+        CPU inference takes a few seconds per sampled frame. Keep this page open while the clip is read.
       </p>
       <dl className="processing__meta">
         <div>
@@ -338,7 +337,7 @@ function FindingRow({ alert, index, jobId, onChanged, openImage }) {
             aria-busy={pending === "verify"}
           >
             {pending === "verify" ? <Loader2 size={15} className="spin" aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
-            AI second read
+            Vision re-check
           </button>
         </div>
       </div>

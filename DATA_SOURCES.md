@@ -305,6 +305,19 @@ redistribute raw clips. Local root:
 - Failed downloads not retried: `OzwVSelZSCw`, `zq06ukNg194` (unavailable),
   `KkMBnm3rz8E` (403), `LO_A4fxbB8Y` (timeout, partial deleted).
 
+## Candidate external dataset assessment (2026-12-18)
+
+Evaluated before download per compliance rule 1. None of these datasets has
+been downloaded into `data/raw/`.
+
+| Source | Scale & classes | Mapping to `classes_v4.yaml` (0-7) | License / commercial status | Verdict |
+|---|---|---|---|---|
+| Suail `all` | 12,344 images, 18 classes, ~4.1 GB | Exact class list and clamp/hose granularity require per-class audit before remapping | **VERIFY** (license not yet confirmed on source page) | Hold pending license verification and class-map check |
+| Roboflow Universe `pole-xbhlo/gs-yfoaq` | 123 images, 8 classes (`person`, `fire extinguisher`, `fuel truck`, `tanker connection`, `loading hose`, `dipstick`, `safety cone`, etc.) | Partial coarse overlap (`person`, `tanker`, `extinguisher_*`, `discharge_connected`); `tanker connection` / `loading hose` need visual check to confirm whether clamp state is annotated | **VERIFY** (check project page CC BY 4.0 / custom terms) | Small sample; verify license and inspect labels before downloading |
+| Hugging Face `Chappieut/Industrial-Site-Safety-Detection-v1-DATASET` | 415 labels, ~1.36 GB (`backhoe`, `bucket`, `bulldozer`, `dump_truck`, `excavator`, `grader`, `person_ppe`, `person_no_ppe`, `road_roller`, `safety_barrel`, `safety_cone`, `trench`, `wheel_loader`) | Only `person_ppe` / `person_no_ppe` -> `person`; zero tanker, clamp, hose, or extinguisher classes | **VERIFY** | **Low priority / skip for clamp fix** (wrong domain: earthmoving/construction PPE) |
+| Fire-ART | 2,626 images, 6,627 instances, 15 firefighting classes | Firefighting equipment/scenes only; no tanker grounding clamp or unloading hose state classes | **VERIFY** | **Skip for clamp fix** (does not address clamp/hose classes) |
+| Scientific Reports SOU oil-tank dataset | 900 images (150 sequences), 4,521 equipment instances incl. grounding clamps | Direct clamp/equipment relevance, but **not a public download** | **NC-FLAG / CONFIDENTIAL** (author request only, non-commercial) | **Blocked** without written commercial permission |
+
 ## Compliance rules we follow
 
 1. No source is downloaded until it appears in this table with a license.

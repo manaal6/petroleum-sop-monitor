@@ -427,3 +427,56 @@ footage from that site. This is a real finding, not a tuning issue.
   UTC. No Kaggle run launched, no new weights, and no metrics changed. Retry
   the prepared GPU kernel after the reset; if it still fails, use a fresh
   account/Colab or wait for the next weekly window.
+
+## v4 combined dataset build + CPU timing benchmark (2026-12-18)
+- Verified cropped clamp sheet `C:\Users\HP\gopetrol_data\external\public_pass\draft_rare_labels\draft_crops_sheet.jpg`
+  and `draft_labels.json` (11 rows: 5 `clamp_connected`, 6 `clamp_not_connected`)
+  are already merged into `data/processed/public_clamp_addon`. Combined with
+  `data/processed/public_clamp_addon_more` (12 rows: 1 connected, 11 not
+  connected), total add-on data is **23 images**.
+- Built combined v4 dataset (`--smoke --link-mode hardlink`) at
+  `runs/v4_with_clamp`: `train_images_base=2000`, `train_images_written=2756`
+  (incl. 23 extra public images and oversampling), `val_images=200`,
+  `test_images=200`. Written train boxes: `tanker=2587`, `person=4809`,
+  `clamp_connected=1657`, `clamp_not_connected=376`,
+  `extinguisher_deployed=5673`, `extinguisher_carried=400`,
+  `discharge_connected=1246`, `discharge_disconnected=730`.
+- CPU timing benchmark on 2-core Intel i5-6300U (`device=cpu`, `workers=2`,
+  `batch=4`, `imgsz=320`, `epochs=1`):
+  - `yolo11m.pt` on `runs/v4_with_clamp` (689 batches) and `runs/v4_small`
+    (344 train / 50 val, 86 batches) timed out at 120-180 s (~28-60 s/batch;
+    extrapolated ~5.3-11 h/epoch on 2,756 train images).
+  - `yolo11n.pt` on `runs/v4_micro` (120 train / 8 val, 30 train batches + 1
+    val batch): completed 1 epoch in **70 s** (`0.022 h`, ~2.33 s/batch; val
+    mAP50 `0.0755`, mAP50-95 `0.0498` on 8 val images). Extrapolated to
+    `runs/v4_with_clamp` (689 train batches + 50 val batches): **~28.6 min/epoch**
+    (~4.8 h for 10 epochs).
+- Added `scripts/make_v4_cpu_notebook.py` -> `notebooks/train_v4_cpu.ipynb` as a
+  2-CPU fallback notebook (`yolo11n.pt` default, or `sop_yolo_best_v4.pt` with
+  bounded `--clamp-train-limit`).
+- Verified `kaggle.KaggleApi().quota_view()`: `gpuQuota.timeUsed="54354.358s"`,
+  `totalTimeAllowed="21600s"`, `quotaRefreshTime="2026-12-19T00:00:00.000Z"`
+  (GPU still blocked until reset).
+- **Kaggle 2-CPU training launched (2026-12-18):** Pushed `notebooks/train_v4_cpu.ipynb`
+  as Kaggle kernel `alikhalid2511/gopetrol-v4-cpu` (status: `RUNNING`),
+  attached to `gso-net-train-a`, `gso-net-train-b`, `gso-net-val`, and
+  `alikhalid2511/gopetrol-clamp-fix-v1`. It builds the v4 dataset with the 23 public clamp add-on
+  images and trains `yolo11n.pt` on 2 CPUs (`device=cpu`, `workers=2`, `imgsz=320`,
+  `batch=4`).
+- **Kaggle 2-CPU training completed (2026-12-19):** Kernel status `COMPLETE`
+  after 10 epochs on 627 train images in about 7771 s (2h 9m). Validation:
+  `mAP50 24.4%`, `mAP50-95 15.25%`, precision `0.663`, recall `0.238`;
+  per-class AP50 included `tanker 98.95`, `person 65.47`,
+  `extinguisher_deployed 31.08`. This regressed against the deployed v4 model
+  (48.8 / 29.5 on the locked test), so the CPU weights were **not merged** and
+  `models/sop_yolo_best_v4.onnx` remains the serving model. The prepared GPU
+  clamp-fix kernel must reuse a prebuilt dataset to avoid spending GPU quota on
+  the ~50 min data build.
+- **Render live serving check (2026-12-19):** 640 INT8 ONNX model deployed on
+  the 512 MiB free service. A 15-second test clip processed 15/15 sampled
+  frames in 79.0 s with no OOM; annotated video and CSV returned HTTP 200.
+  Instance self-ping (`/health` every 5 min when `RENDER_EXTERNAL_URL` is set)
+  and the GitHub keepalive workflow were added because Render free sleeps after
+  ~15 min idle.
+
+

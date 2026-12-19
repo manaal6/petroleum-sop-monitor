@@ -18,7 +18,9 @@ import sqlite3
 import sys
 import threading
 import time
+import urllib.request
 import uuid
+from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,7 +41,17 @@ from gopetrol.station import apply_station, load_station  # noqa: E402
 from gopetrol.storage.events import CSV_FIELDS, ensure_schema, update_review  # noqa: E402
 from gopetrol.vlm import VLMError, build_verifier, pick_evidence  # noqa: E402
 
-app = FastAPI(title="Petroleum Station SOP Monitor SOP Monitor", version="0.2.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    _start_self_ping()
+    yield
+
+
+app = FastAPI(
+    title="Petroleum Station SOP Monitor",
+    version="0.3.0",
+    lifespan=_lifespan,
+)
 
 # Active run directory state
 _ACTIVE_RUN = resolve_path("runs/demo")
@@ -263,6 +275,12 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 DEMO_MAX_SECONDS = float(os.environ.get("GOPETROL_DEMO_MAX_SECONDS", "0"))
 DEMO_SAMPLE_INTERVAL_S = float(os.environ.get("GOPETROL_DEMO_SAMPLE_INTERVAL_S", "0.5"))
 DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "640"))
+SELF_PING_URL = os.environ.get("GOPETROL_SELF_PING_URL", "").strip() or (
+    f"{os.environ['RENDER_EXTERNAL_URL'].rstrip('/')}/health"
+    if os.environ.get("RENDER_EXTERNAL_URL")
+    else ""
+)
+SELF_PING_INTERVAL_S = max(60, int(os.environ.get("GOPETROL_SELF_PING_INTERVAL_S", "300")))
 JOB_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{5,60}$")
 UPLOAD_ZONE_NAMES = ("restricted_zone", "pump_zone")
 
@@ -273,6 +291,28 @@ _JOB_SEM = threading.Semaphore(1)
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+_self_ping_started = False
+
+
+def _start_self_ping() -> None:
+    """Ping our own /health so a free Render web service does not idle out."""
+    global _self_ping_started
+    if _self_ping_started or not SELF_PING_URL:
+        return
+    _self_ping_started = True
+
+    def loop() -> None:
+        while True:
+            time.sleep(SELF_PING_INTERVAL_S)
+            try:
+                with urllib.request.urlopen(SELF_PING_URL, timeout=30) as response:
+                    response.read(1)
+            except Exception:  # noqa: BLE001 - keepalive must never crash the server
+                pass
+
+    threading.Thread(target=loop, daemon=True, name="render-self-ping").start()
 
 
 def _parse_upload_zones(raw: str) -> dict[str, tuple[tuple[float, float], ...]]:
@@ -549,6 +589,8 @@ def demo_info() -> dict:
         "demo_max_seconds": DEMO_MAX_SECONDS,
         "full_length": DEMO_MAX_SECONDS <= 0,
         "upload_zones": True,
+        "storage": "ephemeral",
+        "keepalive": bool(SELF_PING_URL),
         "sample_interval_s": DEMO_SAMPLE_INTERVAL_S,
         "imgsz": DEMO_IMGSZ,
         "extensions": sorted(ALLOWED_UPLOAD_EXT),

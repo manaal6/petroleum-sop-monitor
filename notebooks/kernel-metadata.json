@@ -1,0 +1,18 @@
+{
+  "id": "alikhalid2511/gopetrol-v4-cpu",
+  "title": "gopetrol_v4_cpu",
+  "code_file": "train_v4_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["cpu"],
+  "dataset_sources": [
+    "alikhalid2511/gso-net-train-a",
+    "alikhalid2511/gso-net-train-b",
+    "alikhalid2511/gso-net-val",
+    "alikhalid2511/gopetrol-clamp-fix-v1"
+  ]
+}

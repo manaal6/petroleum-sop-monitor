@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Loader2, Undo2, Upload, X } from "lucide-react";
+import { ArrowRight, FileVideo2, Loader2, Undo2, UploadCloud, X } from "lucide-react";
 import { fmtBytes, stateLabel } from "../lib/format";
 
 const ZONE_NAMES = ["restricted_zone", "pump_zone"];
@@ -98,7 +98,7 @@ export default function UploadHero({ info, onUpload }) {
     if (!file || busy) return;
     const partial = ZONE_NAMES.find((name) => zones[name].length > 0 && zones[name].length < 3);
     if (partial) {
-      setError(`${stateLabel(partial)} needs at least 3 points, or clear it before writing the entry.`);
+      setError(`${stateLabel(partial)} needs at least 3 points, or clear it before running the analysis.`);
       return;
     }
     const drawnZones = {};
@@ -122,20 +122,29 @@ export default function UploadHero({ info, onUpload }) {
     <section className="hero" id="new-entry" aria-labelledby="hero-title">
       <div className="page hero__grid">
         <div className="hero__copy">
-          <p className="kicker">SOP monitoring / tanker unloading</p>
+          <p className="kicker kicker--accent">
+            <span className="kicker__bar" aria-hidden="true" />
+            Unloading bay / SOP compliance
+          </p>
           <h1 id="hero-title">
-            The unloading log,
+            Unloading compliance,
             <br />
-            <span className="hero__thin">kept automatically</span>
-            <span className="hero__dot">.</span>
+            <span className="hero__accent">checked frame by frame.</span>
           </h1>
           <p className="hero__lede">
-            Attach a clip from an unloading bay. The system reads the footage against your rules and
-            writes a timestamped entry with the evidence frame, confidence and current state for every
-            suspected violation.
+            Upload CCTV from a fuel-tanker unloading bay. The system reads tankers, people, grounding
+            clamps, extinguishers and hoses, then flags sustained SOP violations with the exact
+            timestamp and evidence frame.
+          </p>
+          <p className="hero__classes mono">
+            <span>DETECTS</span> TANKER · PERSONNEL · GROUNDING CLAMP · EXTINGUISHER · DISCHARGE HOSE
           </p>
 
           <div className="upload" aria-describedby="upload-note">
+            <div className="panel-head">
+              <span>Input / upload clip</span>
+              <span className="mono">{info ? `${info.max_upload_mb} MB max` : "MP4 · MOV · MKV · WEBM"}</span>
+            </div>
             <div
               className={`dropzone${dragging ? " dropzone--over" : ""}${file ? " dropzone--filled" : ""}`}
               onDragOver={(event) => {
@@ -156,19 +165,27 @@ export default function UploadHero({ info, onUpload }) {
 
               {!file ? (
                 <div className="dropzone__empty">
-                  <Upload size={26} strokeWidth={1.6} aria-hidden="true" />
-                  <p className="dropzone__title">Drop an unloading clip here</p>
-                  <p className="dropzone__sub">
-                    or{" "}
-                    <label className="inline-label" htmlFor="clip-input">
-                      choose a file
-                    </label>
-                  </p>
+                  <span className="dropzone__icon" aria-hidden="true">
+                    <UploadCloud size={24} strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <p className="dropzone__title">Drop unloading footage here</p>
+                    <p className="dropzone__sub">
+                      or{" "}
+                      <label className="inline-label" htmlFor="clip-input">
+                        select a file
+                      </label>{" "}
+                      from this device
+                    </p>
+                  </div>
                 </div>
               ) : (
                 <div className="file-sheet">
                   <div className="file-sheet__head">
-                    <div>
+                    <span className="file-sheet__icon" aria-hidden="true">
+                      <FileVideo2 size={20} strokeWidth={1.8} />
+                    </span>
+                    <div className="file-sheet__id">
                       <p className="file-sheet__name">{file.name}</p>
                       <p className="file-sheet__meta">
                         {fmtBytes(file.size)}
@@ -186,11 +203,11 @@ export default function UploadHero({ info, onUpload }) {
                   <div className="file-sheet__actions">
                     <button type="button" className="btn btn--primary" onClick={submit} disabled={busy} aria-busy={busy}>
                       {busy ? <Loader2 size={17} className="spin" aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
-                      {busy ? "Uploading clip" : "Write entry"}
+                      {busy ? "Uploading clip" : "Run analysis"}
                     </button>
                     <span className="file-sheet__hint">
-                      {info?.demo_max_seconds > 0 ? `First ${info.demo_max_seconds} s` : "Full clip"} · one frame every{" "}
-                      {info?.sample_interval_s ?? 0.5} s
+                      {info?.demo_max_seconds > 0 ? `First ${info.demo_max_seconds} s` : "Full clip"} · one frame
+                      every {info?.sample_interval_s ?? 0.5} s
                     </span>
                   </div>
                   {meta?.width > 0 && (
@@ -257,9 +274,9 @@ export default function UploadHero({ info, onUpload }) {
                         <span className="zone-calibrator__status">
                           {zones[activeZone].length >= 3
                             ? `${stateLabel(activeZone)} area active (${zones[activeZone].length} points)`
-                            : `${stateLabel(activeZone)}: click ${3 - zones[activeZone].length || 3} more point${
-                                3 - zones[activeZone].length === 1 ? "" : "s"
-                              } to close the area`}
+                            : `${stateLabel(activeZone)}: click ${
+                                3 - zones[activeZone].length || 3
+                              } more point${3 - zones[activeZone].length === 1 ? "" : "s"} to close the area`}
                         </span>
                         <button
                           type="button"
@@ -286,8 +303,8 @@ export default function UploadHero({ info, onUpload }) {
             </div>
 
             <p className="upload__note" id="upload-note">
-              MP4 / MOV / MKV / WEBM · up to {info?.max_upload_mb ?? 250} MB · clip is read on this server and
-              kept in its entry folder.
+              MP4 / MOV / MKV / WEBM · up to {info?.max_upload_mb ?? 250} MB · clips are read on this
+              server and stored in their job folder.
             </p>
             {error && (
               <p className="form-error" role="alert">
@@ -297,20 +314,24 @@ export default function UploadHero({ info, onUpload }) {
           </div>
         </div>
 
-        <aside className="specimen" aria-label="Specimen entry from a test station">
+        <aside className="specimen" aria-label="Reference finding from a real test run">
           <div className="specimen__head">
-            <p className="kicker">Specimen entry / test station 48</p>
-            <span className="specimen__tag">Real run</span>
+            <div>
+              <p className="kicker">Reference finding</p>
+              <h2 className="specimen__title">Grounding check unverified</h2>
+            </div>
+            <span className="specimen__tag">SAMPLE RUN</span>
           </div>
           <figure className="specimen__figure">
             <img
               src="/static/specimen.jpg"
               alt="Annotated frame from a 15-second tanker unloading clip with detection boxes and a flagged grounding check."
             />
+            <figcaption className="specimen__caption">Annotated output frame · test station clip</figcaption>
           </figure>
           <dl className="specimen__data">
             <div>
-              <dt>Time</dt>
+              <dt>Timestamp</dt>
               <dd className="mono">00:14.5</dd>
             </div>
             <div>
@@ -322,12 +343,14 @@ export default function UploadHero({ info, onUpload }) {
               <dd className="mono">0.78</dd>
             </div>
           </dl>
-          <div className="specimen__stamp">
-            <span className="stamp stamp--pending">
-              <span>Pending review</span>
-              <small>1 rule flag</small>
-            </span>
+          <div className="specimen__foot">
+            <span className="specimen__verdict">Pending review</span>
+            <span className="mono">1 rule flag · 8-class model</span>
           </div>
+          <p className="specimen__note">
+            Reference output from a real run, not a mock-up. Evidence frames and state snapshots are
+            stored with each finding.
+          </p>
         </aside>
       </div>
     </section>

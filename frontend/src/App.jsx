@@ -184,18 +184,17 @@ export default function App() {
             </span>
             <p>
               <strong>Petroleum Station SOP Monitor</strong>
-              <span>SOP Duty Log · demo build</span>
+              <span>Unloading bay compliance · demo build</span>
             </p>
           </div>
           <p className="footer__note">
-            Video stays on the analysis server in its entry folder.
+            Uploaded video stays on the analysis server. The free demo resets job files when it restarts.
           </p>
           <p className="footer__credits">
-            React + FastAPI · YOLO11m · motion components adapted from{" "}
-            <a href="https://reactbits.dev" rel="noreferrer">
-              ReactBits
-            </a>{" "}
-            · type under SIL OFL
+            React + FastAPI · ONNX Runtime · YOLO11m ·{" "}
+            <a href="https://github.com/manaal6/petroleum-sop-monitor" rel="noreferrer">
+              Source
+            </a>
           </p>
         </div>
       </footer>
