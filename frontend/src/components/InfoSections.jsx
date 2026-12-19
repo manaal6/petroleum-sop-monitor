@@ -45,7 +45,7 @@ export function HowItReads({ info }) {
             <p className="how__metric-note">
               Tanker and person are reliable. Clamp and discharge classes are not, and are reported honestly
               rather than hidden. When client footage is provided, the model is trained and validated on
-              that site's footage before alerts are trusted.
+              that site's footage, and clamp and discharge will be verified before alerts are trusted.
             </p>
           </div>
         </div>
