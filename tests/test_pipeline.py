@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from gopetrol.inference.detector import ScriptedDetector
-from gopetrol.inference.pipeline import VideoPipeline
+from gopetrol.inference.pipeline import VideoPipeline, fit_size
 from gopetrol.inference.tracker import IoUTracker
 from gopetrol.rules.engine import RulesEngine
 from gopetrol.station import StationConfig
@@ -143,6 +143,41 @@ def test_pipeline_maps_fine_labels_to_coarse_objects(tmp_path: Path) -> None:
     summary = pipeline.run(video, tmp_path / "fine_run")
 
     assert summary.alerts_by_rule.get("grounding_missing", 0) >= 1
+
+
+def test_fit_size_preserves_aspect_ratio() -> None:
+    assert fit_size(1920, 1080, 960) == (960, 540)
+    assert fit_size(1080, 1920, 960) == (540, 960)
+    assert fit_size(640, 360, 960) == (640, 360)
+    assert fit_size(1920, 1080, 0) == (1920, 1080)
+
+
+def test_pipeline_caps_output_resolution(tmp_path: Path) -> None:
+    video = tmp_path / "clip.avi"
+    script = tmp_path / "dets.json"
+    _write_clip(video, frames=10)
+    _write_script(script, 10)
+
+    station = StationConfig(site_id="test_site", zones={})
+    pipeline = VideoPipeline(
+        detector=ScriptedDetector(script),
+        engine=_engine(),
+        station=station,
+        sample_interval_s=0.5,
+        draw=True,
+        model_version="test",
+        max_side=160,
+    )
+    out = tmp_path / "capped"
+    pipeline.run(video, out)
+
+    cap = cv2.VideoCapture(str(out / "annotated.mp4"))
+    try:
+        assert cap.isOpened()
+        assert int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) == 160
+        assert int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) == 120
+    finally:
+        cap.release()
 
 
 def test_scripted_detector_rejects_unknown_labels(tmp_path: Path) -> None:

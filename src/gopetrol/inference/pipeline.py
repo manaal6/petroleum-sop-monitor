@@ -98,6 +98,16 @@ class RunSummary:
         return asdict(self)
 
 
+def fit_size(width: int, height: int, max_side: int | None) -> tuple[int, int]:
+    """Scale a frame down to fit max_side, preserving aspect ratio."""
+    if width <= 0 or height <= 0:
+        raise ValueError("width and height must be positive")
+    if not max_side or max_side <= 0 or max(width, height) <= max_side:
+        return int(width), int(height)
+    scale = float(max_side) / float(max(width, height))
+    return max(1, int(round(width * scale))), max(1, int(round(height * scale)))
+
+
 class VideoPipeline:
     def __init__(
         self,
@@ -109,6 +119,7 @@ class VideoPipeline:
         draw: bool = True,
         model_version: str = "",
         max_frames: int | None = None,
+        max_side: int | None = None,
     ) -> None:
         self.detector = detector
         self.engine = engine
@@ -118,6 +129,7 @@ class VideoPipeline:
         self.draw = draw
         self.model_version = model_version
         self.max_frames = max_frames
+        self.max_side = int(max_side) if max_side and int(max_side) > 0 else None
 
     def run(self, video_path: str | Path, out_dir: str | Path) -> RunSummary:
         video = resolve_path(video_path)
@@ -155,6 +167,11 @@ class VideoPipeline:
                 ok, frame = cap.read()
                 if not ok:
                     break
+                if self.max_side:
+                    height, width = frame.shape[:2]
+                    target_w, target_h = fit_size(width, height, self.max_side)
+                    if (width, height) != (target_w, target_h):
+                        frame = cv2.resize(frame, (target_w, target_h), interpolation=cv2.INTER_AREA)
                 if index % step == 0:
                     t0 = time.perf_counter()
                     raw = self.detector.predict(frame, index)

@@ -40,8 +40,9 @@ needs labelled footage before alerts are trusted.
   from `master` (trigger a Render deploy for the target commit if auto-deploy
   does not fire).
 - **Runtime environment:** `GOPETROL_INFERENCE_BACKEND=onnx`,
-  `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SECONDS=15`,
-  `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`, `GOPETROL_MAX_UPLOAD_MB=100`,
+  `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SIDE=960`,
+  `GOPETROL_DEMO_MAX_SECONDS=15`, `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`,
+  `GOPETROL_MAX_UPLOAD_MB=100`,
   `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`.
 - **Measured live runs:** a 15-second clip uploaded through the site completed
   15/15 sampled frames in 79.0 s and, in a later check, 117.0 s (shared CPU
@@ -66,15 +67,17 @@ To run the deployed configuration locally:
 ```powershell
 $env:GOPETROL_INFERENCE_BACKEND="onnx"
 $env:GOPETROL_DEMO_IMGSZ="640"
+$env:GOPETROL_DEMO_MAX_SIDE="960"
 $env:GOPETROL_DEMO_MAX_SECONDS="15"
 $env:GOPETROL_DEMO_SAMPLE_INTERVAL_S="1.0"
 .\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
 Defaults read the full clip (`GOPETROL_DEMO_MAX_SECONDS=0`), sample every
-0.5 s, infer at 640 px and allow 250 MB uploads. Upload job outputs go to
-`runs/jobs/<id>/`. If no bay zone is drawn, zone rules stay silent. Blank
-uploads use `configs/stations/upload_demo.yaml`.
+0.5 s, infer at 640 px, cap annotated output at 960 px on its longest side
+(`GOPETROL_DEMO_MAX_SIDE=0` disables the cap) and allow 250 MB uploads. Upload
+job outputs go to `runs/jobs/<id>/`. If no bay zone is drawn, zone rules stay
+silent. Blank uploads use `configs/stations/upload_demo.yaml`.
 
 The frontend lives in `frontend/` (Vite + React). Build it into `app/static/`:
 

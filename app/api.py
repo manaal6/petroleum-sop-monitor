@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from gopetrol.config import load_classes, load_config, load_rules, resolve_path  # noqa: E402
 from gopetrol.inference.detector import build_detector  # noqa: E402
-from gopetrol.inference.pipeline import VideoPipeline  # noqa: E402
+from gopetrol.inference.pipeline import VideoPipeline, fit_size  # noqa: E402
 from gopetrol.inference.tracker import IoUTracker  # noqa: E402
 from gopetrol.rules.engine import RulesEngine  # noqa: E402
 from gopetrol.station import apply_station, load_station  # noqa: E402
@@ -275,6 +275,7 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 DEMO_MAX_SECONDS = float(os.environ.get("GOPETROL_DEMO_MAX_SECONDS", "0"))
 DEMO_SAMPLE_INTERVAL_S = float(os.environ.get("GOPETROL_DEMO_SAMPLE_INTERVAL_S", "0.5"))
 DEMO_IMGSZ = int(os.environ.get("GOPETROL_DEMO_IMGSZ", "640"))
+DEMO_MAX_SIDE = int(os.environ.get("GOPETROL_DEMO_MAX_SIDE", "960"))
 SELF_PING_URL = os.environ.get("GOPETROL_SELF_PING_URL", "").strip() or (
     f"{os.environ['RENDER_EXTERNAL_URL'].rstrip('/')}/health"
     if os.environ.get("RENDER_EXTERNAL_URL")
@@ -488,11 +489,13 @@ def _run_job(job_id: str) -> None:
             allowed = set(classes.get("names", {}).values())
             station = load_station("configs/stations/upload_demo.yaml")
             probe = meta.get("probe") or {}
-            scaled_zones = _scale_zones(
-                meta.get("zones") or {},
-                int(probe.get("width") or 0),
-                int(probe.get("height") or 0),
-            )
+            probe_w = int(probe.get("width") or 0)
+            probe_h = int(probe.get("height") or 0)
+            if probe_w > 0 and probe_h > 0:
+                work_w, work_h = fit_size(probe_w, probe_h, DEMO_MAX_SIDE)
+            else:
+                work_w, work_h = 0, 0
+            scaled_zones = _scale_zones(meta.get("zones") or {}, work_w, work_h)
             if scaled_zones:
                 station = replace(station, zones=scaled_zones)
             rules_doc = apply_station(load_rules(), station)
@@ -545,6 +548,7 @@ def _run_job(job_id: str) -> None:
                 draw=True,
                 model_version="yolo11m-v4-8class",
                 max_frames=max_frames,
+                max_side=DEMO_MAX_SIDE,
             )
             summary = pipeline.run(input_path, run_dir)
             _update_job(
@@ -593,6 +597,7 @@ def demo_info() -> dict:
         "keepalive": bool(SELF_PING_URL),
         "sample_interval_s": DEMO_SAMPLE_INTERVAL_S,
         "imgsz": DEMO_IMGSZ,
+        "max_side": DEMO_MAX_SIDE,
         "extensions": sorted(ALLOWED_UPLOAD_EXT),
     }
 
@@ -669,6 +674,7 @@ async def create_job(file: UploadFile = File(...), zones: str = Form("")) -> dic
         "zone_count": len(upload_zones),
         "settings": {
             "imgsz": DEMO_IMGSZ,
+            "max_side": DEMO_MAX_SIDE,
             "sample_interval_s": DEMO_SAMPLE_INTERVAL_S,
             "demo_max_seconds": DEMO_MAX_SECONDS,
             "zones": list(upload_zones),
