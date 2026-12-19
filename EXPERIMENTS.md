@@ -472,9 +472,12 @@ footage from that site. This is a real finding, not a tuning issue.
   `models/sop_yolo_best_v4.onnx` remains the serving model. The prepared GPU
   clamp-fix kernel must reuse a prebuilt dataset to avoid spending GPU quota on
   the ~50 min data build.
-- **Render live serving check (2026-12-19):** 640 INT8 ONNX model deployed on
+- **Render live serving checks (2026-12-19):** 640 INT8 ONNX model deployed on
   the 512 MiB free service. A 15-second test clip processed 15/15 sampled
-  frames in 79.0 s with no OOM; annotated video and CSV returned HTTP 200.
+  frames in 79.0 s and, after the console redesign deploy (`4f5b954`), 15/15
+  frames in 116.95 s with 0 alerts; no OOM, annotated video and CSV returned
+  HTTP 200. `/api/info` reports `inference_backend=onnx`, `imgsz=640`,
+  `storage=ephemeral`, `keepalive=true`. CI (pytest + frontend build) passed.
   Instance self-ping (`/health` every 5 min when `RENDER_EXTERNAL_URL` is set)
   and the GitHub keepalive workflow were added because Render free sleeps after
   ~15 min idle.

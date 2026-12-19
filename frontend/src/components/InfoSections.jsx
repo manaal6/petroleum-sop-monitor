@@ -89,7 +89,7 @@ export function KnownLimits({ info }) {
   const interval = info?.sample_interval_s ?? 0.5;
   const liveNote =
     cap > 0
-      ? `a ${cap} s clip at ${1 / interval} frame/s took about 80 s in the last live check`
+      ? `a ${cap} s clip at ${1 / interval} frame/s took about 80-120 s across recent live checks`
       : "the deployed demo takes roughly 5 s per sampled frame on two shared CPU cores";
   const limits = [
     {

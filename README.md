@@ -36,15 +36,16 @@ alerts are trusted.
 ## Live deployment
 
 - **URL:** <https://petroleum-sop-monitor.onrender.com/>
-- **Render service:** `srv-dcigcemgekts73ev5blg`, free plan, 512 MiB, auto-deploy
-  from `master`.
+- **Render service:** `srv-dcigcemgekts73ev5blg`, free plan, 512 MiB, deployed
+  from `master` (trigger a Render deploy for the target commit if auto-deploy
+  does not fire).
 - **Runtime environment:** `GOPETROL_INFERENCE_BACKEND=onnx`,
   `GOPETROL_DEMO_IMGSZ=640`, `GOPETROL_DEMO_MAX_SECONDS=15`,
   `GOPETROL_DEMO_SAMPLE_INTERVAL_S=1.0`, `GOPETROL_MAX_UPLOAD_MB=100`,
   `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`.
-- **Measured live run:** a 15-second clip uploaded through the site completed
-  15/15 sampled frames in 79.0 s with no OOM; annotated video and CSV returned
-  HTTP 200.
+- **Measured live runs:** a 15-second clip uploaded through the site completed
+  15/15 sampled frames in 79.0 s and, in a later check, 117.0 s (shared CPU
+  timing varies; no OOM). Annotated video and CSV returned HTTP 200.
 - **Free-tier behavior:** Render sleeps after about 15 minutes idle and the first
   request after sleep can take roughly 30 s. Two keepalive mechanisms exist:
   `.github/workflows/render-keepalive.yml` pings `/api/info`, and the app pings
