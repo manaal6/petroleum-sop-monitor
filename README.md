@@ -36,6 +36,10 @@ needs labelled footage before alerts are trusted.
 - **Optional alert webhook:** set `GOPETROL_ALERT_WEBHOOK_URL` to POST each new
   finding as JSON (job id, rule, severity, confidence, states, timestamp,
   optional screenshot URL). Nothing is sent when the variable is empty.
+- **Optional Telegram alerts:** set `GOPETROL_TELEGRAM_BOT_TOKEN` and
+  `GOPETROL_TELEGRAM_CHAT_ID` to send each new finding to a Telegram chat. Both
+  channels can run at the same time; delivery is background and never stops a
+  job.
 - **Deployment:** FastAPI serves the API and the built React site from one
   process. The Docker image uses the lightweight ONNX serving stack.
 
@@ -83,6 +87,9 @@ $env:GOPETROL_DEMO_STREAM_SECONDS="10"
 $env:GOPETROL_MAX_STREAM_SECONDS="20"
 # optional free alert delivery: POST JSON to a webhook (Slack/Discord/your API)
 $env:GOPETROL_ALERT_WEBHOOK_URL=""
+# optional Telegram alerts (create a bot with @BotFather and get your chat id)
+$env:GOPETROL_TELEGRAM_BOT_TOKEN=""
+$env:GOPETROL_TELEGRAM_CHAT_ID=""
 .\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
@@ -222,14 +229,15 @@ runs/, data/      gitignored outputs and datasets
   They require client footage before verification.
 - The model was validated on six unseen stations from the source dataset.
   External clips are weaker; label local footage before trusting alerts.
-- The free demo host reads only the first 15 seconds at 1 frame/s and takes
-  roughly 5 seconds per sampled frame on two shared CPU cores.
+- The free demo host reads only the first 10 seconds at 1 frame/s and takes
+  roughly 5–15 seconds per sampled frame on shared CPU.
 - The free demo resets stored jobs on restart/redeploy.
-- Stream input is a bounded window (15 s by default, 60 s max on the API), not
-  a permanent 24/7 recorder; RTSP-over-WebRTC browser preview and multi-camera
-  station orchestration are not implemented.
-- The free demo host is CPU-only; webhook delivery needs an external endpoint
-  and is disabled unless `GOPETROL_ALERT_WEBHOOK_URL` is set.
+- Stream input is a bounded window (10 s by default, 20 s max), not a permanent
+  24/7 recorder; RTSP-over-WebRTC browser preview and multi-camera station
+  orchestration are not implemented.
+- The free demo host is CPU-only. Webhook and Telegram delivery are disabled
+  unless their environment variables are set; delivery is best-effort with no
+  retry queue.
 
 ## Data licensing
 

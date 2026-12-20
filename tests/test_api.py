@@ -214,3 +214,51 @@ def test_webhook_posts_alert_json(monkeypatch) -> None:
     assert captured["body"] == {"job_id": "job1", "rule_id": "no_extinguisher"}
     assert captured["content_type"] == "application/json"
     assert captured["timeout"] == 10
+
+
+def test_telegram_posts_alert_message(monkeypatch) -> None:
+    captured: dict[str, object] = {}
+
+    class FakeResponse:
+        def read(self, amount: int = 1) -> bytes:
+            return b'{"ok":true}'
+
+        def __enter__(self) -> "FakeResponse":
+            return self
+
+        def __exit__(self, *exc: object) -> bool:
+            return False
+
+    def fake_urlopen(request, timeout=10):  # noqa: ANN001, ANN202
+        captured["url"] = request.full_url
+        captured["body"] = json.loads(request.data.decode("utf-8"))
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setenv("GOPETROL_TELEGRAM_BOT_TOKEN", "123:abc")
+    monkeypatch.setenv("GOPETROL_TELEGRAM_CHAT_ID", "999")
+    monkeypatch.setattr(api.urllib.request, "urlopen", fake_urlopen)
+    api._post_alert_telegram(
+        {
+            "job_id": "job1",
+            "source": "clip.mp4",
+            "rule_id": "grounding_missing",
+            "rule_name": "Grounding clamp not connected",
+            "severity": "high",
+            "confidence": 0.82,
+            "timestamp": 12.0,
+            "states": {"clamp_connected": False, "hose_connected": True},
+            "screenshot_url": "https://example.test/shot.jpg",
+        }
+    )
+
+    assert captured["url"] == "https://api.telegram.org/bot123:abc/sendMessage"
+    assert captured["timeout"] == 10
+    body = captured["body"]
+    assert body["chat_id"] == "999"
+    assert body["disable_web_page_preview"] is True
+    assert "[HIGH] Grounding clamp not connected" in body["text"]
+    assert "Confidence: 82%" in body["text"]
+    assert "hose_connected=yes" in body["text"]
+    assert "clamp_connected=no" in body["text"]
+    assert "https://example.test/shot.jpg" in body["text"]

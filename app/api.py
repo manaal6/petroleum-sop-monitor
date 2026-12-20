@@ -490,6 +490,14 @@ def _webhook_target() -> str:
     return ALERT_WEBHOOK_URL or os.environ.get("GOPETROL_ALERT_WEBHOOK_URL", "").strip()
 
 
+def _telegram_target() -> tuple[str, str]:
+    token = os.environ.get("GOPETROL_TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("GOPETROL_TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return "", ""
+    return token, chat_id
+
+
 def _post_alert_webhook(payload: dict) -> None:
     url = _webhook_target()
     if not url:
@@ -510,10 +518,77 @@ def _post_alert_webhook(payload: dict) -> None:
         pass
 
 
-def _notify_alert(payload: dict) -> None:
-    if not _webhook_target():
+def _telegram_text(payload: dict) -> str:
+    severity = str(payload.get("severity") or "alert").upper()
+    rule = str(payload.get("rule_name") or payload.get("rule_id") or "SOP violation")
+    lines = [f"[{severity}] {rule}"]
+    source = payload.get("source")
+    if source:
+        lines.append(f"Source: {source}")
+    confidence = payload.get("confidence")
+    if isinstance(confidence, (int, float)):
+        lines.append(f"Confidence: {confidence:.0%}")
+    timestamp = payload.get("timestamp")
+    if isinstance(timestamp, (int, float)):
+        lines.append(f"Video time: {timestamp:.1f}s")
+    job_id = payload.get("job_id")
+    if job_id:
+        lines.append(f"Job: {job_id}")
+    states = payload.get("states")
+    if isinstance(states, dict) and states:
+        state_text = ", ".join(
+            f"{key}={'yes' if value else 'no'}"
+            for key, value in sorted(states.items())
+            if isinstance(value, bool)
+        )
+        lines.append(f"States: {state_text or json.dumps(states, sort_keys=True)}")
+    screenshot = payload.get("screenshot_url")
+    if screenshot:
+        lines.append(f"Evidence: {screenshot}")
+    return "\n".join(lines)[:4000]
+
+
+def _post_alert_telegram(payload: dict) -> None:
+    token, chat_id = _telegram_target()
+    if not token or not chat_id:
         return
-    threading.Thread(target=_post_alert_webhook, args=(payload,), daemon=True).start()
+    try:
+        request = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data=json.dumps(
+                {
+                    "chat_id": chat_id,
+                    "text": _telegram_text(payload),
+                    "disable_web_page_preview": True,
+                }
+            ).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": "Petroleum-SOP-Monitor/0.3",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            response.read(1)
+    except Exception:  # noqa: BLE001 - alert delivery must never stop the pipeline
+        pass
+
+
+def _notify_alert(payload: dict) -> None:
+    if _webhook_target():
+        threading.Thread(
+            target=_post_alert_webhook,
+            args=(payload,),
+            daemon=True,
+            name="alert-webhook",
+        ).start()
+    if all(_telegram_target()):
+        threading.Thread(
+            target=_post_alert_telegram,
+            args=(payload,),
+            daemon=True,
+            name="alert-telegram",
+        ).start()
 
 
 class _ProgressDetector:
@@ -719,6 +794,7 @@ def demo_info() -> dict:
         "stream_seconds": DEMO_STREAM_SECONDS,
         "max_stream_seconds": MAX_STREAM_SECONDS,
         "alert_webhook": bool(_webhook_target()),
+        "telegram_alerts": all(_telegram_target()),
         "extensions": sorted(ALLOWED_UPLOAD_EXT),
     }
 
